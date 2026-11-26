@@ -47,18 +47,16 @@
     /* Área de Dibujo del Mapa */
     #scene { width: 1400px; height: 800px; position: relative; }
 
-    /* 1. Título dinámico que acompaña al mapa */
+    /* Título dinámico */
     .map-title {
-      position: absolute; top: 120px; left: 50%; transform: translateX(-50%);
+      position: absolute; top: 110px; left: 50%; transform: translateX(-50%);
       font-size: 42px; font-weight: 800; color: #4a1f02; text-transform: uppercase;
-      letter-spacing: 2px; text-shadow: 0 2px 4px rgba(255,255,255,0.8);
+      letter-spacing: 2px; text-shadow: 0 2px 4px rgba(255,255,255,0.85);
       white-space: nowrap; pointer-events: none; z-index: 2;
     }
 
     /* SVG del Puente y Conexiones */
     svg.map-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
-    
-    /* 3. Lógica visual de líneas de puente */
     path.bridge-path { stroke: #702C02; stroke-width: 8; fill: none; stroke-dasharray: 10 6; stroke-linecap: round; }
     path.branch-path { stroke: #ffdd1c; stroke-width: 5; fill: none; stroke-dasharray: 6 4; }
     path.green-branch-path { stroke: #246302; stroke-width: 5; fill: none; stroke-dasharray: 6 4; }
@@ -72,64 +70,130 @@
       box-shadow: 0 4px 10px rgba(0,0,0,0.3); transition: transform 0.2s;
       text-decoration: none;
     }
-    .node:hover { transform: translate(-50%, -50%) scale(1.2); }
+    .node:hover { transform: translate(-50%, -50%) scale(1.18); }
     .node-main { background: #702C02; border: 2px solid #ffffff; }
     .node-green { background: #246302; border: 2px solid #ffffff; width: 45px; height: 45px; }
-    .node-branch { background: #ffdd1c; color: #333; width: 40px; height: 40px; font-size: 14px; }
+    .node-branch { background: #ffdd1c; color: #333; width: 42px; height: 42px; font-size: 15px; border: 2px solid #702C02; }
 
     /* Etiquetas del Mapa */
     .node-label {
-      position: absolute; top: 55px; left: 50%; transform: translateX(-50%);
-      white-space: nowrap; background: rgba(255,255,255,0.92); padding: 5px 10px;
+      position: absolute; top: 56px; left: 50%; transform: translateX(-50%);
+      white-space: nowrap; background: rgba(255,255,255,0.95); padding: 5px 11px;
       border-radius: 6px; font-size: 13px; font-weight: bold; color: #702C02;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.18);
     }
     .node-label-green { color: #246302; }
+
+    /* 7. Etiquetas inclinadas siguiendo la forma del puente */
+    .label-angle-left {
+      transform: translateX(-15%) rotate(-18deg);
+      transform-origin: left center;
+      top: 52px;
+    }
+    .label-angle-right {
+      transform: translateX(-85%) rotate(18deg);
+      transform-origin: right center;
+      top: 52px;
+    }
 
     /* Ventana Modal Centrada */
     .modal-overlay {
       position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-      background: rgba(0, 0, 0, 0.5); z-index: 200;
+      background: rgba(0, 0, 0, 0.55); z-index: 200;
       display: flex; align-items: center; justify-content: center;
       opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
     }
     .modal-overlay.active { opacity: 1; pointer-events: auto; }
 
     .modal-content {
-      background: white; width: 90%; max-width: 700px;
-      padding: 30px; border-radius: 16px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      background: #fffdf7; width: 92%; max-width: 720px;
+      padding: 0; border-radius: 18px; overflow: hidden;
+      border: 3px solid #702C02;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.3);
       position: relative; transform: translateY(-20px); transition: transform 0.3s ease;
-      max-height: 85vh; overflow-y: auto;
+      max-height: 88vh; display: flex; flex-direction: column;
     }
     .modal-overlay.active .modal-content { transform: translateY(0); }
 
-    .close-btn {
-      position: absolute; top: 15px; right: 20px;
-      font-size: 24px; font-weight: bold; color: #888;
-      cursor: pointer; border: none; background: none; transition: color 0.2s;
+    /* Cabecera visual con temática de Girasoles y Puente */
+    .modal-header-deco {
+      background: linear-gradient(135deg, #702C02 0%, #246302 100%);
+      padding: 18px 45px 18px 25px;
+      color: #fff;
+      display: flex; align-items: center; gap: 12px;
+      border-bottom: 4px solid #ffdd1c;
     }
-    .close-btn:hover { color: #702C02; }
+    .modal-header-deco h2 { font-size: 19px; color: #ffdd1c; margin: 0; }
 
-    .modal-title { color: #702C02; margin-bottom: 15px; font-size: 20px; }
-    .modal-body { color: #444; line-height: 1.6; font-size: 15px; white-space: pre-line; }
+    .close-btn {
+      position: absolute; top: 12px; right: 16px;
+      font-size: 26px; font-weight: bold; color: #ffdd1c;
+      cursor: pointer; border: none; background: none; transition: transform 0.2s;
+    }
+    .close-btn:hover { transform: scale(1.2); color: #ffffff; }
 
-    /* 2. Optimización y Versión Clara para Celulares */
+    .modal-body-wrapper {
+      padding: 25px 28px;
+      overflow-y: auto;
+      color: #3a2618;
+      line-height: 1.65;
+      font-size: 15.5px;
+    }
+
+    /* Decoración inferior de puente/girasol para A, B, C */
+    .card-footer-deco {
+      margin-top: 20px; padding-top: 12px;
+      border-top: 2px dashed #ffdd1c;
+      display: flex; justify-content: space-between; align-items: center;
+      color: #246302; font-size: 13px; font-weight: 600;
+    }
+
+    /* Botón de acción dentro de Modales */
+    .action-btn {
+      display: inline-block; margin-top: 18px; padding: 12px 22px;
+      background: #246302; color: #fff; font-weight: bold;
+      border-radius: 8px; text-decoration: none; border: 2px solid #ffdd1c;
+      cursor: pointer; font-size: 15px; transition: background 0.2s;
+    }
+    .action-btn:hover { background: #1a4701; }
+
+    /* Estilos del Formulario de Factores de Riesgo */
+    .risk-form { display: flex; flex-direction: column; gap: 12px; }
+    .risk-input-group { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
+    .risk-input-group label { font-weight: bold; color: #702C02; }
+    .risk-input-group input {
+      padding: 10px; border: 2px solid #702C02; border-radius: 6px; font-size: 15px;
+    }
+    .risk-section-title {
+      background: #ffdd1c; color: #702C02; font-weight: bold;
+      padding: 6px 12px; border-radius: 6px; margin-top: 8px;
+    }
+    .risk-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 6px 8px; border-radius: 6px; background: #f9f6ee; cursor: pointer;
+    }
+    .risk-item:hover { background: #f2ebd9; }
+    .risk-item input[type="checkbox"] {
+      width: 18px; height: 18px; margin-top: 3px; accent-color: #246302; cursor: pointer;
+    }
+    .form-status { margin-top: 10px; font-weight: bold; text-align: center; }
+
+    /* Optimización Celulares */
     @media (max-width: 768px) {
       .top-logo { height: 45px; top: 10px; right: 10px; }
       .controls { top: 10px; left: 10px; padding: 6px 10px; }
       .controls button { font-size: 12px; padding: 6px 10px; }
-      .map-title { font-size: 26px; top: 90px; }
-      .node-label { font-size: 11px; padding: 3px 6px; top: 48px; }
-      .modal-content { padding: 20px; width: 95%; max-height: 90vh; }
-      .modal-title { font-size: 17px; }
-      .modal-body { font-size: 14px; }
+      .map-title { font-size: 26px; top: 85px; }
+      .node-label { font-size: 11px; padding: 3px 6px; }
+      .modal-content { width: 95%; max-height: 90vh; }
+      .modal-header-deco h2 { font-size: 16px; }
+      .modal-body-wrapper { padding: 18px; font-size: 14px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Logo de la esquina superior derecha -->
+  <!-- Logo -->
   <img src="assets/logo.png" alt="Logo" class="top-logo">
 
   <!-- Controles manuales -->
@@ -143,73 +207,74 @@
   <div id="viewport">
     <div id="scene">
       
-      <!-- 1. Título dinámico dentro del mapa -->
+      <!-- Título dinámico -->
       <h1 class="map-title">PUENTES DE PODER COMUNITARIO</h1>
 
-      <!-- Fondo vectorial: Dibujo del puente y ramificaciones -->
+      <!-- Fondo vectorial SVG -->
       <svg class="map-bg">
         <!-- Arco del Puente Principal (#702C02) -->
-        <path d="M 100 500 Q 700 200 1300 500" class="bridge-path" />
+        <path d="M 120 520 Q 700 200 1280 520" class="bridge-path" />
         
-        <!-- Rama Verde desde A (100,500) hasta Actividad (250,380) -->
-        <path d="M 100 500 L 250 380" class="green-branch-path" />
+        <!-- Rama Verde desde A (120,520) hasta Introspección Inicial (270,390) -->
+        <path d="M 120 520 L 270 390" class="green-branch-path" />
 
-        <!-- Sub-rama amarilla desde Actividad (250,380) hasta Guía Camino (380,260) -->
-        <path d="M 250 380 L 380 260" class="branch-path" />
+        <!-- Sub-rama amarilla desde Introspección Inicial (270,390) hasta Guía El Camino hacia Mí (410,270) -->
+        <path d="M 270 390 L 410 270" class="branch-path" />
 
-        <!-- 4. Rama Verde desde B (700,350) hacia Alfabetización (700,210) -->
-        <path d="M 700 350 L 700 210" class="green-branch-path" />
-        
-        <!-- Sub-rama amarilla hacia Recursos Locales cerca de C -->
-        <path d="M 1050 430 L 1100 280" class="branch-path" />
+        <!-- Rama Verde desde B (700,360) hacia Alfabetización (700,235) -->
+        <path d="M 700 360 L 700 235" class="green-branch-path" />
+
+        <!-- 9. Rama Amarilla desde Alfabetización (700,235) hacia Factores de Riesgo (940,185) -->
+        <path d="M 700 235 L 940 185" class="branch-path" />
       </svg>
 
-      <!-- Nodos Principales A, B, C -->
-      <div class="node node-main" style="left: 100px; top: 500px;" data-x="100" data-y="500" 
+      <!-- 1. Nodo Principal A (con etiqueta inclinada) -->
+      <div class="node node-main" style="left: 120px; top: 520px;" data-x="120" data-y="520" 
            data-title="A - Ofresco Mí Presencia Plena y Genuina" 
-           data-desc="Antes de realizar cualquier acción en la prevención del suicidio, se requiere un ejercicio de introspección personal. Bajo la certeza de que nadie da lo que no tiene, conectar con uno mismo es el punto de partida para desarrollar la presencia plena que el otro necesita. Solo cuando contamos con esa capacidad interna logramos constituirnos en un alojamiento afectivo genuino frente a quien sufre su existencia, siendo un sostén firme en el momento más delicado: cuando la persona contempla renunciar a la vida.">
-        A <span class="node-label">Ofresco Mí Presencia Plena y Genuina</span>
+           data-template-id="tpl-a">
+        A <span class="node-label label-angle-left">Ofresco Mí Presencia Plena y Genuina</span>
       </div>
 
-      <!-- Punto Verde (A): Actividad sobre Identidad -->
-      <div class="node node-green" style="left: 250px; top: 380px;" data-x="250" data-y="380"
-           data-title="Actividad sobre Identidad"
-           data-embed-id="canva-a">
-        ✦ <span class="node-label node-label-green">Actividad sobre Identidad</span>
+      <!-- 2. Nodo Verde: Introspección Inicial -->
+      <div class="node node-green" style="left: 270px; top: 390px;" data-x="270" data-y="390"
+           data-title="Introspección Inicial"
+           data-template-id="tpl-canva-a">
+        ✦ <span class="node-label node-label-green">Introspección Inicial</span>
       </div>
 
-      <!-- Botón Redondo Amarillo: Guía Camino hacia mí -->
-      <a href="https://script.google.com/macros/s/AKfycbwxvJgDSA3Iu0wvTGMUMXni5ILPQ2XpuS17ZW4YuH5tfQcPABS9Zb0FFd3yVTKnBWh99Q/exec" 
-         target="_blank" rel="noopener" 
-         class="node node-branch" style="left: 380px; top: 260px;">
-        ➔ <span class="node-label">Guía Camino hacia mí</span>
-      </a>
+      <!-- 3. Botón Amarillo: Guía El Camino hacia Mí -->
+      <div class="node node-branch" style="left: 410px; top: 270px;" data-x="410" data-y="270"
+           data-title="Guía: El Camino hacia Mí"
+           data-template-id="tpl-camino">
+        🌻 <span class="node-label">Guía "El Camino hacia Mí"</span>
+      </div>
 
-      <!-- Punto Principal B -->
-      <div class="node node-main" style="left: 700px; top: 350px;" data-x="700" data-y="350" 
+      <!-- 4. Nodo Principal B -->
+      <div class="node node-main" style="left: 700px; top: 360px;" data-x="700" data-y="360" 
            data-title="B - Motivando a Actores Comunitarios a ser Puente" 
-           data-desc="Esta guía brinda una orientación práctica para acompañar a personas interesadas en brindar contención a quienes atraviesan una crisis existencial o contemplan el suicidio.&#10;Sus destinatarios principales son los actores comunitarios —como referentes vecinales, de fe, clubes deportivos y depositarios de saberes tradicionales— quienes, desde la confianza y la cercanía, pueden convertirse en un puente vivo entre el dolor de un vecino, la comunidad que lo abraza y el sistema de salud.">
+           data-template-id="tpl-b">
         B <span class="node-label">Motivando a Actores Comunitarios a ser Puente</span>
       </div>
 
-      <!-- 4. Punto Verde (B): Alfabetización y sensibilización comunitaria -->
-      <div class="node node-green" style="left: 700px; top: 210px;" data-x="700" data-y="210"
+      <!-- 6. Nodo Verde (B): Alfabetización y sensibilización comunitaria -->
+      <div class="node node-green" style="left: 700px; top: 235px;" data-x="700" data-y="235"
            data-title="Alfabetización y sensibilización comunitaria"
-           data-embed-id="canva-b">
+           data-template-id="tpl-canva-b">
         ✦ <span class="node-label node-label-green">Alfabetización y sensibilización comunitaria</span>
       </div>
 
-      <!-- Punto Principal C -->
-      <div class="node node-main" style="left: 1300px; top: 500px;" data-x="1300" data-y="500" 
-           data-title="C - Promoción de lo vital e intervención situacional" 
-           data-desc="Propuesta operativa de AAFASUAC (Protocolo en territorio):&#10;- Resguardar la privacidad de la persona y la seguridad del entorno; acompañar sin invadir.&#10;- Explorar la presencia de ideación o planificación suicida, el acceso a medios letales y la solidez de la red de apoyo.&#10;- Elaborar un plan de contención in situ con la persona">
-        C <span class="node-label">Promoción de lo vital e intervención situacional</span>
+      <!-- 9. Nodo Amarillo: Factores de Riesgo Observados -->
+      <div class="node node-branch" style="left: 940px; top: 185px;" data-x="940" data-y="185"
+           data-title="Factores de Riesgo Observados"
+           data-template-id="tpl-riesgo">
+        📋 <span class="node-label">Factores de Riesgo Observados</span>
       </div>
 
-      <!-- Rama Secundaria C -->
-      <div class="node node-branch" style="left: 1100px; top: 280px;" data-x="1100" data-y="280" 
-           data-title="Dato Extra" data-desc="Detalles adicionales sobre la red de asistencia.">
-        + <span class="node-label">Recursos Locales</span>
+      <!-- 5 y 7. Nodo Principal C (con etiqueta inclinada) -->
+      <div class="node node-main" style="left: 1280px; top: 520px;" data-x="1280" data-y="520" 
+           data-title="C - Promoción de lo vital e intervención situacional (Prevención y posvención)" 
+           data-template-id="tpl-c">
+        C <span class="node-label label-angle-right">Promoción de lo vital e intervención situacional</span>
       </div>
 
     </div>
@@ -218,41 +283,121 @@
   <!-- Ventana Modal Centrada -->
   <div id="modal-overlay" class="modal-overlay">
     <div class="modal-content">
+      <div class="modal-header-deco">
+        <span style="font-size: 24px;">🌻</span>
+        <h2 id="modal-title">Título</h2>
+      </div>
       <button class="close-btn" id="btn-close">&times;</button>
-      <h2 id="modal-title" class="modal-title">Título</h2>
-      <div id="modal-body" class="modal-body">Cargando...</div>
+      <div id="modal-body" class="modal-body-wrapper">Cargando...</div>
     </div>
   </div>
 
-  <!-- Plantilla Embed Canva (A) -->
-  <template id="canva-a">
-    <div style="position: relative; width: 100%; height: 0; padding-top: 56.2500%; padding-bottom: 0; box-shadow: 0 2px 8px 0 rgba(63,69,81,0.16); margin-top: 1em; margin-bottom: 0.9em; overflow: hidden; border-radius: 8px;">
+  <!-- PLANTILLA A -->
+  <template id="tpl-a">
+    <p>Antes de realizar cualquier acción en la prevención del suicidio, se requiere un ejercicio de introspección personal. Bajo la certeza de que nadie da lo que no tiene, conectar con uno mismo es el punto de partida para desarrollar la presencia plena que el otro necesita. Solo cuando contamos con esa capacidad interna logramos constituirnos en un alojamiento afectivo genuino frente a quien sufre su existencia, siendo un sostén firme en el momento más delicado: cuando la persona contempla renunciar a la vida.</p>
+    <div class="card-footer-deco">
+      <span>🌉 Puentes de Poder Comunitario</span>
+      <span>🌻 Presencia Plena</span>
+    </div>
+  </template>
+
+  <!-- PLANTILLA B -->
+  <template id="tpl-b">
+    <p>Esta guía brinda una orientación práctica para acompañar a personas interesadas en brindar contención a quienes atraviesan una crisis existencial o contemplan el suicidio, como una posibilidad.</p>
+    <div class="card-footer-deco">
+      <span>🌉 Puentes de Poder Comunitario</span>
+      <span>🌻 Red Comunitaria</span>
+    </div>
+  </template>
+
+  <!-- PLANTILLA C -->
+  <template id="tpl-c">
+    <p style="font-weight: bold; color: #702C02; margin-bottom: 10px;">Propuesta operativa de AAFASUAC (Protocolo en territorio):</p>
+    <ul style="padding-left: 20px; display: flex; flex-direction: column; gap: 8px;">
+      <li>Resguardar la privacidad de la persona y la seguridad del entorno; acompañar sin invadir.</li>
+      <li>Explorar la presencia de ideación o planificación suicida, el acceso a medios letales y la solidez de la red de apoyo.</li>
+      <li>Elaborar un plan de contención in situ con la persona</li>
+    </ul>
+    <div class="card-footer-deco">
+      <span>🌉 Puentes de Poder Comunitario</span>
+      <span>🌻 Cuidado de la Vida</span>
+    </div>
+  </template>
+
+  <!-- PLANTILLA CANVA A (Solo incrustación) -->
+  <template id="tpl-canva-a">
+    <div style="position: relative; width: 100%; height: 0; padding-top: 56.2500%; padding-bottom: 0; box-shadow: 0 2px 8px 0 rgba(63,69,81,0.16); overflow: hidden; border-radius: 8px;">
       <iframe loading="lazy" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border: none; padding: 0; margin: 0;"
         src="https://www.canva.com/design/DAHY8mNb2Zc/ueUB9g-3JLhAjzbjBXNkyw/view?embed" allowfullscreen="allowfullscreen" allow="fullscreen">
       </iframe>
     </div>
-    <a href="https://www.canva.com/design/DAHY8mNb2Zc/ueUB9g-3JLhAjzbjBXNkyw/view?utm_content=DAHY8mNb2Zc&amp;utm_campaign=designshare&amp;utm_medium=embeds&amp;utm_source=link" target="_blank" rel="noopener" style="color: #246302; font-weight: bold; text-decoration: underline;">
-      Introspección inicial: Respóndete estas preguntas con absoluta sinceridad y respeto a ti mismo: ¿Quiero hacer ese acercamiento o me pesa? ¿Me motiva la claridad o el sobre esfuerzo? ¿Lo hago desde mi Ser Integral o porque creo que debo hacerlo, aunque no...
-    </a>
   </template>
 
-  <!-- 4. Plantilla Embed Canva (B) -->
-  <template id="canva-b">
-    <div style="position: relative; width: 100%; height: 0; padding-top: 56.2500%; padding-bottom: 0; box-shadow: 0 2px 8px 0 rgba(63,69,81,0.16); margin-top: 1em; margin-bottom: 0.9em; overflow: hidden; border-radius: 8px;">
+  <!-- PLANTILLA CANVA B (Solo incrustación) -->
+  <template id="tpl-canva-b">
+    <div style="position: relative; width: 100%; height: 0; padding-top: 56.2500%; padding-bottom: 0; box-shadow: 0 2px 8px 0 rgba(63,69,81,0.16); overflow: hidden; border-radius: 8px;">
       <iframe loading="lazy" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border: none; padding: 0; margin: 0;"
         src="https://www.canva.com/design/DAHY98KVsVY/Xlxq0Bct9Y1F2CGowFJGMw/view?embed" allowfullscreen="allowfullscreen" allow="fullscreen">
       </iframe>
     </div>
-    <a href="https://www.canva.com/design/DAHY98KVsVY/Xlxq0Bct9Y1F2CGowFJGMw/view?utm_content=DAHY98KVsVY&amp;utm_campaign=designshare&amp;utm_medium=embeds&amp;utm_source=link" target="_blank" rel="noopener" style="color: #246302; font-weight: bold; text-decoration: underline;">
-      Alfabetización y sensibilización comunitaria
-    </a>
+  </template>
+
+  <!-- 3. PLANTILLA GUÍA EL CAMINO HACIA MÍ -->
+  <template id="tpl-camino">
+    <div style="background: #f9f6ee; border-left: 5px solid #ffdd1c; padding: 16px; border-radius: 8px;">
+      <h3 style="color: #702C02; margin-bottom: 10px;">Instrucciones de acceso y uso:</h3>
+      <ol style="padding-left: 20px; display: flex; flex-direction: column; gap: 8px; color: #3a2618;">
+        <li>Al presionar el botón inferior, se abrirá la herramienta interactiva <strong>"El Camino hacia Mí"</strong> en una nueva pestaña.</li>
+        <li>Si la plataforma te solicita autorización de Google la primera vez, acepta los permisos para habilitar tu espacio personal de registro.</li>
+        <li>Completa cada paso de reflexión con calma; tus respuestas te permitirán generar tu código o identificador de seguimiento personal.</li>
+      </ol>
+    </div>
+    <div style="text-align: center;">
+      <a href="https://script.google.com/macros/s/AKfycbwxvJgDSA3Iu0wvTGMUMXni5ILPQ2XpuS17ZW4YuH5tfQcPABS9Zb0FFd3yVTKnBWh99Q/exec" 
+         target="_blank" rel="noopener" class="action-btn">
+        🌻 Ingresar a Guía "El Camino hacia Mí" ➔
+      </a>
+    </div>
+  </template>
+
+  <!-- 9. PLANTILLA FORMULARIO FACTORES DE RIESGO -->
+  <template id="tpl-riesgo">
+    <form id="risk-form" class="risk-form">
+      <div class="risk-input-group">
+        <label for="id-puente">ID del Puente:</label>
+        <input type="text" id="id-puente" name="idPuente" placeholder="Ingresa el ID o código del Puente" required>
+      </div>
+
+      <p style="font-weight: bold; color: #246302;">Marca los Factores de Riesgo que observas:</p>
+
+      <div class="risk-section-title">FR. DE LA PERSONA</div>
+      <label class="risk-item"><input type="checkbox" name="colB" value="Sí"> <span>Piensa en el suicidio, o se lo dijo a alguien.</span></label>
+      <label class="risk-item"><input type="checkbox" name="colC" value="Sí"> <span>Tiene un plan detallado de cómo lo hará.</span></label>
+      <label class="risk-item"><input type="checkbox" name="colD" value="Sí"> <span>Se muestra distante, absorto en sus pensamientos.</span></label>
+      <label class="risk-item"><input type="checkbox" name="colE" value="Sí"> <span>Cuenta que tiene problemas con el alcohol u otras sustancias.</span></label>
+      <label class="risk-item"><input type="checkbox" name="colF" value="Sí"> <span>Tuvo intentos de suicidios previos.</span></label>
+      <label class="risk-item"><input type="checkbox" name="colG" value="Sí"> <span>Y/o, tiene antecedentes familiares de suicidios o trastornos psiquiátricos.</span></label>
+      <label class="risk-item"><input type="checkbox" name="colH" value="Sí"> <span>Mala salud física</span></label>
+      <label class="risk-item"><input type="checkbox" name="colI" value="Sí"> <span>Ningún o escaso apoyo afectivo.</span></label>
+
+      <div class="risk-section-title">FR. DEL ENTORNO</div>
+      <label class="risk-item"><input type="checkbox" name="colJ" value="Sí"> <span>Situación económica adversa.</span></label>
+      <label class="risk-item"><input type="checkbox" name="colK" value="Sí"> <span>Cese laboral o escolar.</span></label>
+      <label class="risk-item"><input type="checkbox" name="colL" value="Sí"> <span>Familia hostil, desamparo social.</span></label>
+      <label class="risk-item"><input type="checkbox" name="colM" value="Sí"> <span>Sufre por Bullying, (acoso laboral, escolar o violencia de género)</span></label>
+
+      <button type="submit" class="action-btn" style="width: 100%; text-align: center;">📤 Enviar Registro a la Planilla</button>
+      <div id="form-status" class="form-status"></div>
+    </form>
   </template>
 
   <script>
     const elem = document.getElementById('scene');
     const viewport = document.getElementById('viewport');
     
-    // Configuración de Panzoom adaptativa para móviles
+    // IMPORTANTE: Reemplaza esta URL con la URL de tu Web App de Google Apps Script (ver instrucciones)
+    const GOOGLE_SCRIPT_URL = "PEGA_AQUI_LA_URL_DE_TU_APPS_SCRIPT";
+
     const initialScale = window.innerWidth < 768 ? 0.5 : 0.8;
 
     const panzoom = Panzoom(elem, {
@@ -278,30 +423,81 @@
     // Interacción al hacer clic en los Nodos
     document.querySelectorAll('.node').forEach(node => {
       node.addEventListener('click', (e) => {
-        if (node.tagName.toLowerCase() === 'a') return;
-
         e.stopPropagation();
         const x = parseFloat(node.getAttribute('data-x'));
         const y = parseFloat(node.getAttribute('data-y'));
         const title = node.getAttribute('data-title');
-        const embedId = node.getAttribute('data-embed-id');
+        const templateId = node.getAttribute('data-template-id');
 
         focusNode(x, y, window.innerWidth < 768 ? 1.4 : 1.8);
 
         document.getElementById('modal-title').innerText = title;
         
         const modalBody = document.getElementById('modal-body');
-        if (embedId) {
-          const template = document.getElementById(embedId);
-          modalBody.innerHTML = '';
-          modalBody.appendChild(template.content.cloneNode(true));
-        } else {
-          modalBody.innerText = node.getAttribute('data-desc');
+        const template = document.getElementById(templateId);
+        modalBody.innerHTML = '';
+        modalBody.appendChild(template.content.cloneNode(true));
+
+        // Si se abrió el formulario de riesgos, activar el envío
+        if (templateId === 'tpl-riesgo') {
+          attachRiskFormListener();
         }
 
         document.getElementById('modal-overlay').classList.add('active');
       });
     });
+
+    // Lógica de envío del formulario hacia Google Sheets
+    function attachRiskFormListener() {
+      const form = document.getElementById('risk-form');
+      const statusDiv = document.getElementById('form-status');
+
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        if (GOOGLE_SCRIPT_URL === "PEGA_AQUI_LA_URL_DE_TU_APPS_SCRIPT") {
+          statusDiv.style.color = "#d32f2f";
+          statusDiv.innerText = "⚠️ Falta configurar la URL del Apps Script en el código.";
+          return;
+        }
+
+        statusDiv.style.color = "#702C02";
+        statusDiv.innerText = "Enviando datos al registro...";
+
+        const formData = new FormData(form);
+        const payload = {
+          colA: formData.get('idPuente'),
+          colB: formData.get('colB') ? "Sí" : "No",
+          colC: formData.get('colC') ? "Sí" : "No",
+          colD: formData.get('colD') ? "Sí" : "No",
+          colE: formData.get('colE') ? "Sí" : "No",
+          colF: formData.get('colF') ? "Sí" : "No",
+          colG: formData.get('colG') ? "Sí" : "No",
+          colH: formData.get('colH') ? "Sí" : "No",
+          colI: formData.get('colI') ? "Sí" : "No",
+          colJ: formData.get('colJ') ? "Sí" : "No",
+          colK: formData.get('colK') ? "Sí" : "No",
+          colL: formData.get('colL') ? "Sí" : "No",
+          colM: formData.get('colM') ? "Sí" : "No"
+        };
+
+        fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        })
+        .then(() => {
+          statusDiv.style.color = "#246302";
+          statusDiv.innerText = "✅ ¡Factores de riesgo registrados con éxito!";
+          form.reset();
+        })
+        .catch(() => {
+          statusDiv.style.color = "#d32f2f";
+          statusDiv.innerText = "❌ Error al enviar los datos. Intenta nuevamente.";
+        });
+      });
+    }
 
     // Controles manuales y cierre
     document.getElementById('btn-reset').addEventListener('click', () => {
