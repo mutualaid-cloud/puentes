@@ -217,7 +217,7 @@
           <path id="title-curve-path" d="M 100 660 Q 720 350 1340 660" />
         </defs>
 
-        <!-- 1. Arco del Puente Principal más abajo (#702C02) -->
+        <!-- Arco del Puente Principal (#702C02) -->
         <path d="M 120 610 Q 720 300 1320 610" class="bridge-path" />
         
         <!-- Títulos Curvados siguiendo la estructura del puente -->
@@ -237,26 +237,22 @@
           </textPath>
         </text>
 
-        <!-- RAMAS LADO IZQUIERDO (A y B) -->
-        <!-- Rama Verde desde A (120,610) hasta Introspección Inicial (240,470) -->
+        <!-- CADENA LADO IZQUIERDO (A) -->
         <path d="M 120 610 L 240 470" class="branch-green-1" />
-        <!-- Sub-rama amarilla desde Introspección (240,470) hasta Guía El Camino hacia Mí (360,340) -->
         <path d="M 240 470 L 360 340" class="branch-yellow" />
 
-        <!-- Rama Verde desde B (720,455) hacia Alfabetización (720,320) -->
-        <path d="M 720 455 L 720 320" class="branch-green-1" />
-        <!-- 1. Rama Amarilla hacia la IZQUIERDA desde Alfabetización (720,320) hacia Factores de Riesgo (500,255) -->
-        <path d="M 720 320 L 500 255" class="branch-yellow" />
+        <!-- RAMAS CENTRO (B) -->
+        <path d="M 720 455 L 720 300" class="branch-green-1" />
+        <!-- 1. Rama Amarilla bajada a la misma altura (y=340) que Guía El Camino hacia Mí -->
+        <path d="M 720 300 L 520 340" class="branch-yellow" />
 
-        <!-- RAMAS LADO DERECHO (C) -->
-        <!-- 2. Rama Verde 1 desde el arco cerca de C (1050,500) hacia ¿Qué tener en cuenta siempre? (980,350) -->
-        <path d="M 1050 500 L 980 350" class="branch-green-1" />
-        
-        <!-- 3. Rama Verde 2 desde el arco cerca de C (1190,555) hacia Crisis suicida aguda (1150,415) -->
-        <path d="M 1190 555 L 1150 415" class="branch-green-2" />
-
-        <!-- 4. Rama Amarilla desde C (1320,610) hacia Posvención (1320,470) -->
-        <path d="M 1320 610 L 1320 470" class="branch-yellow" />
+        <!-- 2 y 3. CADENA UNIDA EN C (Lado Derecho, en espejo a A, con amarillo arriba) -->
+        <!-- Tramo 1: desde C (1320,610) hacia Nodo Verde 1 (1210,490) -->
+        <path d="M 1320 610 L 1210 490" class="branch-green-1" />
+        <!-- Tramo 2: desde Nodo Verde 1 (1210,490) hacia Nodo Verde 2 (1100,375) -->
+        <path d="M 1210 490 L 1100 375" class="branch-green-2" />
+        <!-- Tramo 3 (Amarillo arriba): desde Nodo Verde 2 (1100,375) hacia Nodo Amarillo (990,260) -->
+        <path d="M 1100 375 L 990 260" class="branch-yellow" />
       </svg>
 
       <!-- NODO PRINCIPAL A -->
@@ -273,7 +269,7 @@
         ✦ <span class="node-label node-label-green">Introspección Inicial</span>
       </div>
 
-      <!-- Botón Amarillo: Guía El Camino hacia Mí -->
+      <!-- Botón Amarillo (A): Guía El Camino hacia Mí (y = 340) -->
       <div class="node node-branch" style="left: 360px; top: 340px;" data-x="360" data-y="340"
            data-title="Guía: El Camino hacia Mí"
            data-template-id="tpl-camino">
@@ -288,35 +284,36 @@
       </div>
 
       <!-- Nodo Verde (B): Alfabetización y sensibilización comunitaria -->
-      <div class="node node-green-1" style="left: 720px; top: 320px;" data-x="720" data-y="320"
+      <div class="node node-green-1" style="left: 720px; top: 300px;" data-x="720" data-y="300"
            data-title="Alfabetización y sensibilización comunitaria"
            data-template-id="tpl-canva-b">
         ✦ <span class="node-label node-label-green node-label-top">Alfabetización y sensibilización comunitaria</span>
       </div>
 
-      <!-- 1. Nodo Amarillo a la IZQUIERDA: Factores de Riesgo Observados -->
-      <div class="node node-branch" style="left: 500px; top: 255px;" data-x="500" data-y="255"
+      <!-- 1. Nodo Amarillo (B): Factores de Riesgo Observados (A la misma altura y = 340) -->
+      <div class="node node-branch" style="left: 520px; top: 340px;" data-x="520" data-y="340"
            data-title="Factores de Riesgo Observados"
            data-template-id="tpl-riesgo">
-        📋 <span class="node-label node-label-top">Factores de Riesgo Observados</span>
+        📋 <span class="node-label">Factores de Riesgo Observados</span>
       </div>
 
-      <!-- 2. Nodo Verde 1 (C): ¿Qué tener en cuenta siempre? -->
-      <div class="node node-green-1" style="left: 980px; top: 350px;" data-x="980" data-y="350"
+      <!-- 2 y 3. CADENA UNIDA DE C -->
+      <!-- Primer escalón desde C (Verde 1): ¿Qué tener en cuenta siempre? -->
+      <div class="node node-green-1" style="left: 1210px; top: 490px;" data-x="1210" data-y="490"
            data-title="¿Qué tener en cuenta siempre?"
            data-template-id="tpl-c-siempre">
-        🛡️ <span class="node-label node-label-green node-label-top">¿Qué tener en cuenta siempre?</span>
+        🛡️ <span class="node-label node-label-green">¿Qué tener en cuenta siempre?</span>
       </div>
 
-      <!-- 3. Nodo Verde 2 (C): Crisis suicida aguda -->
-      <div class="node node-green-2" style="left: 1150px; top: 415px;" data-x="1150" data-y="415"
+      <!-- Segundo escalón unido (Verde 2): Crisis suicida aguda -->
+      <div class="node node-green-2" style="left: 1100px; top: 375px;" data-x="1100" data-y="375"
            data-title="¿Qué hacer si la persona entra en crisis suicida aguda durante la contención?"
            data-template-id="tpl-c-crisis">
         🚨 <span class="node-label node-label-green node-label-top">Crisis suicida aguda<br>durante la contención</span>
       </div>
 
-      <!-- 4. Nodo Amarillo (C): Posvención -->
-      <div class="node node-branch" style="left: 1320px; top: 470px;" data-x="1320" data-y="470"
+      <!-- Tercer escalón arriba (Amarillo): Posvención -->
+      <div class="node node-branch" style="left: 990px; top: 260px;" data-x="990" data-y="260"
            data-title="Posvención: ¿Qué hacer si, a pesar de todo, el suicidio ocurre?"
            data-template-id="tpl-c-posvencion">
         🕯️ <span class="node-label node-label-top">Posvención</span>
@@ -376,7 +373,7 @@
     </div>
   </template>
 
-  <!-- 2. PLANTILLA: ¿Qué tener en cuenta siempre? -->
+  <!-- PLANTILLA: ¿Qué tener en cuenta siempre? -->
   <template id="tpl-c-siempre">
     <ul style="padding-left: 20px; display: flex; flex-direction: column; gap: 10px;">
       <li><strong>Privacidad y seguridad:</strong> Resguardar la intimidad de la persona y asegurar que el entorno físico esté libre de peligros.</li>
@@ -392,7 +389,7 @@
     </div>
   </template>
 
-  <!-- 3. PLANTILLA: Crisis suicida aguda -->
+  <!-- PLANTILLA: Crisis suicida aguda -->
   <template id="tpl-c-crisis">
     <p style="font-weight: bold; color: #702C02; margin-bottom: 12px;">Si el riesgo es inminente mientras estás acompañando a la persona, el objetivo pasa a ser proteger su integridad física hasta que llegue la asistencia profesional:</p>
     <ol style="padding-left: 20px; display: flex; flex-direction: column; gap: 10px;">
@@ -409,7 +406,7 @@
     </div>
   </template>
 
-  <!-- 4. PLANTILLA: Posvención -->
+  <!-- PLANTILLA: Posvención -->
   <template id="tpl-c-posvencion">
     <p style="font-weight: bold; color: #702C02; margin-bottom: 12px;">Cuando un suicidio se concreta, el impacto emocional golpea a toda la familia y al barrio. En esta etapa, el rol del Puente se orienta a cuidar a quienes quedan y a cuidarse a sí mismo:</p>
     <ul style="padding-left: 20px; display: flex; flex-direction: column; gap: 10px;">
