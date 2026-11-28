@@ -49,7 +49,7 @@
 
     /* Título dinámico */
     .map-title {
-      position: absolute; top: 85px; left: 50%; transform: translateX(-50%);
+      position: absolute; top: 75px; left: 50%; transform: translateX(-50%);
       font-size: 40px; font-weight: 800; color: #4a1f02; text-transform: uppercase;
       letter-spacing: 2px; text-shadow: 0 2px 5px rgba(255,255,255,0.9);
       white-space: nowrap; pointer-events: none; z-index: 2;
@@ -89,15 +89,29 @@
     .node-green-2 { background: #3b7a1e; border: 2px solid #ffffff; width: 44px; height: 44px; font-size: 16px; }
     .node-branch { background: #ffdd1c; color: #333; width: 42px; height: 42px; font-size: 15px; border: 2px solid #702C02; }
 
-    /* Etiquetas de las ramas secundarias */
+    /* Etiquetas Base */
     .node-label {
-      position: absolute; top: 50px; left: 50%; transform: translateX(-50%);
+      position: absolute; top: 48px; left: 50%; transform: translateX(-50%);
       white-space: nowrap; background: rgba(255,255,255,0.95); padding: 4px 9px;
       border-radius: 6px; font-size: 12px; font-weight: bold; color: #702C02;
       box-shadow: 0 2px 6px rgba(0,0,0,0.18); text-align: center;
     }
     .node-label-green { color: #246302; }
-    .node-label-top { top: auto; bottom: 50px; }
+    .node-label-top { top: auto; bottom: 48px; }
+
+    /* Etiquetas inclinadas siguiendo la dirección del puente y ramas */
+    .tilt-left {
+      transform: translateX(-50%) rotate(-18deg);
+    }
+    .tilt-right {
+      transform: translateX(-50%) rotate(18deg);
+    }
+    .tilt-left-slight {
+      transform: translateX(-50%) rotate(-10deg);
+    }
+    .tilt-right-slight {
+      transform: translateX(-50%) rotate(10deg);
+    }
 
     /* Ventana Modal Centrada */
     .modal-overlay {
@@ -237,22 +251,19 @@
           </textPath>
         </text>
 
-        <!-- CADENA LADO IZQUIERDO (A) -->
-        <path d="M 120 610 L 240 470" class="branch-green-1" />
-        <path d="M 240 470 L 360 340" class="branch-yellow" />
+        <!-- CADENA LADO IZQUIERDO (A): (+120px X, -135px Y por tramo -> 48.3 grados) -->
+        <path d="M 120 610 L 240 475" class="branch-green-1" />
+        <path d="M 240 475 L 360 340" class="branch-yellow" />
 
         <!-- RAMAS CENTRO (B) -->
-        <path d="M 720 455 L 720 300" class="branch-green-1" />
-        <!-- 1. Rama Amarilla bajada a la misma altura (y=340) que Guía El Camino hacia Mí -->
-        <path d="M 720 300 L 520 340" class="branch-yellow" />
+        <path d="M 720 455 L 720 270" class="branch-green-1" />
+        <!-- Rama Amarilla bajada a y=340 (misma altura que Guía El Camino hacia Mí) -->
+        <path d="M 720 270 L 530 340" class="branch-yellow" />
 
-        <!-- 2 y 3. CADENA UNIDA EN C (Lado Derecho, en espejo a A, con amarillo arriba) -->
-        <!-- Tramo 1: desde C (1320,610) hacia Nodo Verde 1 (1210,490) -->
-        <path d="M 1320 610 L 1210 490" class="branch-green-1" />
-        <!-- Tramo 2: desde Nodo Verde 1 (1210,490) hacia Nodo Verde 2 (1100,375) -->
-        <path d="M 1210 490 L 1100 375" class="branch-green-2" />
-        <!-- Tramo 3 (Amarillo arriba): desde Nodo Verde 2 (1100,375) hacia Nodo Amarillo (990,260) -->
-        <path d="M 1100 375 L 990 260" class="branch-yellow" />
+        <!-- CADENA LADO DERECHO (C): Exactamente el mismo ángulo simétrico (-120px X, -135px Y por tramo) -->
+        <path d="M 1320 610 L 1200 475" class="branch-green-1" />
+        <path d="M 1200 475 L 1080 340" class="branch-green-2" />
+        <path d="M 1080 340 L 960 205" class="branch-yellow" />
       </svg>
 
       <!-- NODO PRINCIPAL A -->
@@ -263,17 +274,17 @@
       </div>
 
       <!-- Nodo Verde (A): Introspección Inicial -->
-      <div class="node node-green-1" style="left: 240px; top: 470px;" data-x="240" data-y="470"
+      <div class="node node-green-1" style="left: 240px; top: 475px;" data-x="240" data-y="475"
            data-title="Introspección Inicial"
            data-template-id="tpl-canva-a">
-        ✦ <span class="node-label node-label-green">Introspección Inicial</span>
+        ✦ <span class="node-label node-label-green tilt-left">Introspección Inicial</span>
       </div>
 
       <!-- Botón Amarillo (A): Guía El Camino hacia Mí (y = 340) -->
       <div class="node node-branch" style="left: 360px; top: 340px;" data-x="360" data-y="340"
            data-title="Guía: El Camino hacia Mí"
            data-template-id="tpl-camino">
-        🌻 <span class="node-label node-label-top">Guía "El Camino hacia Mí"</span>
+        🌻 <span class="node-label node-label-top tilt-left-slight">Guía "El Camino hacia Mí"</span>
       </div>
 
       <!-- NODO PRINCIPAL B -->
@@ -284,39 +295,39 @@
       </div>
 
       <!-- Nodo Verde (B): Alfabetización y sensibilización comunitaria -->
-      <div class="node node-green-1" style="left: 720px; top: 300px;" data-x="720" data-y="300"
+      <div class="node node-green-1" style="left: 720px; top: 270px;" data-x="720" data-y="270"
            data-title="Alfabetización y sensibilización comunitaria"
            data-template-id="tpl-canva-b">
         ✦ <span class="node-label node-label-green node-label-top">Alfabetización y sensibilización comunitaria</span>
       </div>
 
-      <!-- 1. Nodo Amarillo (B): Factores de Riesgo Observados (A la misma altura y = 340) -->
-      <div class="node node-branch" style="left: 520px; top: 340px;" data-x="520" data-y="340"
+      <!-- Nodo Amarillo (B): Factores de Riesgo Observados (Misma altura y = 340) -->
+      <div class="node node-branch" style="left: 530px; top: 340px;" data-x="530" data-y="340"
            data-title="Factores de Riesgo Observados"
            data-template-id="tpl-riesgo">
-        📋 <span class="node-label">Factores de Riesgo Observados</span>
+        📋 <span class="node-label node-label-top tilt-left-slight">Factores de Riesgo Observados</span>
       </div>
 
-      <!-- 2 y 3. CADENA UNIDA DE C -->
-      <!-- Primer escalón desde C (Verde 1): ¿Qué tener en cuenta siempre? -->
-      <div class="node node-green-1" style="left: 1210px; top: 490px;" data-x="1210" data-y="490"
+      <!-- CADENA SIMÉTRICA DE C (Mismo ángulo que A, amarillo arriba) -->
+      <!-- Escalón 1 (Verde 1): ¿Qué tener en cuenta siempre? -->
+      <div class="node node-green-1" style="left: 1200px; top: 475px;" data-x="1200" data-y="475"
            data-title="¿Qué tener en cuenta siempre?"
            data-template-id="tpl-c-siempre">
-        🛡️ <span class="node-label node-label-green">¿Qué tener en cuenta siempre?</span>
+        🛡️ <span class="node-label node-label-green tilt-right">¿Qué tener en cuenta siempre?</span>
       </div>
 
-      <!-- Segundo escalón unido (Verde 2): Crisis suicida aguda -->
-      <div class="node node-green-2" style="left: 1100px; top: 375px;" data-x="1100" data-y="375"
+      <!-- Escalón 2 (Verde 2): Crisis suicida aguda (y = 340) -->
+      <div class="node node-green-2" style="left: 1080px; top: 340px;" data-x="1080" data-y="340"
            data-title="¿Qué hacer si la persona entra en crisis suicida aguda durante la contención?"
            data-template-id="tpl-c-crisis">
-        🚨 <span class="node-label node-label-green node-label-top">Crisis suicida aguda<br>durante la contención</span>
+        🚨 <span class="node-label node-label-green tilt-right">Crisis suicida aguda<br>durante la contención</span>
       </div>
 
-      <!-- Tercer escalón arriba (Amarillo): Posvención -->
-      <div class="node node-branch" style="left: 990px; top: 260px;" data-x="990" data-y="260"
+      <!-- Escalón 3 arriba (Amarillo): Posvención (y = 205) -->
+      <div class="node node-branch" style="left: 960px; top: 205px;" data-x="960" data-y="205"
            data-title="Posvención: ¿Qué hacer si, a pesar de todo, el suicidio ocurre?"
            data-template-id="tpl-c-posvencion">
-        🕯️ <span class="node-label node-label-top">Posvención</span>
+        🕯️ <span class="node-label node-label-top tilt-right-slight">Posvención</span>
       </div>
 
       <!-- NODO PRINCIPAL C -->
