@@ -23,18 +23,29 @@
       filter: drop-shadow(0 2px 5px rgba(0,0,0,0.2));
     }
 
-    /* Barra Superior de Control */
+    /* Barra Superior de Control y Navegación Paso a Paso */
     .controls {
       position: absolute; top: 15px; left: 15px; z-index: 100;
-      background: rgba(255, 255, 255, 0.95); padding: 8px 12px;
-      border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-      display: flex; gap: 8px; align-items: center;
+      background: rgba(255, 255, 255, 0.96); padding: 8px 12px;
+      border-radius: 10px; box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+      border: 2px solid #702C02;
     }
     .controls button {
-      padding: 8px 12px; border: none; background: #702C02; color: white;
-      border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;
+      padding: 7px 11px; border: none; background: #702C02; color: white;
+      border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 13px;
+      transition: all 0.2s;
     }
-    .controls button:hover { background: #501f01; }
+    .controls button:hover:not(:disabled) { background: #501f01; transform: translateY(-1px); }
+    .controls button:disabled { background: #ccc; cursor: not-allowed; opacity: 0.7; }
+    .controls button.nav-step-btn { background: #246302; }
+    .controls button.nav-step-btn:hover:not(:disabled) { background: #194701; }
+
+    .step-indicator {
+      font-size: 12.5px; font-weight: bold; color: #702C02;
+      padding: 4px 8px; background: #fff9db; border-radius: 6px;
+      border: 1px solid #ffdd1c;
+    }
 
     /* Contenedor con Background personalizado */
     #viewport { 
@@ -49,7 +60,7 @@
 
     /* Título dinámico */
     .map-title {
-      position: absolute; top: 75px; left: 50%; transform: translateX(-50%);
+      position: absolute; top: 80px; left: 50%; transform: translateX(-50%);
       font-size: 40px; font-weight: 800; color: #4a1f02; text-transform: uppercase;
       letter-spacing: 2px; text-shadow: 0 2px 5px rgba(255,255,255,0.9);
       white-space: nowrap; pointer-events: none; z-index: 2;
@@ -80,10 +91,18 @@
       width: 52px; height: 52px; border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
       color: white; font-weight: bold; font-size: 18px; cursor: pointer;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.3); transition: transform 0.2s;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3); transition: transform 0.3s ease, box-shadow 0.3s ease;
       text-decoration: none;
     }
     .node:hover { transform: translate(-50%, -50%) scale(1.18); }
+
+    /* Efecto de círculo agrandado y resaltado al navegar paso a paso */
+    .node.active-step {
+      transform: translate(-50%, -50%) scale(1.38) !important;
+      box-shadow: 0 0 0 6px rgba(255, 221, 28, 0.85), 0 8px 20px rgba(0,0,0,0.45) !important;
+      z-index: 30;
+    }
+
     .node-main { background: #702C02; border: 2.5px solid #ffffff; }
     .node-green-1 { background: #246302; border: 2px solid #ffffff; width: 44px; height: 44px; font-size: 16px; }
     .node-green-2 { background: #3b7a1e; border: 2px solid #ffffff; width: 44px; height: 44px; font-size: 16px; }
@@ -100,18 +119,10 @@
     .node-label-top { top: auto; bottom: 48px; }
 
     /* Etiquetas inclinadas siguiendo la dirección del puente y ramas */
-    .tilt-left {
-      transform: translateX(-50%) rotate(-18deg);
-    }
-    .tilt-right {
-      transform: translateX(-50%) rotate(18deg);
-    }
-    .tilt-left-slight {
-      transform: translateX(-50%) rotate(-10deg);
-    }
-    .tilt-right-slight {
-      transform: translateX(-50%) rotate(10deg);
-    }
+    .tilt-left { transform: translateX(-50%) rotate(-18deg); }
+    .tilt-right { transform: translateX(-50%) rotate(18deg); }
+    .tilt-left-slight { transform: translateX(-50%) rotate(-10deg); }
+    .tilt-right-slight { transform: translateX(-50%) rotate(10deg); }
 
     /* Ventana Modal Centrada */
     .modal-overlay {
@@ -164,40 +175,57 @@
     }
 
     .action-btn {
-      display: inline-block; margin-top: 18px; padding: 12px 22px;
+      display: inline-block; margin-top: 14px; padding: 11px 20px;
       background: #246302; color: #fff; font-weight: bold;
       border-radius: 8px; text-decoration: none; border: 2px solid #ffdd1c;
-      cursor: pointer; font-size: 15px; transition: background 0.2s;
+      cursor: pointer; font-size: 14.5px; transition: background 0.2s;
     }
     .action-btn:hover { background: #1a4701; }
 
-    /* Estilos del Formulario de Factores de Riesgo */
-    .risk-form { display: flex; flex-direction: column; gap: 12px; }
-    .risk-input-group { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
-    .risk-input-group label { font-weight: bold; color: #702C02; }
-    .risk-input-group input {
-      padding: 10px; border: 2px solid #702C02; border-radius: 6px; font-size: 15px;
-    }
+    /* Estilos de la Actividad Práctica: Factores de Riesgo */
+    .risk-activity { display: flex; flex-direction: column; gap: 10px; }
     .risk-section-title {
       background: #ffdd1c; color: #702C02; font-weight: bold;
-      padding: 6px 12px; border-radius: 6px; margin-top: 8px;
+      padding: 6px 12px; border-radius: 6px; margin-top: 6px; font-size: 14px;
     }
     .risk-item {
       display: flex; align-items: flex-start; gap: 10px;
-      padding: 6px 8px; border-radius: 6px; background: #f9f6ee; cursor: pointer;
+      padding: 7px 10px; border-radius: 6px; background: #f9f6ee; cursor: pointer;
+      border: 1px solid transparent; transition: all 0.15s;
     }
-    .risk-item:hover { background: #f2ebd9; }
+    .risk-item:hover { background: #f2ebd9; border-color: #d6c8a9; }
     .risk-item input[type="checkbox"] {
       width: 18px; height: 18px; margin-top: 3px; accent-color: #246302; cursor: pointer;
     }
-    .form-status { margin-top: 10px; font-weight: bold; text-align: center; }
+
+    /* Banner y Resultado Destacado de Nivel de Riesgo */
+    .risk-result-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; margin-top: 15px; padding: 14px 16px;
+      border-radius: 10px; border: 2px solid #702C02; background: #f4f7f6;
+    }
+    .risk-badge {
+      padding: 8px 16px; border-radius: 8px; font-weight: 800; font-size: 16px;
+      text-transform: uppercase; letter-spacing: 0.5px; flex: 1; text-align: center;
+      transition: all 0.25s ease;
+    }
+    .risk-low { background: #e8f5e9; color: #1b5e20; border: 2px solid #2e7d32; }
+    .risk-obs { background: #fff8e1; color: #e65100; border: 2px solid #ff9800; }
+    .risk-high { background: #ffebee; color: #b71c1c; border: 2px solid #d32f2f; animation: pulseRisk 1.5s infinite; }
+
+    @keyframes pulseRisk {
+      0% { box-shadow: 0 0 0 0 rgba(211, 47, 47, 0.4); }
+      70% { box-shadow: 0 0 0 8px rgba(211, 47, 47, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(211, 47, 47, 0); }
+    }
 
     /* Optimización Celulares */
     @media (max-width: 768px) {
-      .top-logo { height: 45px; top: 10px; right: 10px; }
-      .controls { top: 10px; left: 10px; padding: 6px 10px; }
-      .controls button { font-size: 12px; padding: 6px 10px; }
-      .map-title { font-size: 25px; top: 75px; }
+      .top-logo { height: 42px; top: 10px; right: 10px; }
+      .controls { top: 10px; left: 10px; padding: 6px 8px; gap: 5px; max-width: calc(100vw - 65px); }
+      .controls button { font-size: 11px; padding: 5px 8px; }
+      .step-indicator { font-size: 11px; padding: 3px 6px; }
+      .map-title { font-size: 24px; top: 85px; }
       .node-label { font-size: 11px; padding: 3px 6px; }
       .modal-content { width: 95%; max-height: 90vh; }
       .modal-header-deco h2 { font-size: 16px; }
@@ -210,9 +238,13 @@
   <!-- Logo -->
   <img src="assets/logo.png" alt="Logo" class="top-logo">
 
-  <!-- Controles manuales -->
+  <!-- Barra Superior con Navegación Paso a Paso -->
   <div class="controls">
-    <button id="btn-reset">📍 Ver Todo el Mapa</button>
+    <button id="btn-reset">📍 Mapa Completo</button>
+    <button id="btn-prev" class="nav-step-btn" disabled>⬅️ Anterior</button>
+    <span id="step-indicator" class="step-indicator">Inicio</span>
+    <button id="btn-next" class="nav-step-btn">Siguiente ➡️</button>
+    <button id="btn-open-current" style="display: none; background: #ffdd1c; color: #4a1f02;">📖 Abrir Paso</button>
     <button id="btn-zoom-in">➕</button>
     <button id="btn-zoom-out">➖</button>
   </div>
@@ -251,90 +283,92 @@
           </textPath>
         </text>
 
-        <!-- CADENA LADO IZQUIERDO (A): (+120px X, -135px Y por tramo -> 48.3 grados) -->
+        <!-- CADENA LADO IZQUIERDO (A): (+120px X, -135px Y por tramo) -->
         <path d="M 120 610 L 240 475" class="branch-green-1" />
         <path d="M 240 475 L 360 340" class="branch-yellow" />
 
         <!-- RAMAS CENTRO (B) -->
         <path d="M 720 455 L 720 270" class="branch-green-1" />
-        <!-- Rama Amarilla bajada a y=340 (misma altura que Guía El Camino hacia Mí) -->
+        <!-- Rama Amarilla nivelada a y=340 -->
         <path d="M 720 270 L 530 340" class="branch-yellow" />
 
-        <!-- CADENA LADO DERECHO (C): Exactamente el mismo ángulo simétrico (-120px X, -135px Y por tramo) -->
-        <path d="M 1320 610 L 1200 475" class="branch-green-1" />
-        <path d="M 1200 475 L 1080 340" class="branch-green-2" />
-        <path d="M 1080 340 L 960 205" class="branch-yellow" />
+        <!-- CADENA LADO DERECHO (C): Más adentro y en el mismo ángulo espejo que A (-100px X, -113px Y por tramo) -->
+        <!-- Tramo 1: desde C (1320,610) hacia ¿Qué tener en cuenta siempre? (1220,497) -->
+        <path d="M 1320 610 L 1220 497" class="branch-green-1" />
+        <!-- Tramo 2: desde ¿Qué tener en cuenta? (1220,497) hacia Crisis suicida aguda (1120,384) -->
+        <path d="M 1220 497 L 1120 384" class="branch-green-2" />
+        <!-- Tramo 3: desde Crisis suicida aguda (1120,384) hacia Posvención (1020,270 -> misma altura que Alfabetización) -->
+        <path d="M 1120 384 L 1020 270" class="branch-yellow" />
       </svg>
 
-      <!-- NODO PRINCIPAL A -->
-      <div class="node node-main" style="left: 120px; top: 610px;" data-x="120" data-y="610" 
+      <!-- PASO 1: NODO PRINCIPAL A -->
+      <div class="node node-main" id="step-1" style="left: 120px; top: 610px;" data-step="1" data-x="120" data-y="610" 
            data-title="A - Ofresco Mi Presencia Plena y Genuina" 
            data-template-id="tpl-a">
         A
       </div>
 
-      <!-- Nodo Verde (A): Introspección Inicial -->
-      <div class="node node-green-1" style="left: 240px; top: 475px;" data-x="240" data-y="475"
+      <!-- PASO 2: Nodo Verde (A): Introspección Inicial -->
+      <div class="node node-green-1" id="step-2" style="left: 240px; top: 475px;" data-step="2" data-x="240" data-y="475"
            data-title="Introspección Inicial"
            data-template-id="tpl-canva-a">
         ✦ <span class="node-label node-label-green tilt-left">Introspección Inicial</span>
       </div>
 
-      <!-- Botón Amarillo (A): Guía El Camino hacia Mí (y = 340) -->
-      <div class="node node-branch" style="left: 360px; top: 340px;" data-x="360" data-y="340"
+      <!-- PASO 3: Botón Amarillo (A): Guía El Camino hacia Mí (y = 340) -->
+      <div class="node node-branch" id="step-3" style="left: 360px; top: 340px;" data-step="3" data-x="360" data-y="340"
            data-title="Guía: El Camino hacia Mí"
            data-template-id="tpl-camino">
         🌻 <span class="node-label node-label-top tilt-left-slight">Guía "El Camino hacia Mí"</span>
       </div>
 
-      <!-- NODO PRINCIPAL B -->
-      <div class="node node-main" style="left: 720px; top: 455px;" data-x="720" data-y="455" 
+      <!-- PASO 4: NODO PRINCIPAL B -->
+      <div class="node node-main" id="step-4" style="left: 720px; top: 455px;" data-step="4" data-x="720" data-y="455" 
            data-title="B - Motivando a Actores Comunitarios a ser Puente" 
            data-template-id="tpl-b">
         B
       </div>
 
-      <!-- Nodo Verde (B): Alfabetización y sensibilización comunitaria -->
-      <div class="node node-green-1" style="left: 720px; top: 270px;" data-x="720" data-y="270"
+      <!-- PASO 5: Nodo Verde (B): Alfabetización y sensibilización comunitaria (y = 270) -->
+      <div class="node node-green-1" id="step-5" style="left: 720px; top: 270px;" data-step="5" data-x="720" data-y="270"
            data-title="Alfabetización y sensibilización comunitaria"
            data-template-id="tpl-canva-b">
         ✦ <span class="node-label node-label-green node-label-top">Alfabetización y sensibilización comunitaria</span>
       </div>
 
-      <!-- Nodo Amarillo (B): Factores de Riesgo Observados (Misma altura y = 340) -->
-      <div class="node node-branch" style="left: 530px; top: 340px;" data-x="530" data-y="340"
-           data-title="Factores de Riesgo Observados"
+      <!-- PASO 6: Nodo Amarillo (B): Factores de Riesgo Observados (y = 340) -->
+      <div class="node node-branch" id="step-6" style="left: 530px; top: 340px;" data-step="6" data-x="530" data-y="340"
+           data-title="Factores de Riesgo Observados (Actividad Práctica)"
            data-template-id="tpl-riesgo">
         📋 <span class="node-label node-label-top tilt-left-slight">Factores de Riesgo Observados</span>
       </div>
 
-      <!-- CADENA SIMÉTRICA DE C (Mismo ángulo que A, amarillo arriba) -->
-      <!-- Escalón 1 (Verde 1): ¿Qué tener en cuenta siempre? -->
-      <div class="node node-green-1" style="left: 1200px; top: 475px;" data-x="1200" data-y="475"
+      <!-- PASO 7: NODO PRINCIPAL C -->
+      <div class="node node-main" id="step-7" style="left: 1320px; top: 610px;" data-step="7" data-x="1320" data-y="610" 
+           data-title="C - Promoción de lo vital e intervención situacional (Prevención y posvención)" 
+           data-template-id="tpl-c">
+        C
+      </div>
+
+      <!-- PASO 8: Escalón 1 de C (Verde 1): ¿Qué tener en cuenta siempre? -->
+      <div class="node node-green-1" id="step-8" style="left: 1220px; top: 497px;" data-step="8" data-x="1220" data-y="497"
            data-title="¿Qué tener en cuenta siempre?"
            data-template-id="tpl-c-siempre">
         🛡️ <span class="node-label node-label-green tilt-right">¿Qué tener en cuenta siempre?</span>
       </div>
 
-      <!-- Escalón 2 (Verde 2): Crisis suicida aguda (y = 340) -->
-      <div class="node node-green-2" style="left: 1080px; top: 340px;" data-x="1080" data-y="340"
+      <!-- PASO 9: Escalón 2 de C (Verde 2): Crisis suicida aguda -->
+      <div class="node node-green-2" id="step-9" style="left: 1120px; top: 384px;" data-step="9" data-x="1120" data-y="384"
            data-title="¿Qué hacer si la persona entra en crisis suicida aguda durante la contención?"
            data-template-id="tpl-c-crisis">
         🚨 <span class="node-label node-label-green tilt-right">Crisis suicida aguda<br>durante la contención</span>
       </div>
 
-      <!-- Escalón 3 arriba (Amarillo): Posvención (y = 205) -->
-      <div class="node node-branch" style="left: 960px; top: 205px;" data-x="960" data-y="205"
+      <!-- PASO 10 (ÚLTIMO): Escalón 3 de C (Amarillo): Posvención (A la altura y=270 de Alfabetización) -->
+      <div class="node node-branch" id="step-10" style="left: 1020px; top: 270px;" data-step="10" data-x="1020" data-y="270"
            data-title="Posvención: ¿Qué hacer si, a pesar de todo, el suicidio ocurre?"
            data-template-id="tpl-c-posvencion">
         🕯️ <span class="node-label node-label-top tilt-right-slight">Posvención</span>
-      </div>
-
-      <!-- NODO PRINCIPAL C -->
-      <div class="node node-main" style="left: 1320px; top: 610px;" data-x="1320" data-y="610" 
-           data-title="C - Promoción de lo vital e intervención situacional (Prevención y posvención)" 
-           data-template-id="tpl-c">
-        C
       </div>
 
     </div>
@@ -468,44 +502,44 @@
     </div>
   </template>
 
-  <!-- PLANTILLA FORMULARIO FACTORES DE RIESGO -->
+  <!-- ACTIVIDAD PRÁCTICA: FACTORES DE RIESGO OBSERVADOS (INTERACTIVO SIN SHEETS) -->
   <template id="tpl-riesgo">
-    <form id="risk-form" class="risk-form">
-      <div class="risk-input-group">
-        <label for="id-puente">ID del Puente:</label>
-        <input type="text" id="id-puente" name="idPuente" placeholder="Ingresa el ID o código del Puente" required>
-      </div>
-
-      <p style="font-weight: bold; color: #246302;">Marca los Factores de Riesgo que observas:</p>
+    <div class="risk-activity">
+      <p style="font-weight: bold; color: #246302;">Actividad práctica: Marca los Factores de Riesgo que observas en una situación:</p>
 
       <div class="risk-section-title">FR. DE LA PERSONA</div>
-      <label class="risk-item"><input type="checkbox" name="colB" value="Sí"> <span>Piensa en el suicidio, o se lo dijo a alguien.</span></label>
-      <label class="risk-item"><input type="checkbox" name="colC" value="Sí"> <span>Tiene un plan detallado de cómo lo hará.</span></label>
-      <label class="risk-item"><input type="checkbox" name="colD" value="Sí"> <span>Se muestra distante, absorto en sus pensamientos.</span></label>
-      <label class="risk-item"><input type="checkbox" name="colE" value="Sí"> <span>Cuenta que tiene problemas con el alcohol u otras sustancias.</span></label>
-      <label class="risk-item"><input type="checkbox" name="colF" value="Sí"> <span>Tuvo intentos de suicidios previos.</span></label>
-      <label class="risk-item"><input type="checkbox" name="colG" value="Sí"> <span>Y/o, tiene antecedentes familiares de suicidios o trastornos psiquiátricos.</span></label>
-      <label class="risk-item"><input type="checkbox" name="colH" value="Sí"> <span>Mala salud física</span></label>
-      <label class="risk-item"><input type="checkbox" name="colI" value="Sí"> <span>Ningún o escaso apoyo afectivo.</span></label>
+      <label class="risk-item"><input type="checkbox" class="risk-cb" data-critical="true"> <span>Piensa en el suicidio, o se lo dijo a alguien.</span></label>
+      <label class="risk-item"><input type="checkbox" class="risk-cb" data-critical="true"> <span>Tiene un plan detallado de cómo lo hará.</span></label>
+      <label class="risk-item"><input type="checkbox" class="risk-cb"> <span>Se muestra distante, absorto en sus pensamientos.</span></label>
+      <label class="risk-item"><input type="checkbox" class="risk-cb"> <span>Cuenta que tiene problemas con el alcohol u otras sustancias.</span></label>
+      <label class="risk-item"><input type="checkbox" class="risk-cb" data-critical="true"> <span>Tuvo intentos de suicidios previos.</span></label>
+      <label class="risk-item"><input type="checkbox" class="risk-cb"> <span>Y/o, tiene antecedentes familiares de suicidios o trastornos psiquiátricos.</span></label>
+      <label class="risk-item"><input type="checkbox" class="risk-cb"> <span>Mala salud física</span></label>
+      <label class="risk-item"><input type="checkbox" class="risk-cb"> <span>Ningún o escaso apoyo afectivo.</span></label>
 
       <div class="risk-section-title">FR. DEL ENTORNO</div>
-      <label class="risk-item"><input type="checkbox" name="colJ" value="Sí"> <span>Situación económica adversa.</span></label>
-      <label class="risk-item"><input type="checkbox" name="colK" value="Sí"> <span>Cese laboral o escolar.</span></label>
-      <label class="risk-item"><input type="checkbox" name="colL" value="Sí"> <span>Familia hostil, desamparo social.</span></label>
-      <label class="risk-item"><input type="checkbox" name="colM" value="Sí"> <span>Sufre por Bullying, (acoso laboral, escolar o violencia de género)</span></label>
+      <label class="risk-item"><input type="checkbox" class="risk-cb"> <span>Situación económica adversa.</span></label>
+      <label class="risk-item"><input type="checkbox" class="risk-cb"> <span>Cese laboral o escolar.</span></label>
+      <label class="risk-item"><input type="checkbox" class="risk-cb"> <span>Familia hostil, desamparo social.</span></label>
+      <label class="risk-item"><input type="checkbox" class="risk-cb"> <span>Sufre por Bullying, (acoso laboral, escolar o violencia de género)</span></label>
 
-      <button type="submit" class="action-btn" style="width: 100%; text-align: center;">📤 Enviar Registro a la Planilla</button>
-      <div id="form-status" class="form-status"></div>
-    </form>
+      <!-- Resultado Destacado al lado del botón de reinicio -->
+      <div class="risk-result-bar">
+        <button type="button" id="btn-clear-risk" class="action-btn" style="margin-top: 0; background: #702C02;">🔄 Limpiar Selección</button>
+        <div id="risk-badge" class="risk-badge risk-low">
+          🟢 Riesgo Suicida: NIVEL BAJO (0 marcados)
+        </div>
+      </div>
+      <p id="risk-advice" style="font-size: 13.5px; color: #4a1f02; font-weight: 600; text-align: center; margin-top: 4px;">
+        Marca una o más opciones arriba para evaluar el nivel de alerta y orientación.
+      </p>
+    </div>
   </template>
 
   <script>
     const elem = document.getElementById('scene');
     const viewport = document.getElementById('viewport');
     
-    // IMPORTANTE: Reemplaza esta URL con la URL de tu Web App de Google Apps Script
-    const GOOGLE_SCRIPT_URL = "PEGA_AQUI_LA_URL_DE_TU_APPS_SCRIPT";
-
     const initialScale = window.innerWidth < 768 ? 0.5 : 0.78;
 
     const panzoom = Panzoom(elem, {
@@ -517,7 +551,7 @@
 
     viewport.addEventListener('wheel', panzoom.zoomWithWheel);
 
-    function focusNode(x, y, scale = 1.8) {
+    function focusNode(x, y, scale = 1.75) {
       const viewportWidth = viewport.clientWidth;
       const viewportHeight = viewport.clientHeight;
 
@@ -528,88 +562,158 @@
       panzoom.pan(targetX, targetY, { animate: true });
     }
 
-    // Interacción al hacer clic en los Nodos
+    // Orden cronológico exacto de los 10 pasos de la capacitación
+    const orderedStepIds = [
+      'step-1',  // A - Ofresco Mi Presencia Plena y Genuina
+      'step-2',  // Introspección Inicial
+      'step-3',  // Guía "El Camino hacia Mí"
+      'step-4',  // B - Motivando a Actores Comunitarios a ser Puente
+      'step-5',  // Alfabetización y sensibilización comunitaria
+      'step-6',  // Factores de Riesgo Observados
+      'step-7',  // C - Promoción de lo vital e intervención situacional
+      'step-8',  // ¿Qué tener en cuenta siempre?
+      'step-9',  // Crisis suicida aguda durante la contención
+      'step-10'  // Posvención (Último)
+    ];
+
+    let currentStepIndex = -1;
+
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+    const btnOpenCurrent = document.getElementById('btn-open-current');
+    const stepIndicator = document.getElementById('step-indicator');
+
+    function openNodeModal(node) {
+      const title = node.getAttribute('data-title');
+      const templateId = node.getAttribute('data-template-id');
+
+      document.getElementById('modal-title').innerText = title;
+      
+      const modalBody = document.getElementById('modal-body');
+      const template = document.getElementById(templateId);
+      modalBody.innerHTML = '';
+      modalBody.appendChild(template.content.cloneNode(true));
+
+      if (templateId === 'tpl-riesgo') {
+        initRiskCalculator();
+      }
+
+      document.getElementById('modal-overlay').classList.add('active');
+    }
+
+    function goToStep(index) {
+      // Quitar resaltado anterior
+      document.querySelectorAll('.node').forEach(n => n.classList.remove('active-step'));
+
+      if (index < 0 || index >= orderedStepIds.length) {
+        currentStepIndex = -1;
+        stepIndicator.innerText = "Inicio";
+        btnPrev.disabled = true;
+        btnNext.disabled = false;
+        btnOpenCurrent.style.display = "none";
+        panzoom.reset({ animate: true });
+        return;
+      }
+
+      currentStepIndex = index;
+      const node = document.getElementById(orderedStepIds[currentStepIndex]);
+      
+      // Agrandar y resaltar círculo activo
+      node.classList.add('active-step');
+
+      const x = parseFloat(node.getAttribute('data-x'));
+      const y = parseFloat(node.getAttribute('data-y'));
+      focusNode(x, y, window.innerWidth < 768 ? 1.45 : 1.75);
+
+      stepIndicator.innerText = `Paso ${currentStepIndex + 1} de ${orderedStepIds.length}`;
+      btnPrev.disabled = (currentStepIndex === 0);
+      btnNext.disabled = (currentStepIndex === orderedStepIds.length - 1);
+      btnOpenCurrent.style.display = "inline-block";
+    }
+
+    // Botones de navegación secuencial
+    btnNext.addEventListener('click', () => {
+      document.getElementById('modal-overlay').classList.remove('active');
+      if (currentStepIndex < orderedStepIds.length - 1) {
+        goToStep(currentStepIndex + 1);
+      }
+    });
+
+    btnPrev.addEventListener('click', () => {
+      document.getElementById('modal-overlay').classList.remove('active');
+      if (currentStepIndex > 0) {
+        goToStep(currentStepIndex - 1);
+      }
+    });
+
+    btnOpenCurrent.addEventListener('click', () => {
+      if (currentStepIndex >= 0) {
+        const node = document.getElementById(orderedStepIds[currentStepIndex]);
+        openNodeModal(node);
+      }
+    });
+
+    // Clic directo sobre cualquier Nodo del mapa
     document.querySelectorAll('.node').forEach(node => {
       node.addEventListener('click', (e) => {
         e.stopPropagation();
-        const x = parseFloat(node.getAttribute('data-x'));
-        const y = parseFloat(node.getAttribute('data-y'));
-        const title = node.getAttribute('data-title');
-        const templateId = node.getAttribute('data-template-id');
-
-        focusNode(x, y, window.innerWidth < 768 ? 1.4 : 1.8);
-
-        document.getElementById('modal-title').innerText = title;
-        
-        const modalBody = document.getElementById('modal-body');
-        const template = document.getElementById(templateId);
-        modalBody.innerHTML = '';
-        modalBody.appendChild(template.content.cloneNode(true));
-
-        if (templateId === 'tpl-riesgo') {
-          attachRiskFormListener();
+        const stepNum = parseInt(node.getAttribute('data-step'), 10);
+        if (!isNaN(stepNum)) {
+          goToStep(stepNum - 1);
         }
-
-        document.getElementById('modal-overlay').classList.add('active');
+        openNodeModal(node);
       });
     });
 
-    // Lógica de envío del formulario hacia Google Sheets
-    function attachRiskFormListener() {
-      const form = document.getElementById('risk-form');
-      const statusDiv = document.getElementById('form-status');
+    // Calculador Interactivo de Factores de Riesgo Observados
+    function initRiskCalculator() {
+      const checkboxes = document.querySelectorAll('.risk-cb');
+      const badge = document.getElementById('risk-badge');
+      const advice = document.getElementById('risk-advice');
+      const clearBtn = document.getElementById('btn-clear-risk');
 
-      form.addEventListener('submit', function(e) {
-        e.preventDefault();
-        
-        if (GOOGLE_SCRIPT_URL === "https://script.google.com/a/macros/aafasuac.org/s/AKfycbyXnRcVteu6O88DuDsodm3dWvwAEcWbFLllpSiA_cJCilF3-xauDkmiAgNt3CdLo97nUA/exec") {
-          statusDiv.style.color = "#d32f2f";
-          statusDiv.innerText = "⚠️ Falta configurar la URL del Apps Script en el código.";
-          return;
-        }
+      function updateRiskLevel() {
+        let count = 0;
+        let hasCritical = false;
 
-        statusDiv.style.color = "#702C02";
-        statusDiv.innerText = "Enviando datos al registro...";
-
-        const formData = new FormData(form);
-        const payload = {
-          colA: formData.get('idPuente'),
-          colB: formData.get('colB') ? "Sí" : "No",
-          colC: formData.get('colC') ? "Sí" : "No",
-          colD: formData.get('colD') ? "Sí" : "No",
-          colE: formData.get('colE') ? "Sí" : "No",
-          colF: formData.get('colF') ? "Sí" : "No",
-          colG: formData.get('colG') ? "Sí" : "No",
-          colH: formData.get('colH') ? "Sí" : "No",
-          colI: formData.get('colI') ? "Sí" : "No",
-          colJ: formData.get('colJ') ? "Sí" : "No",
-          colK: formData.get('colK') ? "Sí" : "No",
-          colL: formData.get('colL') ? "Sí" : "No",
-          colM: formData.get('colM') ? "Sí" : "No"
-        };
-
-        fetch(GOOGLE_SCRIPT_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        })
-        .then(() => {
-          statusDiv.style.color = "#246302";
-          statusDiv.innerText = "✅ ¡Factores de riesgo registrados con éxito!";
-          form.reset();
-        })
-        .catch(() => {
-          statusDiv.style.color = "#d32f2f";
-          statusDiv.innerText = "❌ Error al enviar los datos. Intenta nuevamente.";
+        checkboxes.forEach(cb => {
+          if (cb.checked) {
+            count++;
+            if (cb.getAttribute('data-critical') === 'true') {
+              hasCritical = true;
+            }
+          }
         });
+
+        badge.className = 'risk-badge';
+
+        if (count >= 6 || hasCritical) {
+          badge.classList.add('risk-high');
+          badge.innerText = `🔴 Riesgo Suicida: NIVEL ALTO (${count} marcados)`;
+          advice.innerText = "⚠️ Alerta máxima: No dejar sola a la persona, asegurar el entorno y activar de inmediato el protocolo de contención y líneas de emergencia (135 / 911).";
+        } else if (count >= 3) {
+          badge.classList.add('risk-obs');
+          badge.innerText = `🟡 Riesgo Suicida: NIVEL DE OBSERVACIÓN (${count} marcados)`;
+          advice.innerText = "🔍 Atención cercana: Fortalecer la escucha activa, indagar su red de confianza y acordar acompañamiento preventivo.";
+        } else {
+          badge.classList.add('risk-low');
+          badge.innerText = `🟢 Riesgo Suicida: NIVEL BAJO (${count} marcados)`;
+          advice.innerText = "🤝 Presencia y cuidado: Mantener el vínculo comunitario cálido y disponible ante cualquier cambio.";
+        }
+      }
+
+      checkboxes.forEach(cb => cb.addEventListener('change', updateRiskLevel));
+
+      clearBtn.addEventListener('click', () => {
+        checkboxes.forEach(cb => cb.checked = false);
+        updateRiskLevel();
       });
     }
 
     // Controles manuales y cierre
     document.getElementById('btn-reset').addEventListener('click', () => {
-      panzoom.reset({ animate: true });
       document.getElementById('modal-overlay').classList.remove('active');
+      goToStep(-1);
     });
 
     document.getElementById('btn-zoom-in').addEventListener('click', panzoom.zoomIn);
