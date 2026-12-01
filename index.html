@@ -18,33 +18,64 @@
 
     /* Logo en la esquina superior derecha */
     .top-logo {
-      position: absolute; top: 15px; right: 15px; z-index: 100;
-      height: 70px; width: auto;
-      filter: drop-shadow(0 2px 5px rgba(0,0,0,0.2));
+      position: absolute; top: 18px; right: 18px; z-index: 100;
+      height: 68px; width: auto;
+      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.18));
     }
 
-    /* Barra Superior de Control y Navegación Paso a Paso */
-    .controls {
-      position: absolute; top: 15px; left: 15px; z-index: 100;
-      background: rgba(255, 255, 255, 0.96); padding: 8px 12px;
-      border-radius: 10px; box-shadow: 0 4px 14px rgba(0,0,0,0.18);
-      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
-      border: 2px solid #702C02;
+    /* Controles de Zoom Modernos (Glassmorphism) */
+    .zoom-controls {
+      position: absolute; top: 18px; left: 18px; z-index: 100;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      padding: 6px; border-radius: 50px;
+      box-shadow: 0 8px 24px rgba(112, 44, 2, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      display: flex; gap: 6px; align-items: center;
     }
-    .controls button {
-      padding: 7px 11px; border: none; background: #702C02; color: white;
-      border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 13px;
-      transition: all 0.2s;
+    .zoom-controls button {
+      padding: 8px 14px; border: none; background: #702C02; color: white;
+      border-radius: 50px; cursor: pointer; font-weight: 600; font-size: 13px;
+      transition: all 0.2s ease; display: flex; align-items: center; gap: 5px;
     }
-    .controls button:hover:not(:disabled) { background: #501f01; transform: translateY(-1px); }
-    .controls button:disabled { background: #ccc; cursor: not-allowed; opacity: 0.7; }
-    .controls button.nav-step-btn { background: #246302; }
-    .controls button.nav-step-btn:hover:not(:disabled) { background: #194701; }
+    .zoom-controls button.icon-only {
+      width: 34px; height: 34px; padding: 0; justify-content: center;
+      background: rgba(112, 44, 2, 0.1); color: #702C02; font-size: 16px;
+    }
+    .zoom-controls button:hover { background: #501f01; color: white; transform: translateY(-1px); }
 
-    .step-indicator {
-      font-size: 12.5px; font-weight: bold; color: #702C02;
-      padding: 4px 8px; background: #fff9db; border-radius: 6px;
-      border: 1px solid #ffdd1c;
+    /* Barra Inferior Moderna de Navegación Paso a Paso */
+    .step-navigator {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      z-index: 120;
+      background: rgba(255, 253, 247, 0.85);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      padding: 10px 14px; border-radius: 50px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+      border: 1.5px solid rgba(112, 44, 2, 0.25);
+      display: flex; align-items: center; gap: 14px;
+      width: 94%; max-width: 780px; justify-content: space-between;
+    }
+    .nav-btn {
+      padding: 10px 18px; border: none; background: #246302; color: white;
+      border-radius: 50px; cursor: pointer; font-weight: 700; font-size: 13.5px;
+      white-space: nowrap; transition: all 0.2s ease;
+      box-shadow: 0 3px 10px rgba(36, 99, 2, 0.25);
+    }
+    .nav-btn:hover:not(:disabled) { background: #194701; transform: translateY(-1px); box-shadow: 0 5px 14px rgba(36, 99, 2, 0.35); }
+    .nav-btn:disabled { background: rgba(0,0,0,0.08); color: #888; cursor: not-allowed; box-shadow: none; }
+
+    .nav-center-info {
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      flex: 1; overflow: hidden; padding: 0 6px;
+    }
+    .nav-step-badge {
+      font-size: 11px; font-weight: 800; color: #246302;
+      text-transform: uppercase; letter-spacing: 0.8px;
+    }
+    .nav-step-title {
+      font-size: 14px; font-weight: 700; color: #702C02;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
     }
 
     /* Contenedor con Background personalizado */
@@ -56,33 +87,44 @@
     #viewport:active { cursor: grabbing; }
 
     /* Área de Dibujo del Mapa */
-    #scene { width: 1440px; height: 860px; position: relative; }
+    #scene { width: 1440px; height: 860px; position: relative; transform-origin: 0 0; }
 
     /* Título dinámico */
     .map-title {
-      position: absolute; top: 80px; left: 50%; transform: translateX(-50%);
+      position: absolute; top: 75px; left: 50%; transform: translateX(-50%);
       font-size: 40px; font-weight: 800; color: #4a1f02; text-transform: uppercase;
       letter-spacing: 2px; text-shadow: 0 2px 5px rgba(255,255,255,0.9);
       white-space: nowrap; pointer-events: none; z-index: 2;
     }
 
-    /* SVG del Puente, Líneas y Títulos Curvados */
+    /* SVG del Puente, Líneas y Títulos Curvados con Etiqueta */
     svg.map-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
     path.bridge-path { stroke: #702C02; stroke-width: 9; fill: none; stroke-dasharray: 11 6; stroke-linecap: round; }
     path.branch-yellow { stroke: #ffdd1c; stroke-width: 5; fill: none; stroke-dasharray: 6 4; }
     path.branch-green-1 { stroke: #246302; stroke-width: 5; fill: none; stroke-dasharray: 6 4; }
     path.branch-green-2 { stroke: #3b7a1e; stroke-width: 5; fill: none; stroke-dasharray: 6 4; }
 
-    /* Estilo del texto curvado en SVG */
+    /* Cinta de fondo tipo etiqueta para los títulos curvos */
+    path.curved-label-pill {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.94);
+      stroke-width: 30px;
+      stroke-linecap: round;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.16));
+      cursor: pointer;
+      transition: stroke 0.2s;
+    }
+    path.curved-label-pill:hover {
+      stroke: #fff9db;
+    }
+
+    /* Texto curvado sobre la etiqueta */
     .curved-title-text {
       font-size: 13.5px;
       font-weight: 800;
       fill: #702C02;
       letter-spacing: 0.3px;
-      paint-order: stroke fill;
-      stroke: rgba(255, 255, 255, 0.92);
-      stroke-width: 6px;
-      stroke-linejoin: round;
+      cursor: pointer;
     }
 
     /* Nodos e Hitos */
@@ -94,12 +136,22 @@
       box-shadow: 0 4px 10px rgba(0,0,0,0.3); transition: transform 0.3s ease, box-shadow 0.3s ease;
       text-decoration: none;
     }
-    .node:hover { transform: translate(-50%, -50%) scale(1.18); }
+    .node:hover { transform: translate(-50%, -50%) scale(1.16); }
 
-    /* Efecto de círculo agrandado y resaltado al navegar paso a paso */
+    /* Insignia numérica visible en cada nodo (1 al 10) */
+    .step-badge-num {
+      position: absolute; top: -7px; right: -7px;
+      width: 21px; height: 21px; border-radius: 50%;
+      background: #ffffff; color: #702C02; border: 2px solid #702C02;
+      font-size: 11px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.25);
+    }
+
+    /* Efecto de círculo agrandado al navegar paso a paso */
     .node.active-step {
-      transform: translate(-50%, -50%) scale(1.38) !important;
-      box-shadow: 0 0 0 6px rgba(255, 221, 28, 0.85), 0 8px 20px rgba(0,0,0,0.45) !important;
+      transform: translate(-50%, -50%) scale(1.32) !important;
+      box-shadow: 0 0 0 7px rgba(255, 221, 28, 0.9), 0 8px 22px rgba(0,0,0,0.4) !important;
       z-index: 30;
     }
 
@@ -108,26 +160,28 @@
     .node-green-2 { background: #3b7a1e; border: 2px solid #ffffff; width: 44px; height: 44px; font-size: 16px; }
     .node-branch { background: #ffdd1c; color: #333; width: 42px; height: 42px; font-size: 15px; border: 2px solid #702C02; }
 
-    /* Etiquetas Base */
+    /* Etiquetas de ramas secundarias */
     .node-label {
       position: absolute; top: 48px; left: 50%; transform: translateX(-50%);
-      white-space: nowrap; background: rgba(255,255,255,0.95); padding: 4px 9px;
-      border-radius: 6px; font-size: 12px; font-weight: bold; color: #702C02;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.18); text-align: center;
+      white-space: nowrap; background: rgba(255,255,255,0.95); padding: 5px 11px;
+      border-radius: 8px; font-size: 12px; font-weight: bold; color: #702C02;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.16); text-align: center;
+      transition: transform 0.2s, background 0.2s;
     }
+    .node-label:hover { background: #fff9db; }
     .node-label-green { color: #246302; }
     .node-label-top { top: auto; bottom: 48px; }
 
     /* Etiquetas inclinadas siguiendo la dirección del puente y ramas */
     .tilt-left { transform: translateX(-50%) rotate(-18deg); }
     .tilt-right { transform: translateX(-50%) rotate(18deg); }
-    .tilt-left-slight { transform: translateX(-50%) rotate(-10deg); }
-    .tilt-right-slight { transform: translateX(-50%) rotate(10deg); }
+    .tilt-left-slight { transform: translateX(-50%) rotate(-8deg); }
+    .tilt-right-slight { transform: translateX(-50%) rotate(8deg); }
 
     /* Ventana Modal Centrada */
     .modal-overlay {
       position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-      background: rgba(0, 0, 0, 0.55); z-index: 200;
+      background: rgba(0, 0, 0, 0.5); z-index: 200;
       display: flex; align-items: center; justify-content: center;
       opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
     }
@@ -137,9 +191,9 @@
       background: #fffdf7; width: 92%; max-width: 720px;
       padding: 0; border-radius: 18px; overflow: hidden;
       border: 3px solid #702C02;
-      box-shadow: 0 12px 35px rgba(0,0,0,0.3);
-      position: relative; transform: translateY(-20px); transition: transform 0.3s ease;
-      max-height: 88vh; display: flex; flex-direction: column;
+      box-shadow: 0 14px 40px rgba(0,0,0,0.32);
+      position: relative; transform: translateY(-15px); transition: transform 0.3s ease;
+      max-height: 82vh; display: flex; flex-direction: column;
     }
     .modal-overlay.active .modal-content { transform: translateY(0); }
 
@@ -198,7 +252,6 @@
       width: 18px; height: 18px; margin-top: 3px; accent-color: #246302; cursor: pointer;
     }
 
-    /* Banner y Resultado Destacado de Nivel de Riesgo */
     .risk-result-bar {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
       gap: 12px; margin-top: 15px; padding: 14px 16px;
@@ -221,13 +274,16 @@
 
     /* Optimización Celulares */
     @media (max-width: 768px) {
-      .top-logo { height: 42px; top: 10px; right: 10px; }
-      .controls { top: 10px; left: 10px; padding: 6px 8px; gap: 5px; max-width: calc(100vw - 65px); }
-      .controls button { font-size: 11px; padding: 5px 8px; }
-      .step-indicator { font-size: 11px; padding: 3px 6px; }
-      .map-title { font-size: 24px; top: 85px; }
+      .top-logo { height: 42px; top: 12px; right: 12px; }
+      .zoom-controls { top: 12px; left: 12px; padding: 4px; }
+      .zoom-controls button { font-size: 11px; padding: 6px 10px; }
+      .zoom-controls button.icon-only { width: 28px; height: 28px; }
+      .map-title { font-size: 24px; top: 75px; }
+      .step-navigator { bottom: 12px; padding: 8px 10px; gap: 6px; border-radius: 24px; }
+      .nav-btn { padding: 8px 12px; font-size: 12px; }
+      .nav-step-title { font-size: 12.5px; }
       .node-label { font-size: 11px; padding: 3px 6px; }
-      .modal-content { width: 95%; max-height: 90vh; }
+      .modal-content { width: 95%; max-height: 82vh; }
       .modal-header-deco h2 { font-size: 16px; }
       .modal-body-wrapper { padding: 18px; font-size: 14px; }
     }
@@ -238,15 +294,23 @@
   <!-- Logo -->
   <img src="assets/logo.png" alt="Logo" class="top-logo">
 
-  <!-- Barra Superior con Navegación Paso a Paso -->
-  <div class="controls">
-    <button id="btn-reset">📍 Mapa Completo</button>
-    <button id="btn-prev" class="nav-step-btn" disabled>⬅️ Anterior</button>
-    <span id="step-indicator" class="step-indicator">Inicio</span>
-    <button id="btn-next" class="nav-step-btn">Siguiente ➡️</button>
-    <button id="btn-open-current" style="display: none; background: #ffdd1c; color: #4a1f02;">📖 Abrir Paso</button>
-    <button id="btn-zoom-in">➕</button>
-    <button id="btn-zoom-out">➖</button>
+  <!-- Controles de Vista / Zoom Modernos -->
+  <div class="zoom-controls">
+    <button id="btn-reset">📍 Vista General</button>
+    <button id="btn-zoom-in" class="icon-only" title="Acercar">＋</button>
+    <button id="btn-zoom-out" class="icon-only" title="Alejar">－</button>
+  </div>
+
+  <!-- Navegador Paso a Paso Inferior Moderno -->
+  <div class="step-navigator">
+    <button id="btn-prev" class="nav-btn" disabled>← Anterior</button>
+    
+    <div class="nav-center-info">
+      <span id="nav-step-badge" class="nav-step-badge">Recorrido de Capacitación (10 Pasos)</span>
+      <span id="nav-step-title" class="nav-step-title">Presiona "Iniciar" o toca cualquier punto o título</span>
+    </div>
+
+    <button id="btn-next" class="nav-btn">Iniciar →</button>
   </div>
 
   <!-- Lienzo navegable -->
@@ -260,115 +324,128 @@
       <svg class="map-bg" viewBox="0 0 1440 860">
         <defs>
           <!-- Curva paralela inferior para los Títulos Curvados A, B y C -->
-          <path id="title-curve-path" d="M 100 660 Q 720 350 1340 660" />
+          <path id="title-curve-path" d="M 100 665 Q 720 355 1340 665" />
+          
+          <!-- Tramos individuales de la curva para las cintas blancas tipo etiqueta -->
+          <path id="pill-path-a" d="M 135 648 Q 260 588 395 535" />
+          <path id="pill-path-b" d="M 555 516 Q 720 492 885 516" />
+          <path id="pill-path-c" d="M 1030 530 Q 1175 585 1305 648" />
         </defs>
 
         <!-- Arco del Puente Principal (#702C02) -->
         <path d="M 120 610 Q 720 300 1320 610" class="bridge-path" />
         
-        <!-- Títulos Curvados siguiendo la estructura del puente -->
-        <text class="curved-title-text">
-          <textPath href="#title-curve-path" startOffset="3%">
+        <!-- Fondos tipo etiqueta curvados y clickeables detrás de A, B y C -->
+        <path d="M 135 648 Q 260 588 395 535" class="curved-label-pill" data-trigger-step="1" />
+        <path d="M 555 516 Q 720 492 885 516" class="curved-label-pill" data-trigger-step="4" />
+        <path d="M 1030 530 Q 1175 585 1305 648" class="curved-label-pill" data-trigger-step="7" />
+
+        <!-- Títulos Curvados clickeables siguiendo la estructura del puente -->
+        <text class="curved-title-text" data-trigger-step="1">
+          <textPath href="#title-curve-path" startOffset="3.2%">
             Ofresco Mi Presencia Plena y Genuina
           </textPath>
         </text>
-        <text class="curved-title-text">
+        <text class="curved-title-text" data-trigger-step="4">
           <textPath href="#title-curve-path" startOffset="50%" text-anchor="middle">
             Motivando a Actores Comunitarios a ser Puente
           </textPath>
         </text>
-        <text class="curved-title-text">
-          <textPath href="#title-curve-path" startOffset="97%" text-anchor="end">
+        <text class="curved-title-text" data-trigger-step="7">
+          <textPath href="#title-curve-path" startOffset="96.8%" text-anchor="end">
             Promoción de lo vital e intervención situacional
           </textPath>
         </text>
 
-        <!-- CADENA LADO IZQUIERDO (A): (+120px X, -135px Y por tramo) -->
-        <path d="M 120 610 L 240 475" class="branch-green-1" />
-        <path d="M 240 475 L 360 340" class="branch-yellow" />
+        <!-- CADENA LADO IZQUIERDO (A -> Introspección -> Guía Camino en y=260) -->
+        <path d="M 120 610 L 240 435" class="branch-green-1" />
+        <path d="M 240 435 L 360 260" class="branch-yellow" />
 
-        <!-- RAMAS CENTRO (B) -->
-        <path d="M 720 455 L 720 270" class="branch-green-1" />
-        <!-- Rama Amarilla nivelada a y=340 -->
-        <path d="M 720 270 L 530 340" class="branch-yellow" />
+        <!-- RAMAS CENTRO (B -> Alfabetización en y=260 -> Factores de Riesgo) -->
+        <path d="M 720 455 L 720 260" class="branch-green-1" />
+        <path d="M 720 260 L 530 345" class="branch-yellow" />
 
-        <!-- CADENA LADO DERECHO (C): Más adentro y en el mismo ángulo espejo que A (-100px X, -113px Y por tramo) -->
-        <!-- Tramo 1: desde C (1320,610) hacia ¿Qué tener en cuenta siempre? (1220,497) -->
-        <path d="M 1320 610 L 1220 497" class="branch-green-1" />
-        <!-- Tramo 2: desde ¿Qué tener en cuenta? (1220,497) hacia Crisis suicida aguda (1120,384) -->
-        <path d="M 1220 497 L 1120 384" class="branch-green-2" />
-        <!-- Tramo 3: desde Crisis suicida aguda (1120,384) hacia Posvención (1020,270 -> misma altura que Alfabetización) -->
-        <path d="M 1120 384 L 1020 270" class="branch-yellow" />
+        <!-- CADENA LADO DERECHO (C -> Qué tener en cuenta -> Crisis aguda -> Posvención en y=260) -->
+        <path d="M 1320 610 L 1240 493" class="branch-green-1" />
+        <path d="M 1240 493 L 1160 376" class="branch-green-2" />
+        <path d="M 1160 376 L 1080 260" class="branch-yellow" />
       </svg>
 
       <!-- PASO 1: NODO PRINCIPAL A -->
       <div class="node node-main" id="step-1" style="left: 120px; top: 610px;" data-step="1" data-x="120" data-y="610" 
            data-title="A - Ofresco Mi Presencia Plena y Genuina" 
            data-template-id="tpl-a">
-        A
+        A <span class="step-badge-num">1</span>
       </div>
 
       <!-- PASO 2: Nodo Verde (A): Introspección Inicial -->
-      <div class="node node-green-1" id="step-2" style="left: 240px; top: 475px;" data-step="2" data-x="240" data-y="475"
+      <div class="node node-green-1" id="step-2" style="left: 240px; top: 435px;" data-step="2" data-x="240" data-y="435"
            data-title="Introspección Inicial"
            data-template-id="tpl-canva-a">
-        ✦ <span class="node-label node-label-green tilt-left">Introspección Inicial</span>
+        ✦ <span class="step-badge-num">2</span>
+        <span class="node-label node-label-green tilt-left">Introspección Inicial</span>
       </div>
 
-      <!-- PASO 3: Botón Amarillo (A): Guía El Camino hacia Mí (y = 340) -->
-      <div class="node node-branch" id="step-3" style="left: 360px; top: 340px;" data-step="3" data-x="360" data-y="340"
+      <!-- PASO 3: Botón Amarillo (A): Guía El Camino hacia Mí (ALINEADO EN Y = 260) -->
+      <div class="node node-branch" id="step-3" style="left: 360px; top: 260px;" data-step="3" data-x="360" data-y="260"
            data-title="Guía: El Camino hacia Mí"
            data-template-id="tpl-camino">
-        🌻 <span class="node-label node-label-top tilt-left-slight">Guía "El Camino hacia Mí"</span>
+        🌻 <span class="step-badge-num">3</span>
+        <span class="node-label node-label-top">Guía "El Camino hacia Mí"</span>
       </div>
 
       <!-- PASO 4: NODO PRINCIPAL B -->
       <div class="node node-main" id="step-4" style="left: 720px; top: 455px;" data-step="4" data-x="720" data-y="455" 
            data-title="B - Motivando a Actores Comunitarios a ser Puente" 
            data-template-id="tpl-b">
-        B
+        B <span class="step-badge-num">4</span>
       </div>
 
-      <!-- PASO 5: Nodo Verde (B): Alfabetización y sensibilización comunitaria (y = 270) -->
-      <div class="node node-green-1" id="step-5" style="left: 720px; top: 270px;" data-step="5" data-x="720" data-y="270"
+      <!-- PASO 5: Nodo Verde (B): Alfabetización y sensibilización comunitaria (ALINEADO EN Y = 260) -->
+      <div class="node node-green-1" id="step-5" style="left: 720px; top: 260px;" data-step="5" data-x="720" data-y="260"
            data-title="Alfabetización y sensibilización comunitaria"
            data-template-id="tpl-canva-b">
-        ✦ <span class="node-label node-label-green node-label-top">Alfabetización y sensibilización comunitaria</span>
+        ✦ <span class="step-badge-num">5</span>
+        <span class="node-label node-label-green node-label-top">Alfabetización y sensibilización comunitaria</span>
       </div>
 
-      <!-- PASO 6: Nodo Amarillo (B): Factores de Riesgo Observados (y = 340) -->
-      <div class="node node-branch" id="step-6" style="left: 530px; top: 340px;" data-step="6" data-x="530" data-y="340"
+      <!-- PASO 6: Nodo Amarillo (B): Factores de Riesgo Observados -->
+      <div class="node node-branch" id="step-6" style="left: 530px; top: 345px;" data-step="6" data-x="530" data-y="345"
            data-title="Factores de Riesgo Observados (Actividad Práctica)"
            data-template-id="tpl-riesgo">
-        📋 <span class="node-label node-label-top tilt-left-slight">Factores de Riesgo Observados</span>
+        📋 <span class="step-badge-num">6</span>
+        <span class="node-label tilt-left-slight">Factores de Riesgo Observados</span>
       </div>
 
       <!-- PASO 7: NODO PRINCIPAL C -->
       <div class="node node-main" id="step-7" style="left: 1320px; top: 610px;" data-step="7" data-x="1320" data-y="610" 
            data-title="C - Promoción de lo vital e intervención situacional (Prevención y posvención)" 
            data-template-id="tpl-c">
-        C
+        C <span class="step-badge-num">7</span>
       </div>
 
       <!-- PASO 8: Escalón 1 de C (Verde 1): ¿Qué tener en cuenta siempre? -->
-      <div class="node node-green-1" id="step-8" style="left: 1220px; top: 497px;" data-step="8" data-x="1220" data-y="497"
+      <div class="node node-green-1" id="step-8" style="left: 1240px; top: 493px;" data-step="8" data-x="1240" data-y="493"
            data-title="¿Qué tener en cuenta siempre?"
            data-template-id="tpl-c-siempre">
-        🛡️ <span class="node-label node-label-green tilt-right">¿Qué tener en cuenta siempre?</span>
+        🛡️ <span class="step-badge-num">8</span>
+        <span class="node-label node-label-green tilt-right">¿Qué tener en cuenta siempre?</span>
       </div>
 
       <!-- PASO 9: Escalón 2 de C (Verde 2): Crisis suicida aguda -->
-      <div class="node node-green-2" id="step-9" style="left: 1120px; top: 384px;" data-step="9" data-x="1120" data-y="384"
+      <div class="node node-green-2" id="step-9" style="left: 1160px; top: 376px;" data-step="9" data-x="1160" data-y="376"
            data-title="¿Qué hacer si la persona entra en crisis suicida aguda durante la contención?"
            data-template-id="tpl-c-crisis">
-        🚨 <span class="node-label node-label-green tilt-right">Crisis suicida aguda<br>durante la contención</span>
+        🚨 <span class="step-badge-num">9</span>
+        <span class="node-label node-label-green tilt-right">Crisis suicida aguda<br>durante la contención</span>
       </div>
 
-      <!-- PASO 10 (ÚLTIMO): Escalón 3 de C (Amarillo): Posvención (A la altura y=270 de Alfabetización) -->
-      <div class="node node-branch" id="step-10" style="left: 1020px; top: 270px;" data-step="10" data-x="1020" data-y="270"
+      <!-- PASO 10 (ÚLTIMO): Escalón 3 de C (Amarillo): Posvención (ALINEADO EN Y = 260) -->
+      <div class="node node-branch" id="step-10" style="left: 1080px; top: 260px;" data-step="10" data-x="1080" data-y="260"
            data-title="Posvención: ¿Qué hacer si, a pesar de todo, el suicidio ocurre?"
            data-template-id="tpl-c-posvencion">
-        🕯️ <span class="node-label node-label-top tilt-right-slight">Posvención</span>
+        🕯️ <span class="step-badge-num">10</span>
+        <span class="node-label node-label-top">Posvención</span>
       </div>
 
     </div>
@@ -502,36 +579,35 @@
     </div>
   </template>
 
-  <!-- ACTIVIDAD PRÁCTICA: FACTORES DE RIESGO OBSERVADOS (INTERACTIVO SIN SHEETS) -->
+  <!-- ACTIVIDAD PRÁCTICA: FACTORES DE RIESGO OBSERVADOS (1 PUNTO POR CASILLA = 12 TOTAL) -->
   <template id="tpl-riesgo">
     <div class="risk-activity">
-      <p style="font-weight: bold; color: #246302;">Actividad práctica: Marca los Factores de Riesgo que observas en una situación:</p>
+      <p style="font-weight: bold; color: #246302;">Actividad práctica: Marca los Factores de Riesgo que observas (1 punto por casilla):</p>
 
-      <div class="risk-section-title">FR. DE LA PERSONA</div>
-      <label class="risk-item"><input type="checkbox" class="risk-cb" data-critical="true"> <span>Piensa en el suicidio, o se lo dijo a alguien.</span></label>
-      <label class="risk-item"><input type="checkbox" class="risk-cb" data-critical="true"> <span>Tiene un plan detallado de cómo lo hará.</span></label>
+      <div class="risk-section-title">FR. DE LA PERSONA (8 puntos)</div>
+      <label class="risk-item"><input type="checkbox" class="risk-cb"> <span>Piensa en el suicidio, o se lo dijo a alguien.</span></label>
+      <label class="risk-item"><input type="checkbox" class="risk-cb"> <span>Tiene un plan detallado de cómo lo hará.</span></label>
       <label class="risk-item"><input type="checkbox" class="risk-cb"> <span>Se muestra distante, absorto en sus pensamientos.</span></label>
       <label class="risk-item"><input type="checkbox" class="risk-cb"> <span>Cuenta que tiene problemas con el alcohol u otras sustancias.</span></label>
-      <label class="risk-item"><input type="checkbox" class="risk-cb" data-critical="true"> <span>Tuvo intentos de suicidios previos.</span></label>
+      <label class="risk-item"><input type="checkbox" class="risk-cb"> <span>Tuvo intentos de suicidios previos.</span></label>
       <label class="risk-item"><input type="checkbox" class="risk-cb"> <span>Y/o, tiene antecedentes familiares de suicidios o trastornos psiquiátricos.</span></label>
       <label class="risk-item"><input type="checkbox" class="risk-cb"> <span>Mala salud física</span></label>
       <label class="risk-item"><input type="checkbox" class="risk-cb"> <span>Ningún o escaso apoyo afectivo.</span></label>
 
-      <div class="risk-section-title">FR. DEL ENTORNO</div>
+      <div class="risk-section-title">FR. DEL ENTORNO (4 puntos)</div>
       <label class="risk-item"><input type="checkbox" class="risk-cb"> <span>Situación económica adversa.</span></label>
       <label class="risk-item"><input type="checkbox" class="risk-cb"> <span>Cese laboral o escolar.</span></label>
       <label class="risk-item"><input type="checkbox" class="risk-cb"> <span>Familia hostil, desamparo social.</span></label>
       <label class="risk-item"><input type="checkbox" class="risk-cb"> <span>Sufre por Bullying, (acoso laboral, escolar o violencia de género)</span></label>
 
-      <!-- Resultado Destacado al lado del botón de reinicio -->
       <div class="risk-result-bar">
         <button type="button" id="btn-clear-risk" class="action-btn" style="margin-top: 0; background: #702C02;">🔄 Limpiar Selección</button>
         <div id="risk-badge" class="risk-badge risk-low">
-          🟢 Riesgo Suicida: NIVEL BAJO (0 marcados)
+          🟢 Riesgo Suicida: NIVEL BAJO (0 / 12 pts)
         </div>
       </div>
       <p id="risk-advice" style="font-size: 13.5px; color: #4a1f02; font-weight: 600; text-align: center; margin-top: 4px;">
-        Marca una o más opciones arriba para evaluar el nivel de alerta y orientación.
+        Escala: 0–4 pts (Bajo) | 5–8 pts (Observación) | 9–12 pts (Alto).
       </p>
     </div>
   </template>
@@ -540,48 +616,60 @@
     const elem = document.getElementById('scene');
     const viewport = document.getElementById('viewport');
     
-    const initialScale = window.innerWidth < 768 ? 0.5 : 0.78;
+    // Cálculo inicial centrado a la pantalla del usuario
+    function getFitScale() {
+      const scaleX = viewport.clientWidth / 1440;
+      const scaleY = viewport.clientHeight / 860;
+      return Math.min(scaleX, scaleY) * 0.94;
+    }
+
+    const initialScale = getFitScale();
 
     const panzoom = Panzoom(elem, {
-      maxScale: 3,
-      minScale: 0.3,
-      contain: 'outside',
+      maxScale: 2.2,
+      minScale: 0.35,
+      step: 0.15,
       startScale: initialScale
     });
 
-    viewport.addEventListener('wheel', panzoom.zoomWithWheel);
+    // Centrar el mapa al cargar la página
+    function centerFullMap(animate = false) {
+      const scale = getFitScale();
+      const targetX = (viewport.clientWidth - (1440 * scale)) / 2;
+      const targetY = (viewport.clientHeight - (860 * scale)) / 2 - 15;
+      panzoom.zoom(scale, { animate });
+      panzoom.pan(targetX, targetY, { animate });
+    }
 
-    function focusNode(x, y, scale = 1.75) {
-      const viewportWidth = viewport.clientWidth;
-      const viewportHeight = viewport.clientHeight;
+    centerFullMap(false);
 
-      const targetX = (viewportWidth / 2) - (x * scale);
-      const targetY = (viewportHeight / 2) - (y * scale);
+    // Zoom suave con rueda del ratón
+    viewport.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      panzoom.zoomWithWheel(e, { step: 0.12 });
+    }, { passive: false });
 
-      panzoom.zoom(scale, { animate: true });
+    // Zoom moderado y centrado al enfocar un nodo
+    function focusNode(x, y) {
+      const focusScale = window.innerWidth < 768 ? 0.95 : 1.18;
+      const targetX = (viewport.clientWidth / 2) - (x * focusScale);
+      const targetY = (viewport.clientHeight / 2) - (y * focusScale) - 20;
+
+      panzoom.zoom(focusScale, { animate: true });
       panzoom.pan(targetX, targetY, { animate: true });
     }
 
-    // Orden cronológico exacto de los 10 pasos de la capacitación
     const orderedStepIds = [
-      'step-1',  // A - Ofresco Mi Presencia Plena y Genuina
-      'step-2',  // Introspección Inicial
-      'step-3',  // Guía "El Camino hacia Mí"
-      'step-4',  // B - Motivando a Actores Comunitarios a ser Puente
-      'step-5',  // Alfabetización y sensibilización comunitaria
-      'step-6',  // Factores de Riesgo Observados
-      'step-7',  // C - Promoción de lo vital e intervención situacional
-      'step-8',  // ¿Qué tener en cuenta siempre?
-      'step-9',  // Crisis suicida aguda durante la contención
-      'step-10'  // Posvención (Último)
+      'step-1', 'step-2', 'step-3', 'step-4', 'step-5',
+      'step-6', 'step-7', 'step-8', 'step-9', 'step-10'
     ];
 
     let currentStepIndex = -1;
 
     const btnPrev = document.getElementById('btn-prev');
     const btnNext = document.getElementById('btn-next');
-    const btnOpenCurrent = document.getElementById('btn-open-current');
-    const stepIndicator = document.getElementById('step-indicator');
+    const navStepBadge = document.getElementById('nav-step-badge');
+    const navStepTitle = document.getElementById('nav-step-title');
 
     function openNodeModal(node) {
       const title = node.getAttribute('data-title');
@@ -601,104 +689,108 @@
       document.getElementById('modal-overlay').classList.add('active');
     }
 
-    function goToStep(index) {
-      // Quitar resaltado anterior
+    function goToStep(index, autoOpen = true) {
       document.querySelectorAll('.node').forEach(n => n.classList.remove('active-step'));
 
       if (index < 0 || index >= orderedStepIds.length) {
         currentStepIndex = -1;
-        stepIndicator.innerText = "Inicio";
+        navStepBadge.innerText = "Recorrido de Capacitación (10 Pasos)";
+        navStepTitle.innerText = 'Presiona "Iniciar" o toca cualquier punto o título';
         btnPrev.disabled = true;
         btnNext.disabled = false;
-        btnOpenCurrent.style.display = "none";
-        panzoom.reset({ animate: true });
+        btnNext.innerText = "Iniciar →";
+        centerFullMap(true);
         return;
       }
 
       currentStepIndex = index;
       const node = document.getElementById(orderedStepIds[currentStepIndex]);
       
-      // Agrandar y resaltar círculo activo
       node.classList.add('active-step');
 
       const x = parseFloat(node.getAttribute('data-x'));
       const y = parseFloat(node.getAttribute('data-y'));
-      focusNode(x, y, window.innerWidth < 768 ? 1.45 : 1.75);
+      const title = node.getAttribute('data-title');
 
-      stepIndicator.innerText = `Paso ${currentStepIndex + 1} de ${orderedStepIds.length}`;
+      focusNode(x, y);
+
+      navStepBadge.innerText = `Paso ${currentStepIndex + 1} de ${orderedStepIds.length}`;
+      navStepTitle.innerText = title;
       btnPrev.disabled = (currentStepIndex === 0);
       btnNext.disabled = (currentStepIndex === orderedStepIds.length - 1);
-      btnOpenCurrent.style.display = "inline-block";
+      btnNext.innerText = (currentStepIndex === orderedStepIds.length - 1) ? "Fin ✓" : "Siguiente →";
+
+      // Abre la ventana centrada automáticamente
+      if (autoOpen) {
+        openNodeModal(node);
+      }
     }
 
-    // Botones de navegación secuencial
     btnNext.addEventListener('click', () => {
-      document.getElementById('modal-overlay').classList.remove('active');
       if (currentStepIndex < orderedStepIds.length - 1) {
-        goToStep(currentStepIndex + 1);
+        goToStep(currentStepIndex + 1, true);
       }
     });
 
     btnPrev.addEventListener('click', () => {
-      document.getElementById('modal-overlay').classList.remove('active');
       if (currentStepIndex > 0) {
-        goToStep(currentStepIndex - 1);
+        goToStep(currentStepIndex - 1, true);
       }
     });
 
-    btnOpenCurrent.addEventListener('click', () => {
-      if (currentStepIndex >= 0) {
-        const node = document.getElementById(orderedStepIds[currentStepIndex]);
-        openNodeModal(node);
-      }
-    });
-
-    // Clic directo sobre cualquier Nodo del mapa
+    // Clic sobre cualquier Nodo o su etiqueta hija
     document.querySelectorAll('.node').forEach(node => {
       node.addEventListener('click', (e) => {
         e.stopPropagation();
         const stepNum = parseInt(node.getAttribute('data-step'), 10);
         if (!isNaN(stepNum)) {
-          goToStep(stepNum - 1);
+          goToStep(stepNum - 1, true);
         }
-        openNodeModal(node);
       });
     });
 
-    // Calculador Interactivo de Factores de Riesgo Observados
+    // Clic sobre los Títulos Curvos o sus cintas de etiqueta en el puente
+    document.querySelectorAll('[data-trigger-step]').forEach(el => {
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const stepNum = parseInt(el.getAttribute('data-trigger-step'), 10);
+        if (!isNaN(stepNum)) {
+          goToStep(stepNum - 1, true);
+        }
+      });
+    });
+
+    // Calculador de Factores de Riesgo (1 punto por casilla / 3 tercios)
     function initRiskCalculator() {
       const checkboxes = document.querySelectorAll('.risk-cb');
+      const totalItems = checkboxes.length;
       const badge = document.getElementById('risk-badge');
       const advice = document.getElementById('risk-advice');
       const clearBtn = document.getElementById('btn-clear-risk');
 
       function updateRiskLevel() {
-        let count = 0;
-        let hasCritical = false;
+        let points = 0;
 
         checkboxes.forEach(cb => {
-          if (cb.checked) {
-            count++;
-            if (cb.getAttribute('data-critical') === 'true') {
-              hasCritical = true;
-            }
-          }
+          if (cb.checked) points += 1;
         });
+
+        const tierSize = Math.ceil(totalItems / 3);
 
         badge.className = 'risk-badge';
 
-        if (count >= 6 || hasCritical) {
+        if (points > tierSize * 2) {
           badge.classList.add('risk-high');
-          badge.innerText = `🔴 Riesgo Suicida: NIVEL ALTO (${count} marcados)`;
-          advice.innerText = "⚠️ Alerta máxima: No dejar sola a la persona, asegurar el entorno y activar de inmediato el protocolo de contención y líneas de emergencia (135 / 911).";
-        } else if (count >= 3) {
+          badge.innerText = `🔴 Riesgo Suicida: NIVEL ALTO (${points} / ${totalItems} pts)`;
+          advice.innerText = "⚠️ Alerta máxima (9–12 pts): No dejar sola a la persona, asegurar el entorno y activar de inmediato el protocolo de contención y líneas de emergencia (135 / 911).";
+        } else if (points > tierSize) {
           badge.classList.add('risk-obs');
-          badge.innerText = `🟡 Riesgo Suicida: NIVEL DE OBSERVACIÓN (${count} marcados)`;
-          advice.innerText = "🔍 Atención cercana: Fortalecer la escucha activa, indagar su red de confianza y acordar acompañamiento preventivo.";
+          badge.innerText = `🟡 Riesgo Suicida: NIVEL DE OBSERVACIÓN (${points} / ${totalItems} pts)`;
+          advice.innerText = "🔍 Atención cercana (5–8 pts): Fortalecer la escucha activa, indagar su red de confianza y acordar acompañamiento preventivo.";
         } else {
           badge.classList.add('risk-low');
-          badge.innerText = `🟢 Riesgo Suicida: NIVEL BAJO (${count} marcados)`;
-          advice.innerText = "🤝 Presencia y cuidado: Mantener el vínculo comunitario cálido y disponible ante cualquier cambio.";
+          badge.innerText = `🟢 Riesgo Suicida: NIVEL BAJO (${points} / ${totalItems} pts)`;
+          advice.innerText = "🤝 Presencia y cuidado (0–4 pts): Mantener el vínculo comunitario cálido y disponible ante cualquier cambio.";
         }
       }
 
@@ -710,14 +802,13 @@
       });
     }
 
-    // Controles manuales y cierre
     document.getElementById('btn-reset').addEventListener('click', () => {
       document.getElementById('modal-overlay').classList.remove('active');
-      goToStep(-1);
+      goToStep(-1, false);
     });
 
-    document.getElementById('btn-zoom-in').addEventListener('click', panzoom.zoomIn);
-    document.getElementById('btn-zoom-out').addEventListener('click', panzoom.zoomOut);
+    document.getElementById('btn-zoom-in').addEventListener('click', () => panzoom.zoomIn({ step: 0.15 }));
+    document.getElementById('btn-zoom-out').addEventListener('click', () => panzoom.zoomOut({ step: 0.15 }));
     
     document.getElementById('btn-close').addEventListener('click', () => {
       document.getElementById('modal-overlay').classList.remove('active');
@@ -725,6 +816,12 @@
     document.getElementById('modal-overlay').addEventListener('click', (e) => {
       if (e.target === document.getElementById('modal-overlay')) {
         document.getElementById('modal-overlay').classList.remove('active');
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (currentStepIndex === -1) {
+        centerFullMap(false);
       }
     });
   </script>
