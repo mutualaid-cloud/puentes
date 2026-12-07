@@ -12,10 +12,11 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     
+    /* Fondo general armonizado con los tonos arena y cielo de la ilustración */
     html, body {
       width: 100%;
       height: 100%;
-      background-color: #1a2634;
+      background: linear-gradient(135deg, #dfeaf2 0%, #f5e6d3 55%, #ead5bc 100%);
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       overflow: hidden;
       display: flex;
@@ -23,19 +24,30 @@
       justify-content: center;
     }
 
-    /* Contenedor con proporción exacta 16:9 igual a la imagen para que los botones nunca se desfasen */
+    /* Cuadro central con proporción exacta 16:9 */
     .stage-wrapper {
       position: relative;
-      width: 100vw;
-      height: 56.25vw; /* Proporción 16:9 */
-      max-height: 100vh;
-      max-width: 177.78vh; /* Proporción 16:9 */
-      box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+      width: 94vw;
+      height: 52.875vw; /* 16:9 */
+      max-height: 92vh;
+      max-width: 163.55vh; /* 16:9 */
+      border-radius: 22px;
+      border: 4px solid #fffaf2;
+      box-shadow: 0 18px 45px rgba(23, 69, 107, 0.22);
       overflow: hidden;
       background: #d8e6ef;
     }
 
-    /* Imagen de fondo subida */
+    /* Lienzo interno con transición suave para centrar al hacer clic en A, B o C */
+    .scene-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: center center;
+    }
+
+    /* Imagen de fondo del puente */
     .bg-image {
       width: 100%;
       height: 100%;
@@ -45,110 +57,126 @@
       pointer-events: none;
     }
 
+    /* Título Principal Superior */
+    .main-banner-title {
+      position: absolute;
+      top: 2.8%;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 45;
+      font-size: clamp(14px, 1.85vw, 26px);
+      font-weight: 800;
+      color: #17456b;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      background: rgba(255, 250, 242, 0.88);
+      backdrop-filter: blur(8px);
+      padding: 0.6% 2.2%;
+      border-radius: 50px;
+      border: 2px solid rgba(140, 67, 24, 0.3);
+      box-shadow: 0 4px 14px rgba(23, 69, 107, 0.14);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
     /* Logo superior derecho */
     .top-logo {
       position: absolute;
       top: 2.5%;
       right: 2%;
-      height: 10%;
+      height: 9.5%;
       width: auto;
       z-index: 50;
-      filter: drop-shadow(0 3px 8px rgba(0,0,0,0.25));
+      filter: drop-shadow(0 3px 8px rgba(0,0,0,0.2));
     }
 
-    /* Botón de Emergencia / Línea 135 (Esquina inferior izquierda, sobre el texto blanco) */
+    /* Botón de Emergencia / Línea 135 (Compacto, suave y no completamente rojo) */
     .emergency-btn {
       position: absolute;
-      bottom: 10%;
-      left: 3%;
+      bottom: 9.5%;
+      left: 2.5%;
       z-index: 60;
-      background: linear-gradient(135deg, #d32f2f 0%, #b71c1c 100%);
-      color: #ffffff;
+      background: rgba(255, 248, 244, 0.94);
+      backdrop-filter: blur(8px);
+      color: #8c2d27;
       text-decoration: none;
-      padding: 1.2% 1.8%;
-      border-radius: 14px;
-      border: 2.5px solid #ffffff;
-      box-shadow: 0 6px 20px rgba(183, 28, 28, 0.45);
+      padding: 6px 12px;
+      border-radius: 12px;
+      border: 2px solid #d46a63;
+      box-shadow: 0 4px 14px rgba(140, 45, 39, 0.22);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-      animation: pulseEmergency 2.2s infinite;
+      transition: transform 0.2s ease, background 0.2s ease;
     }
     .emergency-btn:hover {
-      transform: scale(1.06);
-      box-shadow: 0 8px 25px rgba(183, 28, 28, 0.65);
+      transform: scale(1.05);
+      background: #fff1ee;
+      border-color: #b83b33;
     }
     .emergency-icon {
-      font-size: clamp(18px, 2.2vw, 28px);
+      font-size: clamp(14px, 1.3vw, 18px);
       line-height: 1.1;
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
     .emergency-text {
-      font-size: clamp(10px, 1.05vw, 14px);
+      font-size: clamp(9px, 0.82vw, 11.5px);
       font-weight: 800;
-      letter-spacing: 0.3px;
-      line-height: 1.2;
+      letter-spacing: 0.2px;
+      line-height: 1.15;
     }
 
-    @keyframes pulseEmergency {
-      0% { box-shadow: 0 0 0 0 rgba(211, 47, 47, 0.6); }
-      70% { box-shadow: 0 0 0 10px rgba(211, 47, 47, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(211, 47, 47, 0); }
-    }
-
-    /* Títulos Rectos y Alineados en Cajas por encima de A, B y C */
+    /* Cajas de Títulos Cercanas a cada botón (A, B y C) */
     .stage-title-box {
       position: absolute;
-      top: 4.5%; /* Todos alineados a la misma altura recta superior */
       transform: translateX(-50%);
-      width: 24%;
-      background: rgba(255, 255, 255, 0.94);
+      width: 21%;
+      background: rgba(255, 251, 245, 0.94);
       backdrop-filter: blur(8px);
-      border: 2px solid #702C02;
+      border: 2px solid #8c4318;
       border-radius: 10px;
-      padding: 0.9% 1.2%;
+      padding: 0.65% 1%;
       text-align: center;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      box-shadow: 0 4px 12px rgba(23, 69, 107, 0.16);
       z-index: 30;
       cursor: pointer;
       transition: all 0.2s ease;
     }
     .stage-title-box:hover, .stage-title-box.active-box {
-      background: #fff9db;
-      border-color: #e91e63;
+      background: #fff8e1;
+      border-color: #d83a76;
       transform: translateX(-50%) translateY(-2px);
-      box-shadow: 0 6px 16px rgba(233, 30, 99, 0.25);
+      box-shadow: 0 6px 16px rgba(216, 58, 118, 0.25);
     }
     .stage-title-box span {
       display: block;
-      font-size: clamp(10px, 1.15vw, 15px);
+      font-size: clamp(9.5px, 1vw, 13.5px);
       font-weight: 800;
-      color: #4a1f02;
-      line-height: 1.25;
+      color: #17456b;
+      line-height: 1.22;
     }
 
-    /* Posiciones horizontales alineadas con los centros de A (19.6%), B (47.8%) y C (75.5%) */
-    .title-pos-a { left: 19.6%; }
-    .title-pos-b { left: 47.8%; }
-    .title-pos-c { left: 75.5%; }
+    /* Ubicadas justo encima de cada círculo (cercanía igual a C) */
+    .title-pos-a { left: 19.6%; top: 21.5%; }
+    .title-pos-b { left: 47.8%; top: 24.8%; }
+    .title-pos-c { left: 75.5%; top: 6.2%; }
 
-    /* Líneas conectoras sutiles desde las cajas de título hacia los botones A, B y C */
+    /* Líneas conectoras cortas desde las cajas hacia A, B y C */
     .connector-line {
       position: absolute;
       width: 2px;
-      border-left: 2.5px dashed rgba(112, 44, 2, 0.65);
+      border-left: 2px dashed rgba(140, 67, 24, 0.7);
       transform: translateX(-50%);
       z-index: 15;
       pointer-events: none;
     }
-    .conn-a { left: 19.6%; top: 13%; height: 18%; }
-    .conn-b { left: 47.8%; top: 13%; height: 21%; }
-    .conn-c { left: 75.5%; top: 13%; height: 2%; }
+    .conn-a { left: 19.6%; top: 28.2%; height: 3.5%; }
+    .conn-b { left: 47.8%; top: 31.5%; height: 3.5%; }
+    .conn-c { left: 75.5%; top: 12.8%; height: 2.2%; }
 
-    /* Hotspots (Botones interactivos invisibles posicionados exactamente sobre A, B y C de la imagen) */
+    /* Hotspots exactamente sobre los círculos rosados A, B y C */
     .hotspot-circle {
       position: absolute;
       transform: translate(-50%, -50%);
@@ -156,189 +184,214 @@
       cursor: pointer;
       z-index: 40;
       transition: box-shadow 0.25s ease, transform 0.25s ease;
-      background: rgba(255, 255, 255, 0);
     }
     .hotspot-circle:hover {
-      box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.7), 0 0 20px rgba(233, 30, 99, 0.6);
+      box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.8), 0 0 18px rgba(216, 58, 118, 0.65);
       transform: translate(-50%, -50%) scale(1.06);
     }
     .hotspot-circle.selected-circle {
-      box-shadow: 0 0 0 6px #ffdd1c, 0 0 24px rgba(255, 221, 28, 0.9);
+      box-shadow: 0 0 0 5px #f4b41a, 0 0 22px rgba(244, 180, 26, 0.95);
     }
 
-    /* Coordenadas exactas sobre los círculos rosados de la imagen */
     .hotspot-a { left: 19.6%; top: 37.8%; width: 7.4%; height: 13.2%; }
     .hotspot-b { left: 47.8%; top: 41.2%; width: 7.8%; height: 13.8%; }
     .hotspot-c { left: 75.5%; top: 21.4%; width: 8.2%; height: 14.5%; }
 
-    /* Panel flotante de sub-opciones desplegables al hacer clic en A, B o C */
+    /* Navegador compacto ubicado abajo a la derecha (estilo ilustración cálida) */
     .sub-options-dock {
       position: absolute;
-      bottom: 4%;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
+      bottom: 2.5%;
+      right: 2.2%;
       z-index: 70;
-      background: rgba(255, 253, 247, 0.96);
-      backdrop-filter: blur(12px);
-      border: 2.5px solid #702C02;
-      border-radius: 16px;
-      padding: 1.2% 2%;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      background: rgba(253, 246, 235, 0.95);
+      backdrop-filter: blur(10px);
+      border: 2px solid #8c4318;
+      border-radius: 14px;
+      padding: 8px 12px;
+      box-shadow: 0 8px 24px rgba(23, 69, 107, 0.22);
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 10px;
+      align-items: flex-start;
+      gap: 6px;
       opacity: 0;
       pointer-events: none;
-      transition: all 0.3s ease;
-      max-width: 65%;
+      transform: translateY(12px);
+      transition: all 0.28s ease;
+      max-width: 44%;
     }
     .sub-options-dock.visible {
       opacity: 1;
       pointer-events: auto;
-      transform: translateX(-50%) translateY(0);
+      transform: translateY(0);
+    }
+
+    .dock-top-bar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1.5px dashed rgba(140, 67, 24, 0.3);
+      padding-bottom: 4px;
     }
 
     .dock-header {
-      font-size: clamp(11px, 1.05vw, 13.5px);
+      font-size: clamp(9.5px, 0.85vw, 11.5px);
       font-weight: 800;
-      color: #702C02;
+      color: #8c4318;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
     }
+
+    .dock-reset-view {
+      background: rgba(23, 69, 107, 0.1);
+      border: none;
+      color: #17456b;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .dock-reset-view:hover { background: rgba(23, 69, 107, 0.2); }
 
     .dock-buttons-row {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
+      gap: 6px;
     }
 
     .sub-pill-btn {
-      padding: 8px 14px;
+      padding: 5px 10px;
       border-radius: 50px;
-      font-size: clamp(11px, 1vw, 13.5px);
+      font-size: clamp(9.5px, 0.85vw, 12px);
       font-weight: 700;
       cursor: pointer;
-      border: 2px solid transparent;
+      border: 1.5px solid transparent;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       transition: transform 0.15s ease, box-shadow 0.15s ease;
-      box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
     }
     .sub-pill-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 5px 12px rgba(0,0,0,0.22);
+      transform: translateY(-1.5px);
+      box-shadow: 0 4px 9px rgba(0,0,0,0.16);
     }
 
-    /* Colores institucionales de las sub-opciones */
-    .pill-main-info { background: #702C02; color: #ffffff; border-color: #ffdd1c; }
-    .pill-green-1 { background: #246302; color: #ffffff; }
-    .pill-green-2 { background: #3b7a1e; color: #ffffff; }
-    .pill-yellow { background: #ffdd1c; color: #4a1f02; border-color: #702C02; }
+    /* Nueva paleta armonizada con el fondo (Azul río, Terracota madera, Rosa puente, Girasol dorado) */
+    .pill-main-info { background: #17456b; color: #ffffff; border-color: #f4b41a; }
+    .pill-teal-1 { background: #2c6e7a; color: #ffffff; }
+    .pill-terracotta { background: #9e4d1e; color: #ffffff; }
+    .pill-sunflower { background: #f4b41a; color: #2b1808; border-color: #8c4318; }
 
-    /* Ventana Modal Centrada */
+    /* Ventana Modal Centrada con nueva paleta y girasoles */
     .modal-overlay {
       position: fixed; inset: 0;
-      background: rgba(0, 0, 0, 0.55); z-index: 200;
+      background: rgba(23, 45, 66, 0.52);
+      backdrop-filter: blur(3px);
+      z-index: 200;
       display: flex; align-items: center; justify-content: center;
       opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
     }
     .modal-overlay.active { opacity: 1; pointer-events: auto; }
 
     .modal-content {
-      background: #fffdf7; width: 92%; max-width: 720px;
+      background: #fffdf9; width: 92%; max-width: 720px;
       padding: 0; border-radius: 18px; overflow: hidden;
-      border: 3px solid #702C02;
-      box-shadow: 0 14px 40px rgba(0,0,0,0.35);
+      border: 3px solid #17456b;
+      box-shadow: 0 16px 42px rgba(23, 69, 107, 0.35);
       position: relative; transform: translateY(-15px); transition: transform 0.25s ease;
       max-height: 86vh; display: flex; flex-direction: column;
     }
     .modal-overlay.active .modal-content { transform: translateY(0); }
 
     .modal-header-deco {
-      background: linear-gradient(135deg, #702C02 0%, #246302 100%);
+      background: linear-gradient(135deg, #17456b 0%, #2c6e7a 60%, #8c4318 100%);
       padding: 18px 45px 18px 25px;
       color: #fff;
       display: flex; align-items: center; gap: 12px;
-      border-bottom: 4px solid #ffdd1c;
+      border-bottom: 4px solid #f4b41a;
     }
-    .modal-header-deco h2 { font-size: 18.5px; color: #ffdd1c; margin: 0; line-height: 1.3; }
+    .modal-header-deco h2 { font-size: 18px; color: #ffe082; margin: 0; line-height: 1.3; }
 
     .close-btn {
       position: absolute; top: 12px; right: 16px;
-      font-size: 26px; font-weight: bold; color: #ffdd1c;
+      font-size: 26px; font-weight: bold; color: #ffe082;
       cursor: pointer; border: none; background: none; transition: transform 0.2s;
     }
     .close-btn:hover { transform: scale(1.2); color: #ffffff; }
 
     .modal-body-wrapper {
-      padding: 25px 28px;
+      padding: 24px 28px;
       overflow-y: auto;
-      color: #3a2618;
+      color: #243442;
       line-height: 1.65;
       font-size: 15.5px;
     }
 
     .card-footer-deco {
       margin-top: 20px; padding-top: 12px;
-      border-top: 2px dashed #ffdd1c;
+      border-top: 2px dashed #f4b41a;
       display: flex; justify-content: space-between; align-items: center;
-      color: #246302; font-size: 13px; font-weight: 600;
+      color: #17456b; font-size: 13px; font-weight: 700;
     }
 
     .action-btn {
       display: inline-block; margin-top: 14px; padding: 11px 20px;
-      background: #246302; color: #fff; font-weight: bold;
-      border-radius: 8px; text-decoration: none; border: 2px solid #ffdd1c;
+      background: #17456b; color: #fff; font-weight: bold;
+      border-radius: 8px; text-decoration: none; border: 2px solid #f4b41a;
       cursor: pointer; font-size: 14.5px; transition: background 0.2s;
     }
-    .action-btn:hover { background: #1a4701; }
+    .action-btn:hover { background: #10314d; }
 
     /* Estilos Actividad Práctica: Factores de Riesgo */
     .risk-activity { display: flex; flex-direction: column; gap: 10px; }
     .risk-section-title {
-      background: #ffdd1c; color: #702C02; font-weight: bold;
+      background: #f4b41a; color: #2b1808; font-weight: bold;
       padding: 6px 12px; border-radius: 6px; margin-top: 6px; font-size: 14px;
     }
     .risk-item {
       display: flex; align-items: flex-start; gap: 10px;
-      padding: 7px 10px; border-radius: 6px; background: #f9f6ee; cursor: pointer;
+      padding: 7px 10px; border-radius: 6px; background: #f4f8fb; cursor: pointer;
       border: 1px solid transparent; transition: all 0.15s;
     }
-    .risk-item:hover { background: #f2ebd9; border-color: #d6c8a9; }
+    .risk-item:hover { background: #e6eff6; border-color: #b8cfe0; }
     .risk-item input[type="checkbox"] {
-      width: 18px; height: 18px; margin-top: 3px; accent-color: #246302; cursor: pointer;
+      width: 18px; height: 18px; margin-top: 3px; accent-color: #17456b; cursor: pointer;
     }
     .risk-result-bar {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
       gap: 12px; margin-top: 15px; padding: 14px 16px;
-      border-radius: 10px; border: 2px solid #702C02; background: #f4f7f6;
+      border-radius: 10px; border: 2px solid #17456b; background: #f7fafc;
     }
     .risk-badge {
-      padding: 8px 16px; border-radius: 8px; font-weight: 800; font-size: 16px;
+      padding: 8px 16px; border-radius: 8px; font-weight: 800; font-size: 15.5px;
       text-transform: uppercase; letter-spacing: 0.5px; flex: 1; text-align: center;
       transition: all 0.25s ease;
     }
-    .risk-low { background: #e8f5e9; color: #1b5e20; border: 2px solid #2e7d32; }
-    .risk-obs { background: #fff8e1; color: #e65100; border: 2px solid #ff9800; }
-    .risk-high { background: #ffebee; color: #b71c1c; border: 2px solid #d32f2f; }
+    .risk-low { background: #e3f2fd; color: #0d47a1; border: 2px solid #1976d2; }
+    .risk-obs { background: #fff8e1; color: #e65100; border: 2px solid #f4b41a; }
+    .risk-high { background: #fce4ec; color: #880e4f; border: 2px solid #d83a76; }
 
-    /* Adaptación para celulares en vertical */
+    /* Optimización Celulares */
     @media (max-width: 768px) {
+      .stage-wrapper {
+        width: 98vw;
+        height: 55.125vw;
+        border-radius: 12px;
+        border-width: 2px;
+      }
       .sub-options-dock {
         bottom: 2%;
-        max-width: 94%;
-        padding: 8px 12px;
-      }
-      .sub-pill-btn {
-        padding: 6px 10px;
+        right: 2%;
+        max-width: 62%;
+        padding: 6px 8px;
       }
       .emergency-btn {
-        bottom: 12%;
+        bottom: 11%;
         left: 2%;
-        padding: 6px 10px;
+        padding: 4px 8px;
       }
     }
   </style>
@@ -346,45 +399,51 @@
 <body>
 
   <div class="stage-wrapper" id="stage">
-    <!-- Imagen de fondo del puente -->
-    <img src="assets/background.png" alt="Un puente hacia la orilla segura" class="bg-image">
+    <div class="scene-inner" id="scene-inner">
+      <!-- Imagen de fondo del puente -->
+      <img src="assets/background.png" alt="Un puente hacia la orilla segura" class="bg-image">
 
-    <!-- Logo -->
-    <img src="assets/logo.png" alt="Logo AAFASUAC" class="top-logo">
+      <!-- Título Principal Superior -->
+      <h1 class="main-banner-title">PUENTES DE PODER COMUNITARIO</h1>
 
-    <!-- Botón de Emergencia / Línea 135 (Abre llamada telefónica al 135) -->
+      <!-- Logo -->
+      <img src="assets/logo.png" alt="Logo AAFASUAC" class="top-logo">
+
+      <!-- Cajas de Títulos Cercanas y Alineadas sobre A, B y C -->
+      <div class="stage-title-box title-pos-a" id="box-a" onclick="selectStage('A', true)">
+        <span>Ofresco Mi Presencia Plena y Genuina</span>
+      </div>
+      <div class="connector-line conn-a"></div>
+
+      <div class="stage-title-box title-pos-b" id="box-b" onclick="selectStage('B', true)">
+        <span>Motivando a Actores Comunitarios a ser Puente</span>
+      </div>
+      <div class="connector-line conn-b"></div>
+
+      <div class="stage-title-box title-pos-c" id="box-c" onclick="selectStage('C', true)">
+        <span>Promoción de lo vital e intervención situacional</span>
+      </div>
+      <div class="connector-line conn-c"></div>
+
+      <!-- Zonas interactivas exactamente sobre los círculos rosados A, B y C -->
+      <div class="hotspot-circle hotspot-a" id="circle-a" onclick="selectStage('A', true)" title="Etapa A"></div>
+      <div class="hotspot-circle hotspot-b" id="circle-b" onclick="selectStage('B', true)" title="Etapa B"></div>
+      <div class="hotspot-circle hotspot-c" id="circle-c" onclick="selectStage('C', true)" title="Etapa C"></div>
+    </div>
+
+    <!-- Botón de Emergencia / Línea 135 (Abajo a la izquierda, compacto y suave) -->
     <a href="tel:135" class="emergency-btn" title="Llamar ahora a la Línea 135">
       <span class="emergency-icon">🆘📞</span>
       <span class="emergency-text">Emergencia / Línea 135</span>
     </a>
 
-    <!-- Cajas de Títulos Rectos y Alineados por encima de A, B y C -->
-    <div class="stage-title-box title-pos-a" id="box-a" onclick="selectStage('A', true)">
-      <span>Ofresco Mi Presencia Plena y Genuina</span>
-    </div>
-    <div class="connector-line conn-a"></div>
-
-    <div class="stage-title-box title-pos-b" id="box-b" onclick="selectStage('B', true)">
-      <span>Motivando a Actores Comunitarios a ser Puente</span>
-    </div>
-    <div class="connector-line conn-b"></div>
-
-    <div class="stage-title-box title-pos-c" id="box-c" onclick="selectStage('C', true)">
-      <span>Promoción de lo vital e intervención situacional</span>
-    </div>
-    <div class="connector-line conn-c"></div>
-
-    <!-- Zonas interactivas exactamente sobre los círculos rosados A, B y C -->
-    <div class="hotspot-circle hotspot-a" id="circle-a" onclick="selectStage('A', true)" title="Etapa A"></div>
-    <div class="hotspot-circle hotspot-b" id="circle-b" onclick="selectStage('B', true)" title="Etapa B"></div>
-    <div class="hotspot-circle hotspot-c" id="circle-c" onclick="selectStage('C', true)" title="Etapa C"></div>
-
-    <!-- Panel Desplegable de Sub-opciones (Solo aparece al tocar A, B o C) -->
+    <!-- Navegador Compacto Abajo a la Derecha (Solo aparece al hacer clic en A, B o C) -->
     <div class="sub-options-dock" id="sub-options-dock">
-      <div class="dock-header" id="dock-header">Opciones de la Etapa</div>
-      <div class="dock-buttons-row" id="dock-buttons-row">
-        <!-- Se llena dinámicamente según se toque A, B o C -->
+      <div class="dock-top-bar">
+        <span class="dock-header" id="dock-header">Etapa Seleccionada</span>
+        <button type="button" class="dock-reset-view" onclick="resetCameraView()" title="Volver a vista completa">↺ Vista general</button>
       </div>
+      <div class="dock-buttons-row" id="dock-buttons-row"></div>
     </div>
   </div>
 
@@ -411,7 +470,7 @@
 
   <!-- PLANTILLA B -->
   <template id="tpl-b">
-    <p>Esta guía brinda una orientación práctica para acompañar a personas interesadas en brindar contención a quienes atraviesan una crisis existencial o contemplan el suicidio, como una posibilidad.</p>
+    <p>Esta guía brinda una orientación práctica para acompañar a personas interesadas en brindar contención a quienes atravan una crisis existencial o contemplan el suicidio, como una posibilidad.</p>
     <div class="card-footer-deco">
       <span>🌉 Puentes de Poder Comunitario</span>
       <span>🌻 Red Comunitaria</span>
@@ -420,7 +479,7 @@
 
   <!-- PLANTILLA C -->
   <template id="tpl-c">
-    <p style="font-weight: bold; color: #702C02; margin-bottom: 10px;">Propuesta operativa de AAFASUAC (Protocolo en territorio):</p>
+    <p style="font-weight: bold; color: #8c4318; margin-bottom: 10px;">Propuesta operativa de AAFASUAC (Protocolo en territorio):</p>
     <ul style="padding-left: 20px; display: flex; flex-direction: column; gap: 8px;">
       <li>Resguardar la privacidad de la persona y la seguridad del entorno; acompañar sin invadir.</li>
       <li>Explorar la presencia de ideación o planificación suicida, el acceso a medios letales y la solidez de la red de apoyo.</li>
@@ -444,13 +503,13 @@
     </ul>
     <div class="card-footer-deco">
       <span>🌉 Puentes de Poder Comunitario</span>
-      <span>🛡️ Pautas de Contención</span>
+      <span>🌻 Pautas de Contención</span>
     </div>
   </template>
 
   <!-- PLANTILLA: Crisis suicida aguda -->
   <template id="tpl-c-crisis">
-    <p style="font-weight: bold; color: #702C02; margin-bottom: 12px;">Si el riesgo es inminente mientras estás acompañando a la persona, el objetivo pasa a ser proteger su integridad física hasta que llegue la asistencia profesional:</p>
+    <p style="font-weight: bold; color: #8c4318; margin-bottom: 12px;">Si el riesgo es inminente mientras estás acompañando a la persona, el objetivo pasa a ser proteger su integridad física hasta que llegue la asistencia profesional:</p>
     <ol style="padding-left: 20px; display: flex; flex-direction: column; gap: 10px;">
       <li><strong>Nunca dejar sola a la persona:</strong> Mantener una presencia física cercana, tranquila y constante.</li>
       <li><strong>Asegurar el entorno:</strong> Retirar de manera discreta y sin forcejeos cualquier objeto o sustancia con la que pueda hacerse daño (medicamentos, elementos cortantes, sogas, armas, etc.).</li>
@@ -461,13 +520,13 @@
     </ol>
     <div class="card-footer-deco">
       <span>🌉 Puentes de Poder Comunitario</span>
-      <span>🚨 Protocolo de Urgencia</span>
+      <span>🌻 Protocolo de Urgencia</span>
     </div>
   </template>
 
   <!-- PLANTILLA: Posvención -->
   <template id="tpl-c-posvencion">
-    <p style="font-weight: bold; color: #702C02; margin-bottom: 12px;">Cuando un suicidio se concreta, el impacto emocional golpea a toda la familia y al barrio. En esta etapa, el rol del Puente se orienta a cuidar a quienes quedan y a cuidarse a sí mismo:</p>
+    <p style="font-weight: bold; color: #8c4318; margin-bottom: 12px;">Cuando un suicidio se concreta, el impacto emocional golpea a toda la familia y al barrio. En esta etapa, el rol del Puente se orienta a cuidar a quienes quedan y a cuidarse a sí mismo:</p>
     <ul style="padding-left: 20px; display: flex; flex-direction: column; gap: 10px;">
       <li><strong>Contención en el momento inicial:</strong> Acompañar con respeto y silencio solidario el impacto inmediato tras conocerse la noticia, ayudando a contener el estado de shock de los allegados y evitando la propagación de rumores o detalles morbosos en el barrio.</li>
       <li><strong>Acompañamiento sostenido en los días posteriores:</strong> Mantener la presencia cercana con la familia afectada durante las semanas siguientes —cuando el entorno suele retomar su rutina y aparece la soledad del duelo—, ofreciendo ayuda práctica y escucha sin juicios.</li>
@@ -476,7 +535,7 @@
     </ul>
     <div class="card-footer-deco">
       <span>🌉 Puentes de Poder Comunitario</span>
-      <span>🕯️ Cuidado en Duelo</span>
+      <span>🌻 Cuidado en Duelo</span>
     </div>
   </template>
 
@@ -500,9 +559,9 @@
 
   <!-- PLANTILLA GUÍA EL CAMINO HACIA MÍ -->
   <template id="tpl-camino">
-    <div style="background: #f9f6ee; border-left: 5px solid #ffdd1c; padding: 16px; border-radius: 8px;">
-      <h3 style="color: #702C02; margin-bottom: 10px;">Instrucciones de acceso y uso:</h3>
-      <ol style="padding-left: 20px; display: flex; flex-direction: column; gap: 8px; color: #3a2618;">
+    <div style="background: #fff8e7; border-left: 5px solid #f4b41a; padding: 16px; border-radius: 8px;">
+      <h3 style="color: #8c4318; margin-bottom: 10px;">Instrucciones de acceso y uso:</h3>
+      <ol style="padding-left: 20px; display: flex; flex-direction: column; gap: 8px; color: #243442;">
         <li>Al presionar el botón inferior, se abrirá la herramienta interactiva <strong>"El Camino hacia Mí"</strong> en una nueva pestaña.</li>
         <li>Si la plataforma te solicita autorización de Google la primera vez, acepta los permisos para habilitar tu espacio personal de registro.</li>
         <li>Completa cada paso de reflexión con calma; tus respuestas te permitirán generar tu código o identificador de seguimiento personal.</li>
@@ -519,7 +578,7 @@
   <!-- ACTIVIDAD PRÁCTICA: FACTORES DE RIESGO OBSERVADOS (1 PUNTO POR CASILLA = 12 TOTAL) -->
   <template id="tpl-riesgo">
     <div class="risk-activity">
-      <p style="font-weight: bold; color: #246302;">Actividad práctica: Marca los Factores de Riesgo que observas (1 punto por casilla):</p>
+      <p style="font-weight: bold; color: #17456b;">Actividad práctica: Marca los Factores de Riesgo que observas (1 punto por casilla):</p>
 
       <div class="risk-section-title">FR. DE LA PERSONA (8 puntos)</div>
       <label class="risk-item"><input type="checkbox" class="risk-cb"> <span>Piensa en el suicidio, o se lo dijo a alguien.</span></label>
@@ -538,49 +597,51 @@
       <label class="risk-item"><input type="checkbox" class="risk-cb"> <span>Sufre por Bullying, (acoso laboral, escolar o violencia de género)</span></label>
 
       <div class="risk-result-bar">
-        <button type="button" id="btn-clear-risk" class="action-btn" style="margin-top: 0; background: #702C02;">🔄 Limpiar Selección</button>
+        <button type="button" id="btn-clear-risk" class="action-btn" style="margin-top: 0; background: #8c4318;">🔄 Limpiar Selección</button>
         <div id="risk-badge" class="risk-badge risk-low">
-          🟢 Riesgo Suicida: NIVEL BAJO (0 / 12 pts)
+          🔵 Riesgo Suicida: NIVEL BAJO (0 / 12 pts)
         </div>
       </div>
-      <p id="risk-advice" style="font-size: 13.5px; color: #4a1f02; font-weight: 600; text-align: center; margin-top: 4px;">
+      <p id="risk-advice" style="font-size: 13.5px; color: #17456b; font-weight: 600; text-align: center; margin-top: 4px;">
         Escala: 0–4 pts (Bajo) | 5–8 pts (Observación) | 9–12 pts (Alto).
       </p>
     </div>
   </template>
 
   <script>
-    // Configuración de cada Etapa (A, B, C) y sus sub-opciones desplegables
     const stagesData = {
       A: {
-        header: "Etapa A · Ofresco Mi Presencia Plena y Genuina",
+        header: "Etapa A · Presencia Plena",
         mainTitle: "A - Ofresco Mi Presencia Plena y Genuina",
         mainTemplate: "tpl-a",
+        focusTransform: "scale(1.16) translate(16%, 6%)",
         options: [
-          { label: "📖 Introducción Etapa A", template: "tpl-a", title: "A - Ofresco Mi Presencia Plena y Genuina", style: "pill-main-info" },
-          { label: "✦ Introspección Inicial", template: "tpl-canva-a", title: "Introspección Inicial", style: "pill-green-1" },
-          { label: "🌻 Guía \"El Camino hacia Mí\"", template: "tpl-camino", title: "Guía: El Camino hacia Mí", style: "pill-yellow" }
+          { label: "🌻 Introducción A", template: "tpl-a", title: "A - Ofresco Mi Presencia Plena y Genuina", style: "pill-main-info" },
+          { label: "✦ Introspección Inicial", template: "tpl-canva-a", title: "Introspección Inicial", style: "pill-teal-1" },
+          { label: "🌻 Guía \"El Camino hacia Mí\"", template: "tpl-camino", title: "Guía: El Camino hacia Mí", style: "pill-sunflower" }
         ]
       },
       B: {
-        header: "Etapa B · Motivando a Actores Comunitarios a ser Puente",
+        header: "Etapa B · Actores Comunitarios",
         mainTitle: "B - Motivando a Actores Comunitarios a ser Puente",
         mainTemplate: "tpl-b",
+        focusTransform: "scale(1.16) translate(1%, 4%)",
         options: [
-          { label: "📖 Introducción Etapa B", template: "tpl-b", title: "B - Motivando a Actores Comunitarios a ser Puente", style: "pill-main-info" },
-          { label: "✦ Alfabetización y sensibilización", template: "tpl-canva-b", title: "Alfabetización y sensibilización comunitaria", style: "pill-green-1" },
-          { label: "📋 Factores de Riesgo Observados", template: "tpl-riesgo", title: "Factores de Riesgo Observados (Actividad Práctica)", style: "pill-yellow" }
+          { label: "🌻 Introducción B", template: "tpl-b", title: "B - Motivando a Actores Comunitarios a ser Puente", style: "pill-main-info" },
+          { label: "✦ Alfabetización y sensibilización", template: "tpl-canva-b", title: "Alfabetización y sensibilización comunitaria", style: "pill-teal-1" },
+          { label: "📋 Factores de Riesgo", template: "tpl-riesgo", title: "Factores de Riesgo Observados (Actividad Práctica)", style: "pill-sunflower" }
         ]
       },
       C: {
-        header: "Etapa C · Promoción de lo vital e intervención situacional",
+        header: "Etapa C · Intervención Situacional",
         mainTitle: "C - Promoción de lo vital e intervención situacional (Prevención y posvención)",
         mainTemplate: "tpl-c",
+        focusTransform: "scale(1.16) translate(-15%, 14%)",
         options: [
-          { label: "📖 Protocolo en territorio", template: "tpl-c", title: "C - Promoción de lo vital e intervención situacional (Prevención y posvención)", style: "pill-main-info" },
-          { label: "🛡️ ¿Qué tener en cuenta siempre?", template: "tpl-c-siempre", title: "¿Qué tener en cuenta siempre?", style: "pill-green-1" },
-          { label: "🚨 Crisis suicida aguda", template: "tpl-c-crisis", title: "¿Qué hacer si la persona entra en crisis suicida aguda durante la contención?", style: "pill-green-2" },
-          { label: "🕯️ Posvención", template: "tpl-c-posvencion", title: "Posvención: ¿Qué hacer si, a pesar de todo, el suicidio ocurre?", style: "pill-yellow" }
+          { label: "🌻 Protocolo C", template: "tpl-c", title: "C - Promoción de lo vital e intervención situacional (Prevención y posvención)", style: "pill-main-info" },
+          { label: "🛡️ ¿Qué tener en cuenta?", template: "tpl-c-siempre", title: "¿Qué tener en cuenta siempre?", style: "pill-teal-1" },
+          { label: "🚨 Crisis suicida aguda", template: "tpl-c-crisis", title: "¿Qué hacer si la persona entra en crisis suicida aguda durante la contención?", style: "pill-terracotta" },
+          { label: "🕯️ Posvención", template: "tpl-c-posvencion", title: "Posvención: ¿Qué hacer si, a pesar de todo, el suicidio ocurre?", style: "pill-sunflower" }
         ]
       }
     };
@@ -610,7 +671,11 @@
       document.getElementById('circle-' + stageKey.toLowerCase()).classList.add('selected-circle');
       document.getElementById('box-' + stageKey.toLowerCase()).classList.add('active-box');
 
-      // Desplegar las sub-opciones correspondientes en el dock inferior
+      // Centrar suavemente la cámara hacia el botón elegido
+      const sceneInner = document.getElementById('scene-inner');
+      sceneInner.style.transform = data.focusTransform;
+
+      // Mostrar navegador compacto abajo a la derecha
       const dock = document.getElementById('sub-options-dock');
       const header = document.getElementById('dock-header');
       const row = document.getElementById('dock-buttons-row');
@@ -631,13 +696,18 @@
 
       dock.classList.add('visible');
 
-      // Abrir ventana con el contenido principal de la etapa seleccionada
       if (openMainModal) {
         openModal(data.mainTitle, data.mainTemplate);
       }
     }
 
-    // Calculador de Factores de Riesgo (1 punto por casilla = 12 total / 3 niveles)
+    function resetCameraView() {
+      document.getElementById('scene-inner').style.transform = "scale(1) translate(0, 0)";
+      document.querySelectorAll('.hotspot-circle').forEach(c => c.classList.remove('selected-circle'));
+      document.querySelectorAll('.stage-title-box').forEach(b => b.classList.remove('active-box'));
+      document.getElementById('sub-options-dock').classList.remove('visible');
+    }
+
     function initRiskCalculator() {
       const checkboxes = document.querySelectorAll('.risk-cb');
       const totalItems = checkboxes.length;
@@ -656,15 +726,15 @@
 
         if (points > tierSize * 2) {
           badge.classList.add('risk-high');
-          badge.innerText = `🔴 Riesgo Suicida: NIVEL ALTO (${points} / ${totalItems} pts)`;
+          badge.innerText = `🌸 Riesgo Suicida: NIVEL ALTO (${points} / ${totalItems} pts)`;
           advice.innerText = "⚠️ Alerta máxima (9–12 pts): No dejar sola a la persona, asegurar el entorno y activar de inmediato el protocolo de contención y líneas de emergencia (135 / 911).";
         } else if (points > tierSize) {
           badge.classList.add('risk-obs');
-          badge.innerText = `🟡 Riesgo Suicida: NIVEL DE OBSERVACIÓN (${points} / ${totalItems} pts)`;
+          badge.innerText = `🌻 Riesgo Suicida: NIVEL DE OBSERVACIÓN (${points} / ${totalItems} pts)`;
           advice.innerText = "🔍 Atención cercana (5–8 pts): Fortalecer la escucha activa, indagar su red de confianza y acordar acompañamiento preventivo.";
         } else {
           badge.classList.add('risk-low');
-          badge.innerText = `🟢 Riesgo Suicida: NIVEL BAJO (${points} / ${totalItems} pts)`;
+          badge.innerText = `🔵 Riesgo Suicida: NIVEL BAJO (${points} / ${totalItems} pts)`;
           advice.innerText = "🤝 Presencia y cuidado (0–4 pts): Mantener el vínculo comunitario cálido y disponible ante cualquier cambio.";
         }
       }
@@ -676,7 +746,6 @@
       });
     }
 
-    // Cerrar ventana modal
     document.getElementById('btn-close').addEventListener('click', () => {
       document.getElementById('modal-overlay').classList.remove('active');
     });
