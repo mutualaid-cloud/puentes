@@ -12,7 +12,7 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     
-    /* Fondo general armonizado con los tonos arena y cielo de la ilustración */
+    /* Fondo general armonizado con los tonos arena y cielo */
     html, body {
       width: 100%;
       height: 100%;
@@ -20,31 +20,38 @@
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       overflow: hidden;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 12px;
+      padding: 12px;
+    }
+
+    /* Título Principal AFUERA del cuadro */
+    .outer-main-title {
+      font-size: clamp(18px, 2.2vw, 30px);
+      font-weight: 800;
+      color: #17456b;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      text-align: center;
+      text-shadow: 0 2px 6px rgba(255, 255, 255, 0.85);
+      line-height: 1.15;
+      flex-shrink: 0;
     }
 
     /* Cuadro central con proporción exacta 16:9 */
     .stage-wrapper {
       position: relative;
-      width: 94vw;
-      height: 52.875vw; /* 16:9 */
-      max-height: 92vh;
-      max-width: 163.55vh; /* 16:9 */
+      width: 92vw;
+      height: 51.75vw; /* 16:9 */
+      max-height: calc(100vh - 76px);
+      max-width: calc((100vh - 76px) * 1.7778);
       border-radius: 22px;
       border: 4px solid #fffaf2;
       box-shadow: 0 18px 45px rgba(23, 69, 107, 0.22);
       overflow: hidden;
       background: #d8e6ef;
-    }
-
-    /* Lienzo interno con transición suave para centrar al hacer clic en A, B o C */
-    .scene-inner {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-      transform-origin: center center;
     }
 
     /* Imagen de fondo del puente */
@@ -57,40 +64,18 @@
       pointer-events: none;
     }
 
-    /* Título Principal Superior */
-    .main-banner-title {
-      position: absolute;
-      top: 2.8%;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 45;
-      font-size: clamp(14px, 1.85vw, 26px);
-      font-weight: 800;
-      color: #17456b;
-      text-transform: uppercase;
-      letter-spacing: 1.8px;
-      background: rgba(255, 250, 242, 0.88);
-      backdrop-filter: blur(8px);
-      padding: 0.6% 2.2%;
-      border-radius: 50px;
-      border: 2px solid rgba(140, 67, 24, 0.3);
-      box-shadow: 0 4px 14px rgba(23, 69, 107, 0.14);
-      white-space: nowrap;
-      pointer-events: none;
-    }
-
-    /* Logo superior derecho */
+    /* Logo superior derecho dentro del cuadro */
     .top-logo {
       position: absolute;
-      top: 2.5%;
-      right: 2%;
-      height: 9.5%;
+      top: 2.8%;
+      right: 2.2%;
+      height: 10%;
       width: auto;
       z-index: 50;
       filter: drop-shadow(0 3px 8px rgba(0,0,0,0.2));
     }
 
-    /* Botón de Emergencia / Línea 135 (Compacto, suave y no completamente rojo) */
+    /* Botón de Emergencia / Línea 135 (Abajo a la izquierda, compacto y suave) */
     .emergency-btn {
       position: absolute;
       bottom: 9.5%;
@@ -128,7 +113,7 @@
       line-height: 1.15;
     }
 
-    /* Cajas de Títulos Cercanas a cada botón (A, B y C) */
+    /* Cajas de Títulos Cercanas y Alineadas sobre A, B y C */
     .stage-title-box {
       position: absolute;
       transform: translateX(-50%);
@@ -158,10 +143,10 @@
       line-height: 1.22;
     }
 
-    /* Ubicadas justo encima de cada círculo (cercanía igual a C) */
-    .title-pos-a { left: 19.6%; top: 21.5%; }
-    .title-pos-b { left: 47.8%; top: 24.8%; }
-    .title-pos-c { left: 75.5%; top: 6.2%; }
+    /* Ubicadas justo encima de cada círculo */
+    .title-pos-a { left: 19.6%; top: 20.5%; }
+    .title-pos-b { left: 47.8%; top: 23.8%; }
+    .title-pos-c { left: 75.5%; top: 5.5%; }
 
     /* Líneas conectoras cortas desde las cajas hacia A, B y C */
     .connector-line {
@@ -172,9 +157,9 @@
       z-index: 15;
       pointer-events: none;
     }
-    .conn-a { left: 19.6%; top: 28.2%; height: 3.5%; }
-    .conn-b { left: 47.8%; top: 31.5%; height: 3.5%; }
-    .conn-c { left: 75.5%; top: 12.8%; height: 2.2%; }
+    .conn-a { left: 19.6%; top: 27.5%; height: 4%; }
+    .conn-b { left: 47.8%; top: 30.8%; height: 4%; }
+    .conn-c { left: 75.5%; top: 12.2%; height: 2.5%; }
 
     /* Hotspots exactamente sobre los círculos rosados A, B y C */
     .hotspot-circle {
@@ -197,98 +182,86 @@
     .hotspot-b { left: 47.8%; top: 41.2%; width: 7.8%; height: 13.8%; }
     .hotspot-c { left: 75.5%; top: 21.4%; width: 8.2%; height: 14.5%; }
 
-    /* Navegador compacto ubicado abajo a la derecha (estilo ilustración cálida) */
-    .sub-options-dock {
+    /* Navegador Secuencial FIJO Abajo a la Derecha */
+    .step-navigator-corner {
       position: absolute;
-      bottom: 2.5%;
+      bottom: 2.4%;
       right: 2.2%;
       z-index: 70;
       background: rgba(253, 246, 235, 0.95);
       backdrop-filter: blur(10px);
       border: 2px solid #8c4318;
       border-radius: 14px;
-      padding: 8px 12px;
-      box-shadow: 0 8px 24px rgba(23, 69, 107, 0.22);
+      padding: 7px 12px;
+      box-shadow: 0 6px 20px rgba(23, 69, 107, 0.2);
       display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 6px;
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(12px);
-      transition: all 0.28s ease;
+      align-items: center;
+      gap: 10px;
       max-width: 44%;
     }
-    .sub-options-dock.visible {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateY(0);
-    }
 
-    .dock-top-bar {
-      width: 100%;
+    .nav-corner-info {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      border-bottom: 1.5px dashed rgba(140, 67, 24, 0.3);
-      padding-bottom: 4px;
+      flex-direction: column;
+      min-width: 0;
+      flex: 1;
     }
-
-    .dock-header {
-      font-size: clamp(9.5px, 0.85vw, 11.5px);
+    .nav-corner-badge {
+      font-size: clamp(9px, 0.78vw, 10.5px);
       font-weight: 800;
       color: #8c4318;
       text-transform: uppercase;
       letter-spacing: 0.4px;
     }
-
-    .dock-reset-view {
-      background: rgba(23, 69, 107, 0.1);
-      border: none;
+    .nav-corner-title {
+      font-size: clamp(10px, 0.88vw, 12px);
+      font-weight: 700;
       color: #17456b;
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-    .dock-reset-view:hover { background: rgba(23, 69, 107, 0.2); }
-
-    .dock-buttons-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .sub-pill-btn {
-      padding: 5px 10px;
-      border-radius: 50px;
-      font-size: clamp(9.5px, 0.85vw, 12px);
-      font-weight: 700;
-      cursor: pointer;
-      border: 1.5px solid transparent;
+    .nav-corner-btns {
       display: flex;
       align-items: center;
       gap: 5px;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-    }
-    .sub-pill-btn:hover {
-      transform: translateY(-1.5px);
-      box-shadow: 0 4px 9px rgba(0,0,0,0.16);
+      flex-shrink: 0;
     }
 
-    /* Nueva paleta armonizada con el fondo (Azul río, Terracota madera, Rosa puente, Girasol dorado) */
-    .pill-main-info { background: #17456b; color: #ffffff; border-color: #f4b41a; }
-    .pill-teal-1 { background: #2c6e7a; color: #ffffff; }
-    .pill-terracotta { background: #9e4d1e; color: #ffffff; }
-    .pill-sunflower { background: #f4b41a; color: #2b1808; border-color: #8c4318; }
+    .mini-nav-btn {
+      padding: 5px 10px;
+      border-radius: 50px;
+      border: 1.5px solid transparent;
+      font-size: clamp(9.5px, 0.82vw, 11.5px);
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      background: #17456b;
+      color: #ffffff;
+    }
+    .mini-nav-btn:hover:not(:disabled) {
+      background: #10314d;
+      transform: translateY(-1px);
+    }
+    .mini-nav-btn:disabled {
+      background: rgba(23, 69, 107, 0.15);
+      color: #7c8d9c;
+      cursor: not-allowed;
+    }
+    .mini-nav-btn.btn-open-modal {
+      background: #f4b41a;
+      color: #2b1808;
+      border-color: #8c4318;
+    }
+    .mini-nav-btn.btn-open-modal:hover {
+      background: #ffd15c;
+    }
 
-    /* Ventana Modal Centrada con nueva paleta y girasoles */
+    /* Ventana Modal Centrada con Navegación Interna */
     .modal-overlay {
       position: fixed; inset: 0;
-      background: rgba(23, 45, 66, 0.52);
+      background: rgba(23, 45, 66, 0.55);
       backdrop-filter: blur(3px);
       z-index: 200;
       display: flex; align-items: center; justify-content: center;
@@ -302,36 +275,76 @@
       border: 3px solid #17456b;
       box-shadow: 0 16px 42px rgba(23, 69, 107, 0.35);
       position: relative; transform: translateY(-15px); transition: transform 0.25s ease;
-      max-height: 86vh; display: flex; flex-direction: column;
+      max-height: 88vh; display: flex; flex-direction: column;
     }
     .modal-overlay.active .modal-content { transform: translateY(0); }
 
     .modal-header-deco {
       background: linear-gradient(135deg, #17456b 0%, #2c6e7a 60%, #8c4318 100%);
-      padding: 18px 45px 18px 25px;
+      padding: 16px 45px 16px 22px;
       color: #fff;
       display: flex; align-items: center; gap: 12px;
       border-bottom: 4px solid #f4b41a;
+      flex-shrink: 0;
     }
-    .modal-header-deco h2 { font-size: 18px; color: #ffe082; margin: 0; line-height: 1.3; }
+    .modal-header-deco h2 { font-size: 17.5px; color: #ffe082; margin: 0; line-height: 1.3; }
 
     .close-btn {
-      position: absolute; top: 12px; right: 16px;
+      position: absolute; top: 10px; right: 15px;
       font-size: 26px; font-weight: bold; color: #ffe082;
       cursor: pointer; border: none; background: none; transition: transform 0.2s;
     }
     .close-btn:hover { transform: scale(1.2); color: #ffffff; }
 
     .modal-body-wrapper {
-      padding: 24px 28px;
+      padding: 22px 26px;
       overflow-y: auto;
       color: #243442;
       line-height: 1.65;
       font-size: 15.5px;
+      flex: 1;
+    }
+
+    /* Barra de navegación dentro de la ventana modal (para seguir en orden sin salir) */
+    .modal-nav-footer {
+      background: #fdf6eb;
+      border-top: 2px solid rgba(140, 67, 24, 0.25);
+      padding: 12px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .modal-step-indicator {
+      font-size: 13px;
+      font-weight: 800;
+      color: #8c4318;
+      text-align: center;
+    }
+    .modal-step-btn {
+      padding: 8px 16px;
+      border-radius: 50px;
+      border: none;
+      background: #17456b;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .modal-step-btn:hover:not(:disabled) {
+      background: #10314d;
+      transform: translateY(-1px);
+    }
+    .modal-step-btn:disabled {
+      background: rgba(23, 69, 107, 0.15);
+      color: #8898a6;
+      cursor: not-allowed;
     }
 
     .card-footer-deco {
-      margin-top: 20px; padding-top: 12px;
+      margin-top: 18px; padding-top: 12px;
       border-top: 2px dashed #f4b41a;
       display: flex; justify-content: space-between; align-items: center;
       color: #17456b; font-size: 13px; font-weight: 700;
@@ -382,54 +395,39 @@
         border-radius: 12px;
         border-width: 2px;
       }
-      .sub-options-dock {
+      .step-navigator-corner {
         bottom: 2%;
         right: 2%;
-        max-width: 62%;
-        padding: 6px 8px;
+        max-width: 60%;
+        padding: 5px 8px;
       }
       .emergency-btn {
         bottom: 11%;
         left: 2%;
         padding: 4px 8px;
       }
+      .modal-nav-footer {
+        padding: 10px 14px;
+      }
+      .modal-step-btn {
+        padding: 7px 12px;
+        font-size: 12px;
+      }
     }
   </style>
 </head>
 <body>
 
+  <!-- Título Principal AFUERA del cuadro -->
+  <h1 class="outer-main-title">PUENTES DE PODER COMUNITARIO</h1>
+
+  <!-- Cuadro Central con el Puente -->
   <div class="stage-wrapper" id="stage">
-    <div class="scene-inner" id="scene-inner">
-      <!-- Imagen de fondo del puente -->
-      <img src="assets/background.png" alt="Un puente hacia la orilla segura" class="bg-image">
+    <!-- Imagen de fondo del puente -->
+    <img src="assets/background.png" alt="Un puente hacia la orilla segura" class="bg-image">
 
-      <!-- Título Principal Superior -->
-      <h1 class="main-banner-title">PUENTES DE PODER COMUNITARIO</h1>
-
-      <!-- Logo -->
-      <img src="assets/logo.png" alt="Logo AAFASUAC" class="top-logo">
-
-      <!-- Cajas de Títulos Cercanas y Alineadas sobre A, B y C -->
-      <div class="stage-title-box title-pos-a" id="box-a" onclick="selectStage('A', true)">
-        <span>Ofresco Mi Presencia Plena y Genuina</span>
-      </div>
-      <div class="connector-line conn-a"></div>
-
-      <div class="stage-title-box title-pos-b" id="box-b" onclick="selectStage('B', true)">
-        <span>Motivando a Actores Comunitarios a ser Puente</span>
-      </div>
-      <div class="connector-line conn-b"></div>
-
-      <div class="stage-title-box title-pos-c" id="box-c" onclick="selectStage('C', true)">
-        <span>Promoción de lo vital e intervención situacional</span>
-      </div>
-      <div class="connector-line conn-c"></div>
-
-      <!-- Zonas interactivas exactamente sobre los círculos rosados A, B y C -->
-      <div class="hotspot-circle hotspot-a" id="circle-a" onclick="selectStage('A', true)" title="Etapa A"></div>
-      <div class="hotspot-circle hotspot-b" id="circle-b" onclick="selectStage('B', true)" title="Etapa B"></div>
-      <div class="hotspot-circle hotspot-c" id="circle-c" onclick="selectStage('C', true)" title="Etapa C"></div>
-    </div>
+    <!-- Logo -->
+    <img src="assets/logo.png" alt="Logo AAFASUAC" class="top-logo">
 
     <!-- Botón de Emergencia / Línea 135 (Abajo a la izquierda, compacto y suave) -->
     <a href="tel:135" class="emergency-btn" title="Llamar ahora a la Línea 135">
@@ -437,17 +435,42 @@
       <span class="emergency-text">Emergencia / Línea 135</span>
     </a>
 
-    <!-- Navegador Compacto Abajo a la Derecha (Solo aparece al hacer clic en A, B o C) -->
-    <div class="sub-options-dock" id="sub-options-dock">
-      <div class="dock-top-bar">
-        <span class="dock-header" id="dock-header">Etapa Seleccionada</span>
-        <button type="button" class="dock-reset-view" onclick="resetCameraView()" title="Volver a vista completa">↺ Vista general</button>
+    <!-- Cajas de Títulos Cercanas sobre A, B y C -->
+    <div class="stage-title-box title-pos-a" id="box-a" onclick="goToStep(0, true)">
+      <span>Ofresco Mi Presencia Plena y Genuina</span>
+    </div>
+    <div class="connector-line conn-a"></div>
+
+    <div class="stage-title-box title-pos-b" id="box-b" onclick="goToStep(3, true)">
+      <span>Motivando a Actores Comunitarios a ser Puente</span>
+    </div>
+    <div class="connector-line conn-b"></div>
+
+    <div class="stage-title-box title-pos-c" id="box-c" onclick="goToStep(6, true)">
+      <span>Promoción de lo vital e intervención situacional</span>
+    </div>
+    <div class="connector-line conn-c"></div>
+
+    <!-- Zonas interactivas exactamente sobre los círculos rosados A, B y C -->
+    <div class="hotspot-circle hotspot-a" id="circle-a" onclick="goToStep(0, true)" title="Etapa A (Paso 1)"></div>
+    <div class="hotspot-circle hotspot-b" id="circle-b" onclick="goToStep(3, true)" title="Etapa B (Paso 4)"></div>
+    <div class="hotspot-circle hotspot-c" id="circle-c" onclick="goToStep(6, true)" title="Etapa C (Paso 7)"></div>
+
+    <!-- Navegador Secuencial FIJO Abajo a la Derecha -->
+    <div class="step-navigator-corner">
+      <div class="nav-corner-info">
+        <span class="nav-corner-badge" id="corner-badge">Recorrido · Paso 1 / 10</span>
+        <span class="nav-corner-title" id="corner-title">A - Ofresco Mi Presencia Plena y Genuina</span>
       </div>
-      <div class="dock-buttons-row" id="dock-buttons-row"></div>
+      <div class="nav-corner-btns">
+        <button type="button" class="mini-nav-btn" id="corner-prev" disabled onclick="prevStep(false)" title="Anterior">←</button>
+        <button type="button" class="mini-nav-btn btn-open-modal" onclick="openCurrentStepModal()" title="Abrir contenido">📖 Leer</button>
+        <button type="button" class="mini-nav-btn" id="corner-next" onclick="nextStep(false)" title="Siguiente">→</button>
+      </div>
     </div>
   </div>
 
-  <!-- Ventana Modal Centrada -->
+  <!-- Ventana Modal Centrada con Navegador Interno para seguir en orden sin salir -->
   <div id="modal-overlay" class="modal-overlay">
     <div class="modal-content">
       <div class="modal-header-deco">
@@ -455,7 +478,15 @@
         <h2 id="modal-title">Título</h2>
       </div>
       <button class="close-btn" id="btn-close">&times;</button>
+      
       <div id="modal-body" class="modal-body-wrapper">Cargando...</div>
+
+      <!-- Navegación continua dentro de la ventana -->
+      <div class="modal-nav-footer">
+        <button type="button" class="modal-step-btn" id="modal-prev" onclick="prevStep(true)">← Anterior</button>
+        <span class="modal-step-indicator" id="modal-step-indicator">Paso 1 de 10</span>
+        <button type="button" class="modal-step-btn" id="modal-next" onclick="nextStep(true)">Siguiente →</button>
+      </div>
     </div>
   </div>
 
@@ -470,7 +501,7 @@
 
   <!-- PLANTILLA B -->
   <template id="tpl-b">
-    <p>Esta guía brinda una orientación práctica para acompañar a personas interesadas en brindar contención a quienes atravan una crisis existencial o contemplan el suicidio, como una posibilidad.</p>
+    <p>Esta guía brinda una orientación práctica para acompañar a personas interesadas en brindar contención a quienes atraviesan una crisis existencial o contemplan el suicidio, como una posibilidad.</p>
     <div class="card-footer-deco">
       <span>🌉 Puentes de Poder Comunitario</span>
       <span>🌻 Red Comunitaria</span>
@@ -609,105 +640,86 @@
   </template>
 
   <script>
-    const stagesData = {
-      A: {
-        header: "Etapa A · Presencia Plena",
-        mainTitle: "A - Ofresco Mi Presencia Plena y Genuina",
-        mainTemplate: "tpl-a",
-        focusTransform: "scale(1.16) translate(16%, 6%)",
-        options: [
-          { label: "🌻 Introducción A", template: "tpl-a", title: "A - Ofresco Mi Presencia Plena y Genuina", style: "pill-main-info" },
-          { label: "✦ Introspección Inicial", template: "tpl-canva-a", title: "Introspección Inicial", style: "pill-teal-1" },
-          { label: "🌻 Guía \"El Camino hacia Mí\"", template: "tpl-camino", title: "Guía: El Camino hacia Mí", style: "pill-sunflower" }
-        ]
-      },
-      B: {
-        header: "Etapa B · Actores Comunitarios",
-        mainTitle: "B - Motivando a Actores Comunitarios a ser Puente",
-        mainTemplate: "tpl-b",
-        focusTransform: "scale(1.16) translate(1%, 4%)",
-        options: [
-          { label: "🌻 Introducción B", template: "tpl-b", title: "B - Motivando a Actores Comunitarios a ser Puente", style: "pill-main-info" },
-          { label: "✦ Alfabetización y sensibilización", template: "tpl-canva-b", title: "Alfabetización y sensibilización comunitaria", style: "pill-teal-1" },
-          { label: "📋 Factores de Riesgo", template: "tpl-riesgo", title: "Factores de Riesgo Observados (Actividad Práctica)", style: "pill-sunflower" }
-        ]
-      },
-      C: {
-        header: "Etapa C · Intervención Situacional",
-        mainTitle: "C - Promoción de lo vital e intervención situacional (Prevención y posvención)",
-        mainTemplate: "tpl-c",
-        focusTransform: "scale(1.16) translate(-15%, 14%)",
-        options: [
-          { label: "🌻 Protocolo C", template: "tpl-c", title: "C - Promoción de lo vital e intervención situacional (Prevención y posvención)", style: "pill-main-info" },
-          { label: "🛡️ ¿Qué tener en cuenta?", template: "tpl-c-siempre", title: "¿Qué tener en cuenta siempre?", style: "pill-teal-1" },
-          { label: "🚨 Crisis suicida aguda", template: "tpl-c-crisis", title: "¿Qué hacer si la persona entra en crisis suicida aguda durante la contención?", style: "pill-terracotta" },
-          { label: "🕯️ Posvención", template: "tpl-c-posvencion", title: "Posvención: ¿Qué hacer si, a pesar de todo, el suicidio ocurre?", style: "pill-sunflower" }
-        ]
-      }
-    };
+    // Orden secuencial completo de los 10 pasos de la capacitación
+    const sequentialSteps = [
+      { stage: "A", title: "A - Ofresco Mi Presencia Plena y Genuina", template: "tpl-a" },
+      { stage: "A", title: "A · Introspección Inicial", template: "tpl-canva-a" },
+      { stage: "A", title: "A · Guía: El Camino hacia Mí", template: "tpl-camino" },
+      { stage: "B", title: "B - Motivando a Actores Comunitarios a ser Puente", template: "tpl-b" },
+      { stage: "B", title: "B · Alfabetización y sensibilización comunitaria", template: "tpl-canva-b" },
+      { stage: "B", title: "B · Factores de Riesgo Observados (Actividad Práctica)", template: "tpl-riesgo" },
+      { stage: "C", title: "C - Promoción de lo vital e intervención situacional", template: "tpl-c" },
+      { stage: "C", title: "C · ¿Qué tener en cuenta siempre?", template: "tpl-c-siempre" },
+      { stage: "C", title: "C · ¿Qué hacer en crisis suicida aguda?", template: "tpl-c-crisis" },
+      { stage: "C", title: "C · Posvención: ¿Qué hacer si el suicidio ocurre?", template: "tpl-c-posvencion" }
+    ];
 
-    function openModal(title, templateId) {
-      document.getElementById('modal-title').innerText = title;
+    let currentIndex = 0;
+
+    function updateNavigationUI() {
+      const step = sequentialSteps[currentIndex];
+      const total = sequentialSteps.length;
+
+      // Actualizar indicador fijo abajo a la derecha
+      document.getElementById('corner-badge').innerText = `Etapa ${step.stage} · Paso ${currentIndex + 1} / ${total}`;
+      document.getElementById('corner-title').innerText = step.title;
+      document.getElementById('corner-prev').disabled = (currentIndex === 0);
+      document.getElementById('corner-next').disabled = (currentIndex === total - 1);
+
+      // Actualizar indicador interno de la ventana modal
+      document.getElementById('modal-step-indicator').innerText = `Etapa ${step.stage} · Paso ${currentIndex + 1} de ${total}`;
+      document.getElementById('modal-prev').disabled = (currentIndex === 0);
+      document.getElementById('modal-next').disabled = (currentIndex === total - 1);
+
+      // Resaltar visualmente el círculo y caja correspondiente (A, B o C)
+      document.querySelectorAll('.hotspot-circle').forEach(c => c.classList.remove('selected-circle'));
+      document.querySelectorAll('.stage-title-box').forEach(b => b.classList.remove('active-box'));
+
+      document.getElementById('circle-' + step.stage.toLowerCase()).classList.add('selected-circle');
+      document.getElementById('box-' + step.stage.toLowerCase()).classList.add('active-box');
+    }
+
+    function openCurrentStepModal() {
+      const step = sequentialSteps[currentIndex];
+      document.getElementById('modal-title').innerText = step.title;
+      
       const modalBody = document.getElementById('modal-body');
-      const template = document.getElementById(templateId);
+      const template = document.getElementById(step.template);
       modalBody.innerHTML = '';
       modalBody.appendChild(template.content.cloneNode(true));
+      modalBody.scrollTop = 0;
 
-      if (templateId === 'tpl-riesgo') {
+      if (step.template === 'tpl-riesgo') {
         initRiskCalculator();
       }
 
       document.getElementById('modal-overlay').classList.add('active');
     }
 
-    function selectStage(stageKey, openMainModal = true) {
-      const data = stagesData[stageKey];
-      if (!data) return;
-
-      // Resaltar círculo y caja de título activos
-      document.querySelectorAll('.hotspot-circle').forEach(c => c.classList.remove('selected-circle'));
-      document.querySelectorAll('.stage-title-box').forEach(b => b.classList.remove('active-box'));
-
-      document.getElementById('circle-' + stageKey.toLowerCase()).classList.add('selected-circle');
-      document.getElementById('box-' + stageKey.toLowerCase()).classList.add('active-box');
-
-      // Centrar suavemente la cámara hacia el botón elegido
-      const sceneInner = document.getElementById('scene-inner');
-      sceneInner.style.transform = data.focusTransform;
-
-      // Mostrar navegador compacto abajo a la derecha
-      const dock = document.getElementById('sub-options-dock');
-      const header = document.getElementById('dock-header');
-      const row = document.getElementById('dock-buttons-row');
-
-      header.innerText = data.header;
-      row.innerHTML = '';
-
-      data.options.forEach(opt => {
-        const btn = document.createElement('button');
-        btn.className = `sub-pill-btn ${opt.style}`;
-        btn.innerText = opt.label;
-        btn.onclick = (e) => {
-          e.stopPropagation();
-          openModal(opt.title, opt.template);
-        };
-        row.appendChild(btn);
-      });
-
-      dock.classList.add('visible');
-
-      if (openMainModal) {
-        openModal(data.mainTitle, data.mainTemplate);
+    function goToStep(index, openWindow = true) {
+      if (index < 0 || index >= sequentialSteps.length) return;
+      currentIndex = index;
+      updateNavigationUI();
+      if (openWindow) {
+        openCurrentStepModal();
       }
     }
 
-    function resetCameraView() {
-      document.getElementById('scene-inner').style.transform = "scale(1) translate(0, 0)";
-      document.querySelectorAll('.hotspot-circle').forEach(c => c.classList.remove('selected-circle'));
-      document.querySelectorAll('.stage-title-box').forEach(b => b.classList.remove('active-box'));
-      document.getElementById('sub-options-dock').classList.remove('visible');
+    function nextStep(keepModalOpen = true) {
+      if (currentIndex < sequentialSteps.length - 1) {
+        const isModalCurrentlyOpen = document.getElementById('modal-overlay').classList.contains('active');
+        goToStep(currentIndex + 1, keepModalOpen || isModalCurrentlyOpen);
+      }
     }
 
+    function prevStep(keepModalOpen = true) {
+      if (currentIndex > 0) {
+        const isModalCurrentlyOpen = document.getElementById('modal-overlay').classList.contains('active');
+        goToStep(currentIndex - 1, keepModalOpen || isModalCurrentlyOpen);
+      }
+    }
+
+    // Calculador de Factores de Riesgo (1 punto por casilla = 12 total / 3 niveles)
     function initRiskCalculator() {
       const checkboxes = document.querySelectorAll('.risk-cb');
       const totalItems = checkboxes.length;
@@ -746,6 +758,7 @@
       });
     }
 
+    // Cerrar ventana modal
     document.getElementById('btn-close').addEventListener('click', () => {
       document.getElementById('modal-overlay').classList.remove('active');
     });
@@ -754,6 +767,9 @@
         document.getElementById('modal-overlay').classList.remove('active');
       }
     });
+
+    // Inicializar estado del Paso 1 al cargar
+    updateNavigationUI();
   </script>
 </body>
 </html>
