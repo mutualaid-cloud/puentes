@@ -3,203 +3,247 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Puentes de Poder Comunitario - Guía Interactiva</title>
+  <title>Puentes de Poder Comunitario - Un puente hacia la orilla segura</title>
   
   <!-- Favicon -->
   <link rel="icon" type="image/png" sizes="32x32" href="assets/logo.png">
   <link rel="shortcut icon" href="assets/logo.png">
 
-  <!-- Librería Panzoom -->
-  <script src="https://unpkg.com/@panzoom/panzoom@4.5.1/dist/panzoom.min.js"></script>
-  
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; overflow: hidden; height: 100vh; }
-
-    /* Logo en la esquina superior derecha */
-    .top-logo {
-      position: absolute; top: 18px; right: 18px; z-index: 100;
-      height: 68px; width: auto;
-      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.18));
-    }
-
-    /* Controles de Zoom Modernos (Glassmorphism) */
-    .zoom-controls {
-      position: absolute; top: 18px; left: 18px; z-index: 100;
-      background: rgba(255, 255, 255, 0.78);
-      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-      padding: 6px; border-radius: 50px;
-      box-shadow: 0 8px 24px rgba(112, 44, 2, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      display: flex; gap: 6px; align-items: center;
-    }
-    .zoom-controls button {
-      padding: 8px 14px; border: none; background: #702C02; color: white;
-      border-radius: 50px; cursor: pointer; font-weight: 600; font-size: 13px;
-      transition: all 0.2s ease; display: flex; align-items: center; gap: 5px;
-    }
-    .zoom-controls button.icon-only {
-      width: 34px; height: 34px; padding: 0; justify-content: center;
-      background: rgba(112, 44, 2, 0.1); color: #702C02; font-size: 16px;
-    }
-    .zoom-controls button:hover { background: #501f01; color: white; transform: translateY(-1px); }
-
-    /* Barra Inferior Moderna de Navegación Paso a Paso */
-    .step-navigator {
-      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-      z-index: 120;
-      background: rgba(255, 253, 247, 0.85);
-      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-      padding: 10px 14px; border-radius: 50px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
-      border: 1.5px solid rgba(112, 44, 2, 0.25);
-      display: flex; align-items: center; gap: 14px;
-      width: 94%; max-width: 780px; justify-content: space-between;
-    }
-    .nav-btn {
-      padding: 10px 18px; border: none; background: #246302; color: white;
-      border-radius: 50px; cursor: pointer; font-weight: 700; font-size: 13.5px;
-      white-space: nowrap; transition: all 0.2s ease;
-      box-shadow: 0 3px 10px rgba(36, 99, 2, 0.25);
-    }
-    .nav-btn:hover:not(:disabled) { background: #194701; transform: translateY(-1px); box-shadow: 0 5px 14px rgba(36, 99, 2, 0.35); }
-    .nav-btn:disabled { background: rgba(0,0,0,0.08); color: #888; cursor: not-allowed; box-shadow: none; }
-
-    .nav-center-info {
-      display: flex; flex-direction: column; align-items: center; text-align: center;
-      flex: 1; overflow: hidden; padding: 0 6px;
-    }
-    .nav-step-badge {
-      font-size: 11px; font-weight: 800; color: #246302;
-      text-transform: uppercase; letter-spacing: 0.8px;
-    }
-    .nav-step-title {
-      font-size: 14px; font-weight: 700; color: #702C02;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
-    }
-
-   /* Contenedor con Background personalizado */
+    
     html, body {
       width: 100%;
       height: 100%;
-      margin: 0;
-      padding: 0;
+      background-color: #1a2634;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    #viewport { 
-      position: fixed;
-      inset: 0;
-      width: 100vw; 
-      height: 100vh; 
-      cursor: grab; 
-      background-color: #e8f0eb;
-      background-image: url('./assets/background.png'), url('assets/background.png');
-      background-size: cover; 
-      background-position: center center;
-      background-repeat: no-repeat;
-      z-index: 0;
-    }
-    #viewport:active { cursor: grabbing; }
-    
-    /* Área de Dibujo del Mapa */
-    #scene { width: 1440px; height: 860px; position: relative; transform-origin: 0 0; }
-
-    /* Título dinámico */
-    .map-title {
-      position: absolute; top: 75px; left: 50%; transform: translateX(-50%);
-      font-size: 40px; font-weight: 800; color: #4a1f02; text-transform: uppercase;
-      letter-spacing: 2px; text-shadow: 0 2px 5px rgba(255,255,255,0.9);
-      white-space: nowrap; pointer-events: none; z-index: 2;
+    /* Contenedor con proporción exacta 16:9 igual a la imagen para que los botones nunca se desfasen */
+    .stage-wrapper {
+      position: relative;
+      width: 100vw;
+      height: 56.25vw; /* Proporción 16:9 */
+      max-height: 100vh;
+      max-width: 177.78vh; /* Proporción 16:9 */
+      box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+      overflow: hidden;
+      background: #d8e6ef;
     }
 
-    /* SVG del Puente, Líneas y Títulos Curvados con Etiqueta */
-    svg.map-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
-    path.bridge-path { stroke: #702C02; stroke-width: 9; fill: none; stroke-dasharray: 11 6; stroke-linecap: round; }
-    path.branch-yellow { stroke: #ffdd1c; stroke-width: 5; fill: none; stroke-dasharray: 6 4; }
-    path.branch-green-1 { stroke: #246302; stroke-width: 5; fill: none; stroke-dasharray: 6 4; }
-    path.branch-green-2 { stroke: #3b7a1e; stroke-width: 5; fill: none; stroke-dasharray: 6 4; }
-
-    /* Cinta de fondo tipo etiqueta para los títulos curvos */
-    path.curved-label-pill {
-      fill: none;
-      stroke: rgba(255, 255, 255, 0.94);
-      stroke-width: 30px;
-      stroke-linecap: round;
-      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.16));
-      cursor: pointer;
-      transition: stroke 0.2s;
-    }
-    path.curved-label-pill:hover {
-      stroke: #fff9db;
+    /* Imagen de fondo subida */
+    .bg-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      user-select: none;
+      pointer-events: none;
     }
 
-    /* Texto curvado sobre la etiqueta */
-    .curved-title-text {
-      font-size: 13.5px;
-      font-weight: 800;
-      fill: #702C02;
-      letter-spacing: 0.3px;
-      cursor: pointer;
+    /* Logo superior derecho */
+    .top-logo {
+      position: absolute;
+      top: 2.5%;
+      right: 2%;
+      height: 10%;
+      width: auto;
+      z-index: 50;
+      filter: drop-shadow(0 3px 8px rgba(0,0,0,0.25));
     }
 
-    /* Nodos e Hitos */
-    .node {
-      position: absolute; z-index: 10; transform: translate(-50%, -50%);
-      width: 52px; height: 52px; border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      color: white; font-weight: bold; font-size: 18px; cursor: pointer;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.3); transition: transform 0.3s ease, box-shadow 0.3s ease;
+    /* Botón de Emergencia / Línea 135 (Esquina inferior izquierda, sobre el texto blanco) */
+    .emergency-btn {
+      position: absolute;
+      bottom: 10%;
+      left: 3%;
+      z-index: 60;
+      background: linear-gradient(135deg, #d32f2f 0%, #b71c1c 100%);
+      color: #ffffff;
       text-decoration: none;
+      padding: 1.2% 1.8%;
+      border-radius: 14px;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 6px 20px rgba(183, 28, 28, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      animation: pulseEmergency 2.2s infinite;
     }
-    .node:hover { transform: translate(-50%, -50%) scale(1.16); }
-
-    /* Insignia numérica visible en cada nodo (1 al 10) */
-    .step-badge-num {
-      position: absolute; top: -7px; right: -7px;
-      width: 21px; height: 21px; border-radius: 50%;
-      background: #ffffff; color: #702C02; border: 2px solid #702C02;
-      font-size: 11px; font-weight: 900;
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.25);
+    .emergency-btn:hover {
+      transform: scale(1.06);
+      box-shadow: 0 8px 25px rgba(183, 28, 28, 0.65);
+    }
+    .emergency-icon {
+      font-size: clamp(18px, 2.2vw, 28px);
+      line-height: 1.1;
+      margin-bottom: 3px;
+    }
+    .emergency-text {
+      font-size: clamp(10px, 1.05vw, 14px);
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      line-height: 1.2;
     }
 
-    /* Efecto de círculo agrandado al navegar paso a paso */
-    .node.active-step {
-      transform: translate(-50%, -50%) scale(1.32) !important;
-      box-shadow: 0 0 0 7px rgba(255, 221, 28, 0.9), 0 8px 22px rgba(0,0,0,0.4) !important;
+    @keyframes pulseEmergency {
+      0% { box-shadow: 0 0 0 0 rgba(211, 47, 47, 0.6); }
+      70% { box-shadow: 0 0 0 10px rgba(211, 47, 47, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(211, 47, 47, 0); }
+    }
+
+    /* Títulos Rectos y Alineados en Cajas por encima de A, B y C */
+    .stage-title-box {
+      position: absolute;
+      top: 4.5%; /* Todos alineados a la misma altura recta superior */
+      transform: translateX(-50%);
+      width: 24%;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border: 2px solid #702C02;
+      border-radius: 10px;
+      padding: 0.9% 1.2%;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
       z-index: 30;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .stage-title-box:hover, .stage-title-box.active-box {
+      background: #fff9db;
+      border-color: #e91e63;
+      transform: translateX(-50%) translateY(-2px);
+      box-shadow: 0 6px 16px rgba(233, 30, 99, 0.25);
+    }
+    .stage-title-box span {
+      display: block;
+      font-size: clamp(10px, 1.15vw, 15px);
+      font-weight: 800;
+      color: #4a1f02;
+      line-height: 1.25;
     }
 
-    .node-main { background: #702C02; border: 2.5px solid #ffffff; }
-    .node-green-1 { background: #246302; border: 2px solid #ffffff; width: 44px; height: 44px; font-size: 16px; }
-    .node-green-2 { background: #3b7a1e; border: 2px solid #ffffff; width: 44px; height: 44px; font-size: 16px; }
-    .node-branch { background: #ffdd1c; color: #333; width: 42px; height: 42px; font-size: 15px; border: 2px solid #702C02; }
+    /* Posiciones horizontales alineadas con los centros de A (19.6%), B (47.8%) y C (75.5%) */
+    .title-pos-a { left: 19.6%; }
+    .title-pos-b { left: 47.8%; }
+    .title-pos-c { left: 75.5%; }
 
-    /* Etiquetas de ramas secundarias */
-    .node-label {
-      position: absolute; top: 48px; left: 50%; transform: translateX(-50%);
-      white-space: nowrap; background: rgba(255,255,255,0.95); padding: 5px 11px;
-      border-radius: 8px; font-size: 12px; font-weight: bold; color: #702C02;
-      box-shadow: 0 3px 8px rgba(0,0,0,0.16); text-align: center;
-      transition: transform 0.2s, background 0.2s;
+    /* Líneas conectoras sutiles desde las cajas de título hacia los botones A, B y C */
+    .connector-line {
+      position: absolute;
+      width: 2px;
+      border-left: 2.5px dashed rgba(112, 44, 2, 0.65);
+      transform: translateX(-50%);
+      z-index: 15;
+      pointer-events: none;
     }
-    .node-label:hover { background: #fff9db; }
-    .node-label-green { color: #246302; }
-    .node-label-top { top: auto; bottom: 48px; }
+    .conn-a { left: 19.6%; top: 13%; height: 18%; }
+    .conn-b { left: 47.8%; top: 13%; height: 21%; }
+    .conn-c { left: 75.5%; top: 13%; height: 2%; }
 
-    /* Etiquetas inclinadas siguiendo la dirección del puente y ramas */
-    .tilt-left { transform: translateX(-50%) rotate(-18deg); }
-    .tilt-right { transform: translateX(-50%) rotate(18deg); }
-    .tilt-left-slight { transform: translateX(-50%) rotate(-8deg); }
-    .tilt-right-slight { transform: translateX(-50%) rotate(8deg); }
+    /* Hotspots (Botones interactivos invisibles posicionados exactamente sobre A, B y C de la imagen) */
+    .hotspot-circle {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      cursor: pointer;
+      z-index: 40;
+      transition: box-shadow 0.25s ease, transform 0.25s ease;
+      background: rgba(255, 255, 255, 0);
+    }
+    .hotspot-circle:hover {
+      box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.7), 0 0 20px rgba(233, 30, 99, 0.6);
+      transform: translate(-50%, -50%) scale(1.06);
+    }
+    .hotspot-circle.selected-circle {
+      box-shadow: 0 0 0 6px #ffdd1c, 0 0 24px rgba(255, 221, 28, 0.9);
+    }
+
+    /* Coordenadas exactas sobre los círculos rosados de la imagen */
+    .hotspot-a { left: 19.6%; top: 37.8%; width: 7.4%; height: 13.2%; }
+    .hotspot-b { left: 47.8%; top: 41.2%; width: 7.8%; height: 13.8%; }
+    .hotspot-c { left: 75.5%; top: 21.4%; width: 8.2%; height: 14.5%; }
+
+    /* Panel flotante de sub-opciones desplegables al hacer clic en A, B o C */
+    .sub-options-dock {
+      position: absolute;
+      bottom: 4%;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 70;
+      background: rgba(255, 253, 247, 0.96);
+      backdrop-filter: blur(12px);
+      border: 2.5px solid #702C02;
+      border-radius: 16px;
+      padding: 1.2% 2%;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+      max-width: 65%;
+    }
+    .sub-options-dock.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .dock-header {
+      font-size: clamp(11px, 1.05vw, 13.5px);
+      font-weight: 800;
+      color: #702C02;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .dock-buttons-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .sub-pill-btn {
+      padding: 8px 14px;
+      border-radius: 50px;
+      font-size: clamp(11px, 1vw, 13.5px);
+      font-weight: 700;
+      cursor: pointer;
+      border: 2px solid transparent;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+    }
+    .sub-pill-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 12px rgba(0,0,0,0.22);
+    }
+
+    /* Colores institucionales de las sub-opciones */
+    .pill-main-info { background: #702C02; color: #ffffff; border-color: #ffdd1c; }
+    .pill-green-1 { background: #246302; color: #ffffff; }
+    .pill-green-2 { background: #3b7a1e; color: #ffffff; }
+    .pill-yellow { background: #ffdd1c; color: #4a1f02; border-color: #702C02; }
 
     /* Ventana Modal Centrada */
     .modal-overlay {
-      position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-      background: rgba(0, 0, 0, 0.5); z-index: 200;
+      position: fixed; inset: 0;
+      background: rgba(0, 0, 0, 0.55); z-index: 200;
       display: flex; align-items: center; justify-content: center;
-      opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+      opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
     }
     .modal-overlay.active { opacity: 1; pointer-events: auto; }
 
@@ -207,9 +251,9 @@
       background: #fffdf7; width: 92%; max-width: 720px;
       padding: 0; border-radius: 18px; overflow: hidden;
       border: 3px solid #702C02;
-      box-shadow: 0 14px 40px rgba(0,0,0,0.32);
-      position: relative; transform: translateY(-15px); transition: transform 0.3s ease;
-      max-height: 82vh; display: flex; flex-direction: column;
+      box-shadow: 0 14px 40px rgba(0,0,0,0.35);
+      position: relative; transform: translateY(-15px); transition: transform 0.25s ease;
+      max-height: 86vh; display: flex; flex-direction: column;
     }
     .modal-overlay.active .modal-content { transform: translateY(0); }
 
@@ -252,7 +296,7 @@
     }
     .action-btn:hover { background: #1a4701; }
 
-    /* Estilos de la Actividad Práctica: Factores de Riesgo */
+    /* Estilos Actividad Práctica: Factores de Riesgo */
     .risk-activity { display: flex; flex-direction: column; gap: 10px; }
     .risk-section-title {
       background: #ffdd1c; color: #702C02; font-weight: bold;
@@ -267,7 +311,6 @@
     .risk-item input[type="checkbox"] {
       width: 18px; height: 18px; margin-top: 3px; accent-color: #246302; cursor: pointer;
     }
-
     .risk-result-bar {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
       gap: 12px; margin-top: 15px; padding: 14px 16px;
@@ -280,190 +323,68 @@
     }
     .risk-low { background: #e8f5e9; color: #1b5e20; border: 2px solid #2e7d32; }
     .risk-obs { background: #fff8e1; color: #e65100; border: 2px solid #ff9800; }
-    .risk-high { background: #ffebee; color: #b71c1c; border: 2px solid #d32f2f; animation: pulseRisk 1.5s infinite; }
+    .risk-high { background: #ffebee; color: #b71c1c; border: 2px solid #d32f2f; }
 
-    @keyframes pulseRisk {
-      0% { box-shadow: 0 0 0 0 rgba(211, 47, 47, 0.4); }
-      70% { box-shadow: 0 0 0 8px rgba(211, 47, 47, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(211, 47, 47, 0); }
-    }
-
-    /* Optimización Celulares */
+    /* Adaptación para celulares en vertical */
     @media (max-width: 768px) {
-      .top-logo { height: 42px; top: 12px; right: 12px; }
-      .zoom-controls { top: 12px; left: 12px; padding: 4px; }
-      .zoom-controls button { font-size: 11px; padding: 6px 10px; }
-      .zoom-controls button.icon-only { width: 28px; height: 28px; }
-      .map-title { font-size: 24px; top: 75px; }
-      .step-navigator { bottom: 12px; padding: 8px 10px; gap: 6px; border-radius: 24px; }
-      .nav-btn { padding: 8px 12px; font-size: 12px; }
-      .nav-step-title { font-size: 12.5px; }
-      .node-label { font-size: 11px; padding: 3px 6px; }
-      .modal-content { width: 95%; max-height: 82vh; }
-      .modal-header-deco h2 { font-size: 16px; }
-      .modal-body-wrapper { padding: 18px; font-size: 14px; }
+      .sub-options-dock {
+        bottom: 2%;
+        max-width: 94%;
+        padding: 8px 12px;
+      }
+      .sub-pill-btn {
+        padding: 6px 10px;
+      }
+      .emergency-btn {
+        bottom: 12%;
+        left: 2%;
+        padding: 6px 10px;
+      }
     }
   </style>
 </head>
 <body>
 
-  <!-- Logo -->
-  <img src="assets/logo.png" alt="Logo" class="top-logo">
+  <div class="stage-wrapper" id="stage">
+    <!-- Imagen de fondo del puente -->
+    <img src="assets/background.png" alt="Un puente hacia la orilla segura" class="bg-image">
 
-  <!-- Controles de Vista / Zoom Modernos -->
-  <div class="zoom-controls">
-    <button id="btn-reset">📍 Vista General</button>
-    <button id="btn-zoom-in" class="icon-only" title="Acercar">＋</button>
-    <button id="btn-zoom-out" class="icon-only" title="Alejar">－</button>
-  </div>
+    <!-- Logo -->
+    <img src="assets/logo.png" alt="Logo AAFASUAC" class="top-logo">
 
-  <!-- Navegador Paso a Paso Inferior Moderno -->
-  <div class="step-navigator">
-    <button id="btn-prev" class="nav-btn" disabled>← Anterior</button>
-    
-    <div class="nav-center-info">
-      <span id="nav-step-badge" class="nav-step-badge">Recorrido de Capacitación (10 Pasos)</span>
-      <span id="nav-step-title" class="nav-step-title">Presiona "Iniciar" o toca cualquier punto o título</span>
+    <!-- Botón de Emergencia / Línea 135 (Abre llamada telefónica al 135) -->
+    <a href="tel:135" class="emergency-btn" title="Llamar ahora a la Línea 135">
+      <span class="emergency-icon">🆘📞</span>
+      <span class="emergency-text">Emergencia / Línea 135</span>
+    </a>
+
+    <!-- Cajas de Títulos Rectos y Alineados por encima de A, B y C -->
+    <div class="stage-title-box title-pos-a" id="box-a" onclick="selectStage('A', true)">
+      <span>Ofresco Mi Presencia Plena y Genuina</span>
     </div>
+    <div class="connector-line conn-a"></div>
 
-    <button id="btn-next" class="nav-btn">Iniciar →</button>
-  </div>
+    <div class="stage-title-box title-pos-b" id="box-b" onclick="selectStage('B', true)">
+      <span>Motivando a Actores Comunitarios a ser Puente</span>
+    </div>
+    <div class="connector-line conn-b"></div>
 
-  <!-- Lienzo navegable -->
-  <div id="viewport">
-    <div id="scene">
-      
-      <!-- Título dinámico -->
-      <h1 class="map-title">PUENTES DE PODER COMUNITARIO</h1>
+    <div class="stage-title-box title-pos-c" id="box-c" onclick="selectStage('C', true)">
+      <span>Promoción de lo vital e intervención situacional</span>
+    </div>
+    <div class="connector-line conn-c"></div>
 
-      <!-- Fondo vectorial SVG -->
-      <svg class="map-bg" viewBox="0 0 1440 860">
-        <defs>
-          <!-- Curva paralela inferior para los Títulos Curvados A, B y C -->
-          <path id="title-curve-path" d="M 100 665 Q 720 355 1340 665" />
-          
-          <!-- Tramos individuales de la curva para las cintas blancas tipo etiqueta -->
-          <path id="pill-path-a" d="M 135 648 Q 260 588 395 535" />
-          <path id="pill-path-b" d="M 555 516 Q 720 492 885 516" />
-          <path id="pill-path-c" d="M 1030 530 Q 1175 585 1305 648" />
-        </defs>
+    <!-- Zonas interactivas exactamente sobre los círculos rosados A, B y C -->
+    <div class="hotspot-circle hotspot-a" id="circle-a" onclick="selectStage('A', true)" title="Etapa A"></div>
+    <div class="hotspot-circle hotspot-b" id="circle-b" onclick="selectStage('B', true)" title="Etapa B"></div>
+    <div class="hotspot-circle hotspot-c" id="circle-c" onclick="selectStage('C', true)" title="Etapa C"></div>
 
-        <!-- Arco del Puente Principal (#702C02) -->
-        <path d="M 120 610 Q 720 300 1320 610" class="bridge-path" />
-        
-        <!-- Fondos tipo etiqueta curvados y clickeables detrás de A, B y C -->
-        <path d="M 135 648 Q 260 588 395 535" class="curved-label-pill" data-trigger-step="1" />
-        <path d="M 555 516 Q 720 492 885 516" class="curved-label-pill" data-trigger-step="4" />
-        <path d="M 1030 530 Q 1175 585 1305 648" class="curved-label-pill" data-trigger-step="7" />
-
-        <!-- Títulos Curvados clickeables siguiendo la estructura del puente -->
-        <text class="curved-title-text" data-trigger-step="1">
-          <textPath href="#title-curve-path" startOffset="3.2%">
-            Ofresco Mi Presencia Plena y Genuina
-          </textPath>
-        </text>
-        <text class="curved-title-text" data-trigger-step="4">
-          <textPath href="#title-curve-path" startOffset="50%" text-anchor="middle">
-            Motivando a Actores Comunitarios a ser Puente
-          </textPath>
-        </text>
-        <text class="curved-title-text" data-trigger-step="7">
-          <textPath href="#title-curve-path" startOffset="96.8%" text-anchor="end">
-            Promoción de lo vital e intervención situacional
-          </textPath>
-        </text>
-
-        <!-- CADENA LADO IZQUIERDO (A -> Introspección -> Guía Camino en y=260) -->
-        <path d="M 120 610 L 240 435" class="branch-green-1" />
-        <path d="M 240 435 L 360 260" class="branch-yellow" />
-
-        <!-- RAMAS CENTRO (B -> Alfabetización en y=260 -> Factores de Riesgo) -->
-        <path d="M 720 455 L 720 260" class="branch-green-1" />
-        <path d="M 720 260 L 530 345" class="branch-yellow" />
-
-        <!-- CADENA LADO DERECHO (C -> Qué tener en cuenta -> Crisis aguda -> Posvención en y=260) -->
-        <path d="M 1320 610 L 1240 493" class="branch-green-1" />
-        <path d="M 1240 493 L 1160 376" class="branch-green-2" />
-        <path d="M 1160 376 L 1080 260" class="branch-yellow" />
-      </svg>
-
-      <!-- PASO 1: NODO PRINCIPAL A -->
-      <div class="node node-main" id="step-1" style="left: 120px; top: 610px;" data-step="1" data-x="120" data-y="610" 
-           data-title="A - Ofresco Mi Presencia Plena y Genuina" 
-           data-template-id="tpl-a">
-        A <span class="step-badge-num">1</span>
+    <!-- Panel Desplegable de Sub-opciones (Solo aparece al tocar A, B o C) -->
+    <div class="sub-options-dock" id="sub-options-dock">
+      <div class="dock-header" id="dock-header">Opciones de la Etapa</div>
+      <div class="dock-buttons-row" id="dock-buttons-row">
+        <!-- Se llena dinámicamente según se toque A, B o C -->
       </div>
-
-      <!-- PASO 2: Nodo Verde (A): Introspección Inicial -->
-      <div class="node node-green-1" id="step-2" style="left: 240px; top: 435px;" data-step="2" data-x="240" data-y="435"
-           data-title="Introspección Inicial"
-           data-template-id="tpl-canva-a">
-        ✦ <span class="step-badge-num">2</span>
-        <span class="node-label node-label-green tilt-left">Introspección Inicial</span>
-      </div>
-
-      <!-- PASO 3: Botón Amarillo (A): Guía El Camino hacia Mí (ALINEADO EN Y = 260) -->
-      <div class="node node-branch" id="step-3" style="left: 360px; top: 260px;" data-step="3" data-x="360" data-y="260"
-           data-title="Guía: El Camino hacia Mí"
-           data-template-id="tpl-camino">
-        🌻 <span class="step-badge-num">3</span>
-        <span class="node-label node-label-top">Guía "El Camino hacia Mí"</span>
-      </div>
-
-      <!-- PASO 4: NODO PRINCIPAL B -->
-      <div class="node node-main" id="step-4" style="left: 720px; top: 455px;" data-step="4" data-x="720" data-y="455" 
-           data-title="B - Motivando a Actores Comunitarios a ser Puente" 
-           data-template-id="tpl-b">
-        B <span class="step-badge-num">4</span>
-      </div>
-
-      <!-- PASO 5: Nodo Verde (B): Alfabetización y sensibilización comunitaria (ALINEADO EN Y = 260) -->
-      <div class="node node-green-1" id="step-5" style="left: 720px; top: 260px;" data-step="5" data-x="720" data-y="260"
-           data-title="Alfabetización y sensibilización comunitaria"
-           data-template-id="tpl-canva-b">
-        ✦ <span class="step-badge-num">5</span>
-        <span class="node-label node-label-green node-label-top">Alfabetización y sensibilización comunitaria</span>
-      </div>
-
-      <!-- PASO 6: Nodo Amarillo (B): Factores de Riesgo Observados -->
-      <div class="node node-branch" id="step-6" style="left: 530px; top: 345px;" data-step="6" data-x="530" data-y="345"
-           data-title="Factores de Riesgo Observados (Actividad Práctica)"
-           data-template-id="tpl-riesgo">
-        📋 <span class="step-badge-num">6</span>
-        <span class="node-label tilt-left-slight">Factores de Riesgo Observados</span>
-      </div>
-
-      <!-- PASO 7: NODO PRINCIPAL C -->
-      <div class="node node-main" id="step-7" style="left: 1320px; top: 610px;" data-step="7" data-x="1320" data-y="610" 
-           data-title="C - Promoción de lo vital e intervención situacional (Prevención y posvención)" 
-           data-template-id="tpl-c">
-        C <span class="step-badge-num">7</span>
-      </div>
-
-      <!-- PASO 8: Escalón 1 de C (Verde 1): ¿Qué tener en cuenta siempre? -->
-      <div class="node node-green-1" id="step-8" style="left: 1240px; top: 493px;" data-step="8" data-x="1240" data-y="493"
-           data-title="¿Qué tener en cuenta siempre?"
-           data-template-id="tpl-c-siempre">
-        🛡️ <span class="step-badge-num">8</span>
-        <span class="node-label node-label-green tilt-right">¿Qué tener en cuenta siempre?</span>
-      </div>
-
-      <!-- PASO 9: Escalón 2 de C (Verde 2): Crisis suicida aguda -->
-      <div class="node node-green-2" id="step-9" style="left: 1160px; top: 376px;" data-step="9" data-x="1160" data-y="376"
-           data-title="¿Qué hacer si la persona entra en crisis suicida aguda durante la contención?"
-           data-template-id="tpl-c-crisis">
-        🚨 <span class="step-badge-num">9</span>
-        <span class="node-label node-label-green tilt-right">Crisis suicida aguda<br>durante la contención</span>
-      </div>
-
-      <!-- PASO 10 (ÚLTIMO): Escalón 3 de C (Amarillo): Posvención (ALINEADO EN Y = 260) -->
-      <div class="node node-branch" id="step-10" style="left: 1080px; top: 260px;" data-step="10" data-x="1080" data-y="260"
-           data-title="Posvención: ¿Qué hacer si, a pesar de todo, el suicidio ocurre?"
-           data-template-id="tpl-c-posvencion">
-        🕯️ <span class="step-badge-num">10</span>
-        <span class="node-label node-label-top">Posvención</span>
-      </div>
-
     </div>
   </div>
 
@@ -629,70 +550,43 @@
   </template>
 
   <script>
-    const elem = document.getElementById('scene');
-    const viewport = document.getElementById('viewport');
-    
-    // Cálculo inicial centrado a la pantalla del usuario
-    function getFitScale() {
-      const scaleX = viewport.clientWidth / 1440;
-      const scaleY = viewport.clientHeight / 860;
-      return Math.min(scaleX, scaleY) * 0.94;
-    }
+    // Configuración de cada Etapa (A, B, C) y sus sub-opciones desplegables
+    const stagesData = {
+      A: {
+        header: "Etapa A · Ofresco Mi Presencia Plena y Genuina",
+        mainTitle: "A - Ofresco Mi Presencia Plena y Genuina",
+        mainTemplate: "tpl-a",
+        options: [
+          { label: "📖 Introducción Etapa A", template: "tpl-a", title: "A - Ofresco Mi Presencia Plena y Genuina", style: "pill-main-info" },
+          { label: "✦ Introspección Inicial", template: "tpl-canva-a", title: "Introspección Inicial", style: "pill-green-1" },
+          { label: "🌻 Guía \"El Camino hacia Mí\"", template: "tpl-camino", title: "Guía: El Camino hacia Mí", style: "pill-yellow" }
+        ]
+      },
+      B: {
+        header: "Etapa B · Motivando a Actores Comunitarios a ser Puente",
+        mainTitle: "B - Motivando a Actores Comunitarios a ser Puente",
+        mainTemplate: "tpl-b",
+        options: [
+          { label: "📖 Introducción Etapa B", template: "tpl-b", title: "B - Motivando a Actores Comunitarios a ser Puente", style: "pill-main-info" },
+          { label: "✦ Alfabetización y sensibilización", template: "tpl-canva-b", title: "Alfabetización y sensibilización comunitaria", style: "pill-green-1" },
+          { label: "📋 Factores de Riesgo Observados", template: "tpl-riesgo", title: "Factores de Riesgo Observados (Actividad Práctica)", style: "pill-yellow" }
+        ]
+      },
+      C: {
+        header: "Etapa C · Promoción de lo vital e intervención situacional",
+        mainTitle: "C - Promoción de lo vital e intervención situacional (Prevención y posvención)",
+        mainTemplate: "tpl-c",
+        options: [
+          { label: "📖 Protocolo en territorio", template: "tpl-c", title: "C - Promoción de lo vital e intervención situacional (Prevención y posvención)", style: "pill-main-info" },
+          { label: "🛡️ ¿Qué tener en cuenta siempre?", template: "tpl-c-siempre", title: "¿Qué tener en cuenta siempre?", style: "pill-green-1" },
+          { label: "🚨 Crisis suicida aguda", template: "tpl-c-crisis", title: "¿Qué hacer si la persona entra en crisis suicida aguda durante la contención?", style: "pill-green-2" },
+          { label: "🕯️ Posvención", template: "tpl-c-posvencion", title: "Posvención: ¿Qué hacer si, a pesar de todo, el suicidio ocurre?", style: "pill-yellow" }
+        ]
+      }
+    };
 
-    const initialScale = getFitScale();
-
-    const panzoom = Panzoom(elem, {
-      maxScale: 2.2,
-      minScale: 0.35,
-      step: 0.15,
-      startScale: initialScale
-    });
-
-    // Centrar el mapa al cargar la página
-    function centerFullMap(animate = false) {
-      const scale = getFitScale();
-      const targetX = (viewport.clientWidth - (1440 * scale)) / 2;
-      const targetY = (viewport.clientHeight - (860 * scale)) / 2 - 15;
-      panzoom.zoom(scale, { animate });
-      panzoom.pan(targetX, targetY, { animate });
-    }
-
-    centerFullMap(false);
-
-    // Zoom suave con rueda del ratón
-    viewport.addEventListener('wheel', (e) => {
-      e.preventDefault();
-      panzoom.zoomWithWheel(e, { step: 0.12 });
-    }, { passive: false });
-
-    // Zoom moderado y centrado al enfocar un nodo
-    function focusNode(x, y) {
-      const focusScale = window.innerWidth < 768 ? 0.95 : 1.18;
-      const targetX = (viewport.clientWidth / 2) - (x * focusScale);
-      const targetY = (viewport.clientHeight / 2) - (y * focusScale) - 20;
-
-      panzoom.zoom(focusScale, { animate: true });
-      panzoom.pan(targetX, targetY, { animate: true });
-    }
-
-    const orderedStepIds = [
-      'step-1', 'step-2', 'step-3', 'step-4', 'step-5',
-      'step-6', 'step-7', 'step-8', 'step-9', 'step-10'
-    ];
-
-    let currentStepIndex = -1;
-
-    const btnPrev = document.getElementById('btn-prev');
-    const btnNext = document.getElementById('btn-next');
-    const navStepBadge = document.getElementById('nav-step-badge');
-    const navStepTitle = document.getElementById('nav-step-title');
-
-    function openNodeModal(node) {
-      const title = node.getAttribute('data-title');
-      const templateId = node.getAttribute('data-template-id');
-
+    function openModal(title, templateId) {
       document.getElementById('modal-title').innerText = title;
-      
       const modalBody = document.getElementById('modal-body');
       const template = document.getElementById(templateId);
       modalBody.innerHTML = '';
@@ -705,78 +599,45 @@
       document.getElementById('modal-overlay').classList.add('active');
     }
 
-    function goToStep(index, autoOpen = true) {
-      document.querySelectorAll('.node').forEach(n => n.classList.remove('active-step'));
+    function selectStage(stageKey, openMainModal = true) {
+      const data = stagesData[stageKey];
+      if (!data) return;
 
-      if (index < 0 || index >= orderedStepIds.length) {
-        currentStepIndex = -1;
-        navStepBadge.innerText = "Recorrido de Capacitación (10 Pasos)";
-        navStepTitle.innerText = 'Presiona "Iniciar" o toca cualquier punto o título';
-        btnPrev.disabled = true;
-        btnNext.disabled = false;
-        btnNext.innerText = "Iniciar →";
-        centerFullMap(true);
-        return;
-      }
+      // Resaltar círculo y caja de título activos
+      document.querySelectorAll('.hotspot-circle').forEach(c => c.classList.remove('selected-circle'));
+      document.querySelectorAll('.stage-title-box').forEach(b => b.classList.remove('active-box'));
 
-      currentStepIndex = index;
-      const node = document.getElementById(orderedStepIds[currentStepIndex]);
-      
-      node.classList.add('active-step');
+      document.getElementById('circle-' + stageKey.toLowerCase()).classList.add('selected-circle');
+      document.getElementById('box-' + stageKey.toLowerCase()).classList.add('active-box');
 
-      const x = parseFloat(node.getAttribute('data-x'));
-      const y = parseFloat(node.getAttribute('data-y'));
-      const title = node.getAttribute('data-title');
+      // Desplegar las sub-opciones correspondientes en el dock inferior
+      const dock = document.getElementById('sub-options-dock');
+      const header = document.getElementById('dock-header');
+      const row = document.getElementById('dock-buttons-row');
 
-      focusNode(x, y);
+      header.innerText = data.header;
+      row.innerHTML = '';
 
-      navStepBadge.innerText = `Paso ${currentStepIndex + 1} de ${orderedStepIds.length}`;
-      navStepTitle.innerText = title;
-      btnPrev.disabled = (currentStepIndex === 0);
-      btnNext.disabled = (currentStepIndex === orderedStepIds.length - 1);
-      btnNext.innerText = (currentStepIndex === orderedStepIds.length - 1) ? "Fin ✓" : "Siguiente →";
+      data.options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = `sub-pill-btn ${opt.style}`;
+        btn.innerText = opt.label;
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          openModal(opt.title, opt.template);
+        };
+        row.appendChild(btn);
+      });
 
-      // Abre la ventana centrada automáticamente
-      if (autoOpen) {
-        openNodeModal(node);
+      dock.classList.add('visible');
+
+      // Abrir ventana con el contenido principal de la etapa seleccionada
+      if (openMainModal) {
+        openModal(data.mainTitle, data.mainTemplate);
       }
     }
 
-    btnNext.addEventListener('click', () => {
-      if (currentStepIndex < orderedStepIds.length - 1) {
-        goToStep(currentStepIndex + 1, true);
-      }
-    });
-
-    btnPrev.addEventListener('click', () => {
-      if (currentStepIndex > 0) {
-        goToStep(currentStepIndex - 1, true);
-      }
-    });
-
-    // Clic sobre cualquier Nodo o su etiqueta hija
-    document.querySelectorAll('.node').forEach(node => {
-      node.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const stepNum = parseInt(node.getAttribute('data-step'), 10);
-        if (!isNaN(stepNum)) {
-          goToStep(stepNum - 1, true);
-        }
-      });
-    });
-
-    // Clic sobre los Títulos Curvos o sus cintas de etiqueta en el puente
-    document.querySelectorAll('[data-trigger-step]').forEach(el => {
-      el.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const stepNum = parseInt(el.getAttribute('data-trigger-step'), 10);
-        if (!isNaN(stepNum)) {
-          goToStep(stepNum - 1, true);
-        }
-      });
-    });
-
-    // Calculador de Factores de Riesgo (1 punto por casilla / 3 tercios)
+    // Calculador de Factores de Riesgo (1 punto por casilla = 12 total / 3 niveles)
     function initRiskCalculator() {
       const checkboxes = document.querySelectorAll('.risk-cb');
       const totalItems = checkboxes.length;
@@ -786,13 +647,11 @@
 
       function updateRiskLevel() {
         let points = 0;
-
         checkboxes.forEach(cb => {
           if (cb.checked) points += 1;
         });
 
         const tierSize = Math.ceil(totalItems / 3);
-
         badge.className = 'risk-badge';
 
         if (points > tierSize * 2) {
@@ -811,33 +670,19 @@
       }
 
       checkboxes.forEach(cb => cb.addEventListener('change', updateRiskLevel));
-
       clearBtn.addEventListener('click', () => {
         checkboxes.forEach(cb => cb.checked = false);
         updateRiskLevel();
       });
     }
 
-    document.getElementById('btn-reset').addEventListener('click', () => {
-      document.getElementById('modal-overlay').classList.remove('active');
-      goToStep(-1, false);
-    });
-
-    document.getElementById('btn-zoom-in').addEventListener('click', () => panzoom.zoomIn({ step: 0.15 }));
-    document.getElementById('btn-zoom-out').addEventListener('click', () => panzoom.zoomOut({ step: 0.15 }));
-    
+    // Cerrar ventana modal
     document.getElementById('btn-close').addEventListener('click', () => {
       document.getElementById('modal-overlay').classList.remove('active');
     });
     document.getElementById('modal-overlay').addEventListener('click', (e) => {
       if (e.target === document.getElementById('modal-overlay')) {
         document.getElementById('modal-overlay').classList.remove('active');
-      }
-    });
-
-    window.addEventListener('resize', () => {
-      if (currentStepIndex === -1) {
-        centerFullMap(false);
       }
     });
   </script>
