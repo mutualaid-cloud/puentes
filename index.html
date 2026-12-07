@@ -182,22 +182,22 @@
     .hotspot-b { left: 47.8%; top: 41.2%; width: 7.8%; height: 13.8%; }
     .hotspot-c { left: 75.5%; top: 21.4%; width: 8.2%; height: 14.5%; }
 
-    /* Navegador Secuencial FIJO Abajo a la Derecha */
+    /* Navegador Secuencial FIJO Abajo a la Derecha (Más grande y más arriba) */
     .step-navigator-corner {
       position: absolute;
-      bottom: 2.4%;
-      right: 2.2%;
+      bottom: 6.5%; /* Antes era 2.4%: súbelo o bájalo ajustando este porcentaje */
+      right: 2.5%;
       z-index: 70;
-      background: rgba(253, 246, 235, 0.95);
+      background: rgba(253, 246, 235, 0.96);
       backdrop-filter: blur(10px);
-      border: 2px solid #8c4318;
-      border-radius: 14px;
-      padding: 7px 12px;
-      box-shadow: 0 6px 20px rgba(23, 69, 107, 0.2);
+      border: 2.5px solid #8c4318;
+      border-radius: 16px;
+      padding: 11px 16px; /* Más relleno interno */
+      box-shadow: 0 8px 24px rgba(23, 69, 107, 0.25);
       display: flex;
       align-items: center;
-      gap: 10px;
-      max-width: 44%;
+      gap: 14px;
+      max-width: 52%; /* Más ancho para que se lea mejor el título */
     }
 
     .nav-corner-info {
@@ -207,14 +207,14 @@
       flex: 1;
     }
     .nav-corner-badge {
-      font-size: clamp(9px, 0.78vw, 10.5px);
+      font-size: clamp(10.5px, 0.92vw, 12.5px); /* Texto de etapa más grande */
       font-weight: 800;
       color: #8c4318;
       text-transform: uppercase;
       letter-spacing: 0.4px;
     }
     .nav-corner-title {
-      font-size: clamp(10px, 0.88vw, 12px);
+      font-size: clamp(12px, 1.05vw, 14.5px); /* Título del paso más grande */
       font-weight: 700;
       color: #17456b;
       white-space: nowrap;
@@ -225,37 +225,20 @@
     .nav-corner-btns {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 7px;
       flex-shrink: 0;
     }
 
     .mini-nav-btn {
-      padding: 5px 10px;
+      padding: 7px 13px; /* Botones más grandes */
       border-radius: 50px;
       border: 1.5px solid transparent;
-      font-size: clamp(9.5px, 0.82vw, 11.5px);
+      font-size: clamp(11px, 0.95vw, 13.5px); /* Letra de botones más grande */
       font-weight: 700;
       cursor: pointer;
       transition: all 0.15s ease;
       background: #17456b;
       color: #ffffff;
-    }
-    .mini-nav-btn:hover:not(:disabled) {
-      background: #10314d;
-      transform: translateY(-1px);
-    }
-    .mini-nav-btn:disabled {
-      background: rgba(23, 69, 107, 0.15);
-      color: #7c8d9c;
-      cursor: not-allowed;
-    }
-    .mini-nav-btn.btn-open-modal {
-      background: #f4b41a;
-      color: #2b1808;
-      border-color: #8c4318;
-    }
-    .mini-nav-btn.btn-open-modal:hover {
-      background: #ffd15c;
     }
 
     /* Ventana Modal Centrada con Navegación Interna */
