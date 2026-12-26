@@ -370,32 +370,119 @@
     .risk-obs { background: #fff8e1; color: #e65100; border: 2px solid #f4b41a; }
     .risk-high { background: #fce4ec; color: #880e4f; border: 2px solid #d83a76; }
 
-    /* Optimización Celulares */
+    /* Optimización para Celulares: Muestra los 3 títulos debajo de la imagen sin tapar A, B ni C */
     @media (max-width: 768px) {
+      html, body {
+        justify-content: flex-start;
+        padding: 12px 8px;
+        gap: 10px;
+        overflow-y: auto;
+      }
+
+      .outer-main-title {
+        font-size: 17px;
+        letter-spacing: 1px;
+        margin-top: 6px;
+      }
+
       .stage-wrapper {
-        width: 98vw;
-        height: 55.125vw;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+        max-height: none;
+        max-width: none;
+        border-radius: 14px;
+        border-width: 2.5px;
+        overflow: visible;
+        margin-bottom: 225px; /* Espacio inferior para: 3 títulos + navegador + emergencia */
+      }
+
+      .bg-image {
         border-radius: 12px;
-        border-width: 2px;
       }
+
+      /* Ocultamos solo las líneas punteadas que apuntaban hacia abajo */
+      .connector-line {
+        display: none;
+      }
+
+      /* Los 3 títulos se acomodan en fila horizontal DEBAJO de la imagen */
+      .stage-title-box {
+        top: calc(100% + 10px) !important;
+        transform: none !important;
+        width: 31.8%;
+        padding: 7px 6px;
+        border-width: 1.5px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 62px;
+      }
+      .stage-title-box:hover,
+      .stage-title-box.active-box {
+        transform: translateY(-2px) !important;
+      }
+      .stage-title-box span {
+        font-size: 10px;
+        line-height: 1.2;
+      }
+
+      /* Distribución exacta de los 3 títulos en fila */
+      .title-pos-a { left: 0; }
+      .title-pos-b { left: 34.1%; }
+      .title-pos-c { left: 68.2%; }
+
+      /* Agregamos una pequeña etiqueta A, B y C arriba de cada caja en celular */
+      .title-pos-a::before { content: "A · "; font-weight: 900; color: #d83a76; font-size: 10px; margin-right: 2px; }
+      .title-pos-b::before { content: "B · "; font-weight: 900; color: #d83a76; font-size: 10px; margin-right: 2px; }
+      .title-pos-c::before { content: "C · "; font-weight: 900; color: #d83a76; font-size: 10px; margin-right: 2px; }
+
+      /* Zonas táctiles un poco más grandes para el dedo en celular */
+      .hotspot-a { width: 11%; height: 19%; }
+      .hotspot-b { width: 11%; height: 19%; }
+      .hotspot-c { width: 12%; height: 21%; }
+
+      /* Navegador secuencial debajo de los 3 títulos */
       .step-navigator-corner {
-        bottom: 2%;
-        right: 2%;
-        max-width: 60%;
-        padding: 5px 8px;
+        position: absolute;
+        top: calc(100% + 86px);
+        bottom: auto;
+        left: 0;
+        right: 0;
+        max-width: 100%;
+        width: 100%;
+        padding: 10px 12px;
+        gap: 10px;
       }
+      .nav-corner-badge { font-size: 10.5px; }
+      .nav-corner-title { font-size: 12.5px; }
+      .mini-nav-btn { padding: 8px 12px; font-size: 12.5px; }
+
+      /* Botón de emergencia compacto debajo del navegador */
       .emergency-btn {
-        bottom: 11%;
-        left: 2%;
-        padding: 4px 8px;
+        position: absolute;
+        top: calc(100% + 160px);
+        bottom: auto;
+        left: 50%;
+        transform: translateX(-50%);
+        flex-direction: row;
+        gap: 8px;
+        padding: 8px 18px;
+        width: auto;
+        white-space: nowrap;
       }
-      .modal-nav-footer {
-        padding: 10px 14px;
+      .emergency-btn:hover {
+        transform: translateX(-50%) scale(1.03);
       }
-      .modal-step-btn {
-        padding: 7px 12px;
-        font-size: 12px;
-      }
+      .emergency-icon { font-size: 16px; margin-bottom: 0; }
+      .emergency-text { font-size: 12px; }
+
+      /* Ventana modal cómoda en celular */
+      .modal-content { width: 95%; max-height: 88vh; }
+      .modal-nav-footer { padding: 10px 12px; }
+      .modal-step-btn { padding: 8px 12px; font-size: 12.5px; }
+    }
     }
   </style>
 </head>
